@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>atlantico · configuratore</title>
+<meta name="description" content="Componi il tuo taccuino atlantico: guida fissa e quaterni da 16 pagine su carta bianca, gialla o lucido.">
+<meta name="color-scheme" content="light">
+<!-- finché il negozio è quello di prova il configuratore non va nei motori di ricerca: togliere al lancio -->
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="css/stile.css">
+</head>
+<body>
+<div class="app" id="app">
+  <header class="testa">
+    <div>
+      <h1 data-t="titolo">atlantico</h1>
+      <p class="sotto" data-t="sottotitolo"></p>
+    </div>
+    <div class="lingue" id="lingue" role="group" aria-label="lingua / language"></div>
+  </header>
+
+  <section class="pannello oggetto" aria-labelledby="t-oggetto">
+    <p class="etichetta" id="t-oggetto" data-t="oggetto"></p>
+    <div class="oggetti">
+      <button class="copertina" id="copertina" type="button" aria-describedby="t-oggetto-nota"></button>
+      <div class="dorso" id="dorso" aria-hidden="true"></div>
+      <div class="taglio" id="taglio" aria-hidden="true"></div>
+    </div>
+    <div class="didascalie" aria-hidden="true">
+      <span id="cap-copertina"></span><span data-t="dorso"></span><span data-t="taglio"></span>
+    </div>
+    <p class="nota" id="t-oggetto-nota"><span data-t="oggettoNota"></span> <span data-t="copertinaNota"></span></p>
+  </section>
+
+  <section class="pannello sfoglio" aria-live="polite">
+    <div class="riga-nav">
+      <p class="etichetta" id="sf-titolo"></p>
+      <div class="schede" id="schede"></div>
+    </div>
+    <div class="doppia" id="doppia"></div>
+    <div class="riga-nav basso">
+      <button type="button" class="btn" id="prec" data-t="indietro"></button>
+      <span class="nota" id="sf-nota"></span>
+      <button type="button" class="btn" id="succ" data-t="avanti"></button>
+    </div>
+  </section>
+
+  <section class="pannello compositore">
+    <label class="interruttore"><input type="checkbox" id="includi" checked> <span data-t="includiTaccuino"></span></label>
+    <div id="blocco-taccuino">
+      <p class="etichetta" data-t="composizione"></p>
+      <ul class="pila" id="pila"></ul>
+      <div class="somma">
+        <span id="conteggio"></span>
+        <span class="avviso" id="avviso"></span>
+        <code class="codice" id="codice"></code>
+        <button type="button" class="btn" id="base" data-t="base"></button>
+      </div>
+      <p class="etichetta spazio" data-t="aggiungi"></p>
+      <ul class="tipi" id="tipi"></ul>
+    </div>
+
+    <p class="etichetta spazio" data-t="ricariche"></p>
+    <p class="nota" data-t="ricaricheNota"></p>
+    <ul class="contatori" id="ricariche"></ul>
+
+    <p class="etichetta spazio" data-t="altro"></p>
+    <ul class="contatori" id="altro"></ul>
+  </section>
+
+  <section class="pannello riepilogo">
+    <p class="etichetta" data-t="riepilogo"></p>
+    <p class="prova" id="prova" data-t="negozioProva" hidden></p>
+    <ul class="righe" id="righe"></ul>
+    <button type="button" class="btn acquista" id="acquista" disabled></button>
+    <p class="nota" id="acquista-nota" aria-live="polite"></p>
+    <a class="btn continua" id="continua" target="_blank" rel="noopener" data-t="continua" hidden></a>
+  </section>
+</div>
+
+<script src="assets/pagine/pagine.js"></script>
+<script src="js/testi.js"></script>
+<script src="js/negozio-config.js"></script>
+<script src="js/negozio.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
