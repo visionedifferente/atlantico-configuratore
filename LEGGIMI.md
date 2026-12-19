@@ -2,7 +2,7 @@
 
 Piccola web app statica (HTML, CSS, JavaScript senza framework). Si compone il taccuino, si vede il risultato e si va al checkout di Shopify. Si inserisce nel sito Readymag con un Code widget.
 
-> Documento in costruzione: le parti **Pubblicazione** e **Shopify** si completano ai passi 4 e 5.
+> Documento in costruzione: la parte **Shopify** si completa quando il negozio esiste.
 
 ## Cartelle
 
@@ -52,14 +52,14 @@ Il configuratore entra in Readymag dentro un **Code widget con «Use iFrame» at
 
 ### Prima di cominciare
 
-Il configuratore deve essere già pubblicato (passo 4). Finché non lo è, il riquadro resta vuoto.
+Il configuratore è pubblicato su https://atlantico.visionedifferente.com. I blocchi in `readymag/` puntano già lì.
 
 ### Passo per passo
 
 1. Nel progetto visionedifferente.com crea la pagina **atlantico**. Se vuoi anche l'inglese, crea una seconda pagina, per esempio **atlantico-en**.
 2. Aggiungi un **Code widget** alla pagina.
 3. Apri `readymag/widget-it.html`, copia **tutto** il contenuto e incollalo nel widget. Per la pagina inglese usa `readymag/widget-en.html`.
-4. Nel blocco incollato sostituisci `INDIRIZZO-DEL-CONFIGURATORE` con l'indirizzo pubblicato, per esempio `atlantico.visionedifferente.com`.
+4. Controlla che il blocco punti a `https://atlantico.visionedifferente.com/`.
 5. Attiva l'opzione **Use iFrame** del widget.
 6. Dai al riquadro queste misure:
 
