@@ -21,5 +21,12 @@ window.ATLANTICO_NEGOZIO = {
     Y: "sweatpants",                          // «quaterno gialla»
     L: "soft-cotton-hoodie-in-jam",           // «quaterno lucido»
     archivio: "hoodie-old"                    // «archivio»
+  },
+  // LISTINO DI PROVA: solo finché prova è true. Sostituisce i prezzi di mock.shop (dollari canadesi)
+  // con cifre in euro. Sono SEGNAPOSTO: i prezzi veri si mettono in Shopify, non qui.
+  // Paolo può cambiare queste cifre per vedere come tornano i totali.
+  listinoProva: {
+    valuta: "EUR",
+    prezzi: { copertina: 0, B: 0, Y: 0, L: 0, archivio: 0 }
   }
 };

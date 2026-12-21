@@ -44,6 +44,9 @@ Poi apri questi indirizzi nel browser:
 | Parametro | Effetto |
 |---|---|
 | `?lang=it` / `?lang=en` | Lingua. Senza il parametro, il configuratore segue quella del browser. |
+| `?ricarica=B` / `Y` / `L` | Arrivo dalla landing: un quaterno sciolto di quella carta, senza taccuino. |
+| `?archivio=1` | Arrivo dalla landing: un archivio, senza taccuino. |
+| `?taccuino=1` | Arrivo dalla landing: il taccuino incluso (è già il comportamento normale). |
 | `?embed=1` | Modalità Readymag: sfondo trasparente e niente titolo. Se c'è anche `lang`, sparisce il selettore della lingua. |
 
 ## Readymag
@@ -65,11 +68,11 @@ Il configuratore è pubblicato su https://atlantico.visionedifferente.com. I blo
 
    | Layout | Larghezza del riquadro | Altezza consigliata |
    |---|---|---|
-   | Desktop, due colonne («scheda prodotto») | 880 px o più | **1500 px** |
+   | Desktop, due colonne («scheda prodotto») | 880 px o più | **circa 1,1 × la larghezza** (1024 → 1200 px, 1280 → 1400 px) |
    | Sotto gli 880 px, una colonna | da 320 a 879 px | **2400 px** |
    | Telefono (layout mobile) | 320 px | **2400 px** |
 
-   Le misure valgono per il taccuino base da 8 quaterni. Ogni quaterno in più aggiunge circa 40 px: oltre, il riquadro scorre al suo interno. Se il riquadro desktop è più basso, il contenuto scorre dentro e la colonna delle pagine resta ferma in vista.
+   Le misure valgono per il taccuino base da 8 quaterni. Su desktop le pagine crescono con la larghezza, e con loro l'altezza. Ogni quaterno in più aggiunge circa 40 px: oltre, il riquadro scorre al suo interno.
 7. Apri l'anteprima e controlla che:
    - si vedano le pagine e i prezzi;
    - il pulsante «acquista» porti al pagamento. Può aprirlo nella stessa scheda, oppure mostrare il link «continua al pagamento ↗», che lo apre in una nuova scheda. Vanno bene tutti e due.
@@ -83,6 +86,11 @@ Nella simulazione ha funzionato sia ingrandito sia ridotto. C'è però un limite
 ### Altezza automatica (per altri siti)
 
 Il configuratore comunica alla pagina che lo ospita la propria altezza, con il messaggio `{ tipo: "atlantico:altezza", altezza: <px> }`. In Readymag non serve, perché il riquadro ha altezza fissa. Sarebbe invece utile se un giorno il configuratore finisse in una pagina Shopify o in un altro sito.
+
+## Decisioni da riportare nei file di stampa
+
+- **Lucido senza stampa** (21/12/2026). Il configuratore mostra il lucido come carta nuda. `genera.py` e `quaterno_lucido.pdf` hanno ancora il puntinato sulle facce esterne. Anche la guida, a p. 4, dice «puntinato su una faccia».
+- **Scritta «atlantico» sul dorso.** È solo una proposta del configuratore e non è ancora nel cliché (`copertina_cliche.pdf`).
 
 ## Pubblicazione
 

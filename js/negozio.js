@@ -29,6 +29,9 @@ async function prodotti(lingua) {
     const p = d["p" + i], v = p && p.variants.nodes[0];
     out[k] = v ? { id: v.id, prezzo: +v.price.amount, valuta: v.price.currencyCode, disponibile: v.availableForSale, titolo: p.title } : null;
   });
+  // in prova, il listino segnaposto in euro sostituisce i prezzi del negozio finto
+  const L = C.prova && C.listinoProva;
+  if (L) chiavi.forEach(k => { if (out[k] && k in L.prezzi) { out[k].prezzo = +L.prezzi[k]; out[k].valuta = L.valuta; } });
   return out;
 }
 

@@ -1,6 +1,6 @@
 // Testi del configuratore, in italiano e in inglese.
 // Per togliere una lingua basta cancellarne il blocco: il selettore sparisce da solo.
-// I testi inglesi sono una prima traduzione da rivedere.
+// I testi inglesi sono una prima traduzione da rivedere. «quaterno» non si traduce: è il nome del prodotto.
 window.ATLANTICO_TESTI = {
   it: {
     lingua: "IT",
@@ -20,7 +20,7 @@ window.ATLANTICO_TESTI = {
     carte: {
       B: { nome: "bianca", desc: "pagina universale: testata, cerchi, campo a punti, pentagrammi" },
       Y: { nome: "gialla", desc: "puntinato da 5 mm, per schizzi e appunti veloci" },
-      L: { nome: "lucido", desc: "puntinato su una faccia; si appoggia sulle altre pagine per ricalcare" }
+      L: { nome: "lucido", desc: "carta da lucido senza stampa; si appoggia sulle altre pagine per ricalcare" }
     },
     composizione: "Il tuo taccuino",
     aggiungi: "Aggiungi un quaterno",
@@ -32,8 +32,8 @@ window.ATLANTICO_TESTI = {
     base: "torna alla base",
     includiTaccuino: "Includi il taccuino",
     includi: "includi",
-    ricariche: "Ricariche",
-    ricaricheNota: "Quaterni sciolti, da cambiare quando vuoi.",
+    ricariche: "Ricariche e archivio",
+    ricaricheNota: "Quaterni sciolti, da cambiare quando vuoi, e l'archivio per quelli finiti.",
     archivio: "archivio",
     archivioDesc: "[SEGNAPOSTO · contenitore per i quaterni finiti: misure e capienza da definire]",
     altro: "Altro",
@@ -51,42 +51,42 @@ window.ATLANTICO_TESTI = {
     esaurito: nomi => `Non disponibile ora: ${nomi}.`,
     spedizione: "Spedizione calcolata al pagamento.",
     continua: "continua al pagamento ↗",
-    negozioProva: "Negozio di prova (mock.shop): prodotti e prezzi non sono quelli di atlantico."
+    negozioProva: "Prova: i prezzi sono segnaposto e il pagamento porta a un negozio finto (mock.shop)."
   },
   en: {
     lingua: "EN",
     titolo: "atlantico",
-    sottotitolo: "notebook of signatures · build your own",
+    sottotitolo: "notebook of quaterni · build your own",
     oggetto: "The closed notebook",
     oggettoNota: "Click the cover to turn it over.",
     fronte: "front cover", retro: "back cover", dorso: "spine", taglio: "edge",
-    copertinaNota: "Raw grey board with blind-debossed lettering. One elastic per signature on the spine; the guide is fixed. Paper colours are indicative, thicknesses not to scale.",
+    copertinaNota: "Raw grey board with blind-debossed lettering. One elastic per quaterno on the spine; the guide is fixed. Paper colours are indicative, thicknesses not to scale.",
     guida: "guide", fissa: "fixed",
     guidaDesc: "4 pages: title, how it is made, the page, the papers",
-    quaterno: "signature",
-    nomeQuaterno: n => `${n} signature`,
-    quaternoDiN: (i, n) => `Signature ${i} of ${n}`,
+    quaterno: "quaterno",
+    nomeQuaterno: n => `${n} quaterno`,
+    quaternoDiN: (i, n) => `Quaterno ${i} of ${n}`,
     pagine: "pages",
     indietro: "‹ back", avanti: "next ›",
     carte: {
       B: { nome: "white", desc: "universal page: header line, circles, dot grid, staves" },
       Y: { nome: "yellow", desc: "5 mm dot grid, for sketches and quick notes" },
-      L: { nome: "tracing", desc: "dot grid on one side; lay it over other pages to trace" }
+      L: { nome: "tracing", desc: "plain tracing paper, unprinted; lay it over other pages to trace" }
     },
     composizione: "Your notebook",
-    aggiungi: "Add a signature",
+    aggiungi: "Add a quaterno",
     aggiungiCarta: nome => `add ${nome}`,
     su: "move up", giu: "move down", togli: "remove",
-    conteggio: (n) => `guide + ${n} ${n === 1 ? "signature" : "signatures"} · ${n * 16} pages to write on`,
-    avvisoCapienza: (n) => `more than ${n} signatures: spine capacity to be checked`,
-    minimo: "at least one signature is needed",
+    conteggio: (n) => `guide + ${n} ${n === 1 ? "quaterno" : "quaterni"} · ${n * 16} pages to write on`,
+    avvisoCapienza: (n) => `more than ${n} quaterni: spine capacity to be checked`,
+    minimo: "at least one quaterno is needed",
     base: "back to standard",
     includiTaccuino: "Include the notebook",
     includi: "include",
-    ricariche: "Refills",
-    ricaricheNota: "Loose signatures, to swap whenever you like.",
+    ricariche: "Refills and archive",
+    ricaricheNota: "Loose quaterni, to swap whenever you like, and the archive for finished ones.",
     archivio: "archive",
-    archivioDesc: "[PLACEHOLDER · box for finished signatures: size and capacity to be defined]",
+    archivioDesc: "[PLACEHOLDER · box for finished quaterni: size and capacity to be defined]",
     altro: "More",
     meno: "remove one", piu: "add one",
     riepilogo: "Summary",
@@ -102,6 +102,6 @@ window.ATLANTICO_TESTI = {
     esaurito: names => `Not available right now: ${names}.`,
     spedizione: "Shipping is calculated at checkout.",
     continua: "continue to checkout ↗",
-    negozioProva: "Test shop (mock.shop): products and prices are not atlantico's."
+    negozioProva: "Test: prices are placeholders and checkout leads to a dummy shop (mock.shop)."
   }
 };

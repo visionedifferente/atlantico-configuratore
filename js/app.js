@@ -9,7 +9,8 @@ const TESTI = window.ATLANTICO_TESTI;
 const CARTE = {                       // codice → file di stampa e colore indicativo della carta
   B: { file: "bianca", carta: "#f7f6f2", taglio: "#f7f6f2" },
   Y: { file: "gialla", carta: "#f1d97a", taglio: "#f1d97a" },
-  L: { file: "lucido", carta: "rgba(246,246,242,.55)", taglio: "linear-gradient(90deg,rgba(255,255,255,.8),rgba(228,228,222,.6))" }
+  // lucido: carta nuda, senza stampa (decisione del 21/12/2026: genera.py e il PDF vanno ancora aggiornati)
+  L: { file: "lucido", carta: "rgba(246,246,242,.55)", taglio: "linear-gradient(90deg,rgba(255,255,255,.8),rgba(228,228,222,.6))", nuda: true }
 };
 const GUIDA_CARTA = "#f7f6f2";
 const BASE = ["B", "B", "B", "B", "Y", "Y", "Y", "L"];
@@ -20,6 +21,17 @@ const MEMO = "atlantico.configuratore.v1";
 let lingua = scegliLingua();
 let s = carica() || { pila: [...BASE], includi: true, ricariche: { B: 0, Y: 0, L: 0 }, archivio: 0 };
 let sel = -1, doppiaIx = 0, retro = false;          // sel -1 = guida
+
+// ---------- arrivo dalla landing page ----------
+// ?ricarica=B|Y|L   un quaterno sciolto di quella carta, senza taccuino
+// ?archivio=1       un archivio, senza taccuino
+// ?taccuino=1       il taccuino base (comportamento normale)
+(() => {
+  const q = new URLSearchParams(location.search), r = q.get("ricarica");
+  if (r && CARTE[r]) { s.includi = false; s.ricariche[r] = Math.max(1, s.ricariche[r]); }
+  if (q.get("archivio") === "1") { s.includi = false; s.archivio = Math.max(1, s.archivio); }
+  if (q.get("taccuino") === "1") s.includi = true;
+})();
 
 // ---------- dentro un'altra pagina (Readymag) ----------
 // ?embed=1        sfondo trasparente, senza titolo: il titolo lo dà la pagina che ospita
@@ -61,7 +73,9 @@ const $ = id => document.getElementById(id);
 const esc = v => String(v).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
 // ---------- pagine ----------
-const SP16 = [[0, 1], [2, 3], [4, 5], [6, 7], [8, 9], [10, 11], [12, 13], [14, 15], [16, 0]];
+// Le pagine di un quaterno si ripetono: si mostrano la prima, una doppia tipo,
+// la doppia centrale (dove passa l'elastico) e l'ultima.
+const SP16 = [[0, 1], [2, 3], [8, 9], [16, 0]];
 const SP4 = [[0, 1], [2, 3], [4, 0]];
 const tipoCorrente = () => sel < 0 ? "G" : s.pila[sel];
 const doppie = () => tipoCorrente() === "G" ? SP4 : SP16;
@@ -71,16 +85,11 @@ function pagina(tipo, n) {
   if (!n) { d.className = "pg vuota"; return d; }
   d.className = "pg";
   d.style.background = tipo === "G" ? GUIDA_CARTA : CARTE[tipo].carta;
-  const elenco = PAGINE[tipo === "G" ? "guida" : CARTE[tipo].file];
-  let file = elenco[n - 1], specchio = false;
-  if (!file) {                      // faccia non stampata del lucido: si vede il retro in trasparenza
-    const gemella = n % 2 ? n + 1 : n - 1;
-    file = elenco[gemella - 1]; specchio = true;
-  }
+  const file = tipo === "G" ? PAGINE.guida[n - 1] : CARTE[tipo].nuda ? null : PAGINE[CARTE[tipo].file][n - 1];
+  if (tipo !== "G" && CARTE[tipo].nuda) d.classList.add("nuda");
   if (file) {
     const im = new Image();
     im.src = "assets/pagine/" + file; im.alt = ""; im.decoding = "async";
-    if (specchio) im.className = "specchio";
     d.appendChild(im);
   }
   d.setAttribute("role", "img");
@@ -128,11 +137,11 @@ function disegnaOggetto() {
   const pila = s.includi ? s.pila : [];
   const tg = $("taglio"); tg.innerHTML = '<div class="g"></div>';
   pila.forEach(k => { const d = document.createElement("div"); d.style.background = CARTE[k].taglio; tg.appendChild(d); });
-  const ds = $("dorso"); ds.innerHTML = "";
-  pila.forEach((k, i) => {
-    const e = document.createElement("div"); e.className = "el";
-    e.style.top = `calc(${(i + .5) / pila.length * 100}% - 1.5px)`; ds.appendChild(e);
-  });
+  // dorso: scritta impressa a secco (proposta, non ancora nel cliché) e un elastico per quaterno.
+  // Ogni elastico passa nella piega del suo quaterno e gira intorno al dorso: da fuori si vede in verticale.
+  const ds = $("dorso");
+  ds.innerHTML = `<span class="secco-dorso">atlantico</span>` + pila.map((k, i) =>
+    `<span class="el" style="left:${(i + .5) / pila.length * 100}%"></span>`).join("");
 }
 
 function disegnaPila() {

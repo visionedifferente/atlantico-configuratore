@@ -47,13 +47,20 @@
         <p class="nota" id="t-oggetto-nota"><span data-t="oggettoNota"></span> <span data-t="copertinaNota"></span></p>
       </div>
     </section>
+
+    <section class="extra">
+      <h2 class="titolo" data-n="02" data-t="ricariche"></h2>
+      <p class="nota" data-t="ricaricheNota"></p>
+      <ul class="contatori" id="ricariche"></ul>
+      <ul class="contatori" id="altro"></ul>
+    </section>
   </div>
 
   <!-- colonna destra: si compone e si compra -->
   <div class="destra">
     <section class="compositore">
       <div class="titolo-riga">
-        <h2 class="titolo" data-t="composizione"></h2>
+        <h2 class="titolo" data-n="01" data-t="composizione"></h2>
         <label class="interruttore"><input type="checkbox" id="includi" checked> <span data-t="includi"></span></label>
       </div>
       <div id="blocco-taccuino">
@@ -68,16 +75,10 @@
         <ul class="tipi" id="tipi"></ul>
       </div>
 
-      <h2 class="titolo" data-t="ricariche"></h2>
-      <p class="nota" data-t="ricaricheNota"></p>
-      <ul class="contatori" id="ricariche"></ul>
-
-      <h2 class="titolo" data-t="altro"></h2>
-      <ul class="contatori" id="altro"></ul>
     </section>
 
     <section class="riepilogo">
-      <h2 class="titolo" data-t="riepilogo"></h2>
+      <h2 class="titolo" data-n="03" data-t="riepilogo"></h2>
       <p class="prova" id="prova" data-t="negozioProva" hidden></p>
       <ul class="righe" id="righe"></ul>
       <button type="button" class="acquista" id="acquista" disabled></button>
