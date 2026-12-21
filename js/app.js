@@ -14,7 +14,7 @@ const CARTE = {                       // codice → file di stampa e colore indi
 };
 const GUIDA_CARTA = "#f7f6f2";
 const BASE = ["B", "B", "B", "B", "Y", "Y", "Y", "L"];
-const MAX_MORBIDO = 8;                // capienza del dorso: da verificare sul menabò
+const MAX_QUATERNI = 8;               // capienza del dorso: al massimo 8 quaterni (128 pagine), deciso da Paolo il 21/12/2026
 const MEMO = "atlantico.configuratore.v1";
 
 // ---------- stato ----------
@@ -67,7 +67,7 @@ function scegliLingua() {
 function carica() {
   try {
     const v = JSON.parse(localStorage.getItem(MEMO));
-    if (v && Array.isArray(v.pila) && v.pila.length && v.pila.every(k => CARTE[k])) return v;
+    if (v && Array.isArray(v.pila) && v.pila.length && v.pila.length <= MAX_QUATERNI && v.pila.every(k => CARTE[k])) return v;
   } catch (e) {}
   return null;
 }
@@ -162,11 +162,12 @@ function disegnaPila() {
       <button type="button" class="az" data-a="togli" data-i="${i}" aria-label="${t.togli}" title="${n === 1 ? t.minimo : t.togli}" ${n === 1 ? "disabled" : ""}>×</button>
     </li>`).join("");
   $("conteggio").textContent = t.conteggio(n);
-  $("avviso").textContent = n > MAX_MORBIDO ? t.avvisoCapienza(MAX_MORBIDO) : "";
+  $("avviso").textContent = n >= MAX_QUATERNI ? t.pieno(MAX_QUATERNI) : "";
   $("codice").textContent = codice();
   // un pulsante per carta; la descrizione della carta si legge sotto le pagine quando la si sfoglia
-  $("tipi").innerHTML = Object.keys(CARTE).map(k => `<li><button type="button" data-k="${k}"
-      aria-label="${esc(t.aggiungiCarta(t.carte[k].nome))}" title="${esc(t.carte[k].desc)}">
+  const pieno = n >= MAX_QUATERNI;
+  $("tipi").innerHTML = Object.keys(CARTE).map(k => `<li><button type="button" data-k="${k}" ${pieno ? "disabled" : ""}
+      aria-label="${esc(t.aggiungiCarta(t.carte[k].nome))}" title="${esc(pieno ? t.pieno(MAX_QUATERNI) : t.carte[k].desc)}">
       <span class="chip" style="background:${CARTE[k].carta}"></span><span class="piu">+</span>${esc(t.carte[k].nome)}</button></li>`).join("");
   $("blocco-taccuino").hidden = !s.includi;
   $("includi").checked = s.includi;
@@ -319,6 +320,7 @@ $("pila").onclick = e => {
 };
 $("tipi").onclick = e => {
   const b = e.target.closest("button[data-k]"); if (!b) return;
+  if (s.pila.length >= MAX_QUATERNI) return;
   s.pila.push(b.dataset.k); sel = s.pila.length - 1; doppiaIx = 0; tutto();
 };
 const suContatore = e => {
