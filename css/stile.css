@@ -5,6 +5,7 @@
    altrove Inter e JetBrains Mono se presenti, poi Helvetica / Arial. */
 :root{
   --ink:#1c1c1b; --soft:#6f6c67; --faint:#a9a59e; --line:#dcd9d3; --bg:#f4f3f0;
+  --arancio:#ec6608;              /* colore d'accento: hover dei bottoni e piede */
   --board:#8f8a82; --spread:#e8e6e1;
   --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
   --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
@@ -166,9 +167,10 @@ small{display:block;color:var(--soft);font-size:12px;line-height:1.35}
 .righe .totale{margin-top:10px;padding-top:12px;border-top:1px solid var(--ink);font-size:17px;font-weight:500}
 .righe .totale .prezzo{font-size:17px}
 .acquista{width:100%;margin:18px 0 10px;padding:15px;background:var(--ink);color:#fff;border:0;font-weight:500;font-size:15px;cursor:pointer;letter-spacing:.01em}
-.acquista:hover:not(:disabled){background:#000}
+.acquista:hover:not(:disabled){background:var(--arancio)}
 .acquista:disabled{opacity:.3;cursor:default}
 .continua{display:block;text-align:center;margin-top:8px;padding:12px;border:1px solid var(--ink);color:var(--ink);text-decoration:none}
+.continua:hover{background:var(--arancio);border-color:var(--arancio);color:var(--ink)}
 .prova{font-family:var(--mono);font-size:11px;background:#fff6d6;border:1px solid #ecd98a;padding:7px 8px;margin:0 0 12px}
 
 /* ---------- dentro Readymag (?embed=1) ---------- */

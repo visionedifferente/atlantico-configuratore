@@ -16,7 +16,7 @@
 .barra-totale{font-family:var(--mono);font-size:13px;white-space:nowrap}
 .barra-totale .etichetta{display:inline}
 .barra-btn{background:var(--ink);color:#fff;border:0;padding:9px 18px;font-size:14px;font-weight:500;text-decoration:none;cursor:pointer;white-space:nowrap}
-.barra-btn:hover:not(:disabled){background:#000}
+.barra-btn:hover:not(:disabled){background:var(--arancio)}
 .barra-btn:disabled{opacity:.3;cursor:default}
 @media (max-width:760px){
   .barra-dentro{padding:0 16px;gap:14px}
@@ -26,7 +26,9 @@
 }
 
 /* ---------- piede ---------- */
-.piede{border-top:1px solid var(--ink);margin-top:72px;padding:36px 24px 28px}
+/* piede arancione: testo nero, perché il bianco sull'arancione si legge poco */
+.piede{background:var(--arancio);color:var(--ink);margin-top:72px;padding:40px 24px 32px}
+.piede .etichetta,.piede .nota{color:var(--ink);opacity:.75}
 .piede-dentro{max-width:1600px;margin:0 auto;display:grid;grid-template-columns:2fr repeat(3,1fr);gap:32px}
 .piede p{margin:0 0 4px}
 .piede .marchio{margin-bottom:6px}
