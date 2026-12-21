@@ -148,41 +148,34 @@ function disegnaSfoglio() {
   $("succ").disabled = doppiaIx === SP.length - 1;
 }
 
-// Sezione del taccuino vista dalla testa: dorso in alto, piatti ai lati, dentro la guida e gli 8 posti dei quaterni.
-// Ogni quaterno è disegnato con i suoi 4 bifogli piegati, nel colore della carta; i posti liberi sono tratteggiati.
+// Sezione del taccuino vista dalla testa, in forma schematica: dorso in alto, piatti ai lati,
+// la guida e gli 8 posti dei quaterni come blocchi pieni nel colore della carta; i posti liberi sono appena accennati.
 // Spessori non in scala. Un clic su una parte la mostra nello sfoglio.
 function disegnaSezione() {
   const t = T(), pila = s.includi ? s.pila : [];
-  const CART = 5, SP = 1.2, GU = 2, Q = (92 - 2 * CART - GU - 10 * SP) / MAX_QUATERNI;   // larghezze in unità del disegno (100 × 140)
-  const Y0 = 4, Y1 = 136, PIEGA = 11;
+  const CART = 5, SP = 1.4, GU = 2, Q = (92 - 2 * CART - GU - 10 * SP) / MAX_QUATERNI;   // larghezze in unità del disegno (100 × 140)
+  const Y0 = 4, Y1 = 136, TESTA = 10.5;
   const parti = [];
+  // il disegno si stira (preserveAspectRatio none): raggi diversi in x e y per angoli che sembrano tondi
+  const blocco = (cls, x, y, w, colore) =>
+    `<rect class="${cls}" x="${x}" y="${y}" width="${w}" height="${Y1 - y}" rx=".9" ry=".45"${colore ? ` style="fill:${colore}"` : ""}/>`;
   const gruppo = (id, etichetta, x, w, dentro) => parti.push(
     `<g class="parte${sel === id ? " sel" : ""}" data-s="${id}" tabindex="0" role="button" aria-label="${esc(etichetta)}"${sel === id ? ' aria-current="true"' : ""}>
       <title>${esc(etichetta)}</title><rect class="presa" x="${x - SP / 2}" y="0" width="${w + SP}" height="140"/>${dentro}</g>`);
-  // fascicolo piegato: n bifogli a U, la piega verso il dorso
-  const fascicolo = (x, w, n, colore) => {
-    let d = "";
-    for (let j = 0; j < n; j++) {
-      const xl = x + j * w / (2 * n), xr = x + w - j * w / (2 * n), yt = PIEGA + j * 1.6, m = (xl + xr) / 2;
-      const path = `M${xl} ${Y1}V${yt + 4}Q${xl} ${yt} ${m} ${yt}Q${xr} ${yt} ${xr} ${yt + 4}V${Y1}`;
-      d += `<path class="foglio" d="${path}${j === 0 ? "Z" : ""}" style="fill:${j === 0 ? colore : "none"}"/>`;
-    }
-    return d;
-  };
   let x = 4;
-  gruppo(FRONTE, t.fronte, x, CART, `<rect class="cartone-s" x="${x}" y="${Y0}" width="${CART}" height="${Y1 - Y0}"/>`);
+  gruppo(FRONTE, t.fronte, x, CART, blocco("cartone-s", x, Y0, CART));
   x += CART + SP;
-  gruppo(GUIDA, `${t.guida} · ${t.fissa}`, x, GU, fascicolo(x, GU, 1, GUIDA_CARTA));
+  gruppo(GUIDA, `${t.guida} · ${t.fissa}`, x, GU, blocco("foglio", x, TESTA, GU, GUIDA_CARTA));
   x += GU + SP;
   for (let i = 0; i < MAX_QUATERNI; i++) {
     const k = pila[i];
-    if (k) gruppo(i, `${t.quaternoDiN(i + 1, MAX_QUATERNI)} · ${t.carte[k].nome}`, x, Q, fascicolo(x, Q, 4, CARTE[k].sezione));
-    else parti.push(`<rect class="libero" x="${x}" y="${PIEGA}" width="${Q}" height="${Y1 - PIEGA}"><title>${esc(t.postoLibero(i + 1))}</title></rect>`);
+    if (k) gruppo(i, `${t.quaternoDiN(i + 1, MAX_QUATERNI)} · ${t.carte[k].nome}`, x, Q, blocco("foglio", x, TESTA, Q, CARTE[k].sezione));
+    else parti.push(blocco("libero", x, TESTA, Q).replace("/>", `><title>${esc(t.postoLibero(i + 1))}</title></rect>`));
     x += Q + SP;
   }
-  gruppo(RETRO, t.retro, x, CART, `<rect class="cartone-s" x="${x}" y="${Y0}" width="${CART}" height="${Y1 - Y0}"/>`);
+  gruppo(RETRO, t.retro, x, CART, blocco("cartone-s", x, Y0, CART));
   // dorso: la tela che unisce i due piatti
-  $("sezione").innerHTML = `<rect class="dorso-s" x="4" y="${Y0}" width="92" height="4.5"/>` + parti.join("");
+  $("sezione").innerHTML = `<rect class="dorso-s" x="4" y="${Y0}" width="92" height="4" rx=".9" ry=".45"/>` + parti.join("");
 }
 
 function disegnaPila() {
@@ -196,7 +189,10 @@ function disegnaPila() {
       <button type="button" class="az" data-a="su" data-i="${i}" aria-label="${t.su}" ${i === 0 ? "disabled" : ""}>↑</button>
       <button type="button" class="az" data-a="giu" data-i="${i}" aria-label="${t.giu}" ${i === n - 1 ? "disabled" : ""}>↓</button>
       <button type="button" class="az" data-a="togli" data-i="${i}" aria-label="${t.togli}" title="${t.togli}">×</button>
-    </li>`).join("") + (n ? "" : `<li class="vuoto-pila"><span class="nota">${esc(t.pilaVuota(MAX_QUATERNI))}</span></li>`);
+    </li>`).join("") +
+    // i posti liberi fino a 8: l'elenco ha sempre la stessa altezza e i riquadri «aggiungi» non si spostano
+    Array.from({ length: Math.max(0, MAX_QUATERNI - n) }, (_, j) => `<li class="libero">
+      <span class="n">${n + j + 1}</span><span class="chip vuoto"></span><span>${t.libero}</span></li>`).join("");
   $("conteggio").textContent = t.conteggio(n, MAX_QUATERNI);
   $("avviso").textContent = n >= MAX_QUATERNI ? t.pieno(MAX_QUATERNI) : t.mancano(MAX_QUATERNI - n);
   $("avviso").classList.toggle("ok", n >= MAX_QUATERNI);

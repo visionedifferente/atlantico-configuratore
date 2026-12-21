@@ -70,7 +70,7 @@ h1{font-size:28px;font-weight:500;letter-spacing:-.02em;line-height:1.1;margin:0
   .basso .nota{grid-column:1/-1;grid-row:2;text-align:left}
   .basso #prec{justify-self:start}.basso #succ{justify-self:end}
 }
-.vista{display:flex;flex-direction:column;gap:14px;background:var(--spread);padding:14px}
+.vista{display:flex;flex-direction:column;gap:14px;background:var(--spread);padding:14px;border-radius:8px}
 .doppia{display:flex;justify-content:center}
 .pg{position:relative;width:50%;aspect-ratio:100/140;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.12),0 8px 24px -16px rgba(0,0,0,.35)}
 .pg img{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -100,13 +100,13 @@ h1{font-size:28px;font-weight:500;letter-spacing:-.02em;line-height:1.1;margin:0
 .spaccato *{vector-effect:non-scaling-stroke}
 .spaccato .dorso-s{fill:#3f3d3a}
 .spaccato .cartone-s{fill:var(--board);stroke:rgba(0,0,0,.25);stroke-width:1}
-.spaccato .foglio{stroke:rgba(0,0,0,.35);stroke-width:1;transition:stroke .15s}
-.spaccato .libero{fill:rgba(0,0,0,.045);stroke:none}
+.spaccato .foglio{stroke:rgba(0,0,0,.2);stroke-width:1;transition:stroke .15s}
+.spaccato .libero{fill:rgba(0,0,0,.04);stroke:none}
 .spaccato .presa{fill:transparent}
 .spaccato .parte{cursor:pointer;outline:none}
 /* passaggio e selezione: si colora solo il bifoglio esterno, i colori della carta restano leggibili */
-.spaccato .parte:hover .foglio:first-of-type,.spaccato .parte:focus-visible .foglio:first-of-type{stroke:var(--arancio)}
-.spaccato .parte.sel .foglio:first-of-type{stroke:var(--arancio);stroke-width:2}
+.spaccato .parte:hover .foglio,.spaccato .parte:focus-visible .foglio{stroke:var(--arancio)}
+.spaccato .parte.sel .foglio{stroke:var(--arancio);stroke-width:2}
 .spaccato .parte:hover .cartone-s,.spaccato .parte:focus-visible .cartone-s,.spaccato .parte.sel .cartone-s{stroke:var(--arancio);stroke-width:2}
 .didascalie{font-family:var(--mono);font-size:11px;color:var(--faint);margin:0}
 
@@ -128,7 +128,9 @@ h1{font-size:28px;font-weight:500;letter-spacing:-.02em;line-height:1.1;margin:0
 .pila li{display:flex;align-items:center;gap:10px;min-height:38px;border-bottom:1px solid var(--line)}
 .pila .apri{flex:1;display:flex;align-items:center;gap:10px;border:0;background:none;padding:8px 0;text-align:left;cursor:pointer}
 .pila .n{width:20px;color:var(--faint);font-family:var(--mono);font-size:11px;flex:none}
-.pila .vuoto-pila{padding:10px 0}
+.pila li.libero{color:var(--faint);padding:8px 0}
+.pila li.libero .n{color:var(--line)}
+.chip.vuoto{background:none;border-style:dashed;border-color:var(--line)}
 .pila li.sel .n{color:var(--ink)}
 .pila li.sel .apri span:last-child{text-decoration:underline;text-underline-offset:4px}
 .pila .fissa{color:var(--faint);font-size:12px;font-family:var(--mono)}

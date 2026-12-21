@@ -9,7 +9,7 @@
 .apertura-claim{font-size:clamp(24px,2.6vw,34px);font-weight:600;letter-spacing:-.02em;line-height:1.15;margin:0 0 14px}
 .apertura-par{font-size:17px;color:var(--soft);max-width:42ch;margin:0}
 .apertura-img{margin:0}
-.apertura-img img,.landing figure img{display:block;width:100%;height:auto}
+.apertura-img img,.landing figure img{display:block;width:100%;height:auto;border-radius:8px}
 .dati{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;list-style:none;margin:24px 0 0;padding:18px 0 0;border-top:1px solid var(--line)}
 .dati li{font-family:var(--mono);font-size:12px;color:var(--soft)}
 @media (max-width:880px){
@@ -128,3 +128,6 @@
 
 /* la fascia a tutta larghezza non deve far scorrere la pagina di lato */
 body{overflow-x:clip}
+
+/* angoli leggermente stondati anche sui riquadri delle foto */
+.segnaposto-img,.foto-carta{border-radius:8px;overflow:hidden}
