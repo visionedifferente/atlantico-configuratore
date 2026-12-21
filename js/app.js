@@ -94,7 +94,7 @@ function pagina(tipo, n) {
   if (tipo !== "G" && CARTE[tipo].nuda) d.classList.add("nuda");
   if (file) {
     const im = new Image();
-    im.src = "assets/pagine/" + file; im.alt = ""; im.decoding = "async";
+    im.src = "/assets/pagine/" + file; im.alt = ""; im.decoding = "async";
     d.appendChild(im);
   }
   d.setAttribute("role", "img");
@@ -168,9 +168,12 @@ function disegnaPila() {
   $("codice").textContent = codice();
   // un pulsante per carta; la descrizione della carta si legge sotto le pagine quando la si sfoglia
   const pieno = n >= MAX_QUATERNI;
-  $("tipi").innerHTML = Object.keys(CARTE).map(k => `<li><button type="button" data-k="${k}" ${pieno ? "disabled" : ""}
-      aria-label="${esc(t.aggiungiCarta(t.carte[k].nome))}" title="${esc(pieno ? t.pieno(MAX_QUATERNI) : t.carte[k].desc)}">
-      <span class="chip" style="background:${CARTE[k].carta}"></span><span class="piu">+</span>${esc(t.carte[k].nome)}</button></li>`).join("");
+  // una carta per riquadro: colore, nome, descrizione e «+»
+  $("tipi").innerHTML = Object.keys(CARTE).map(k => `<li><button type="button" class="riquadro" data-k="${k}" ${pieno ? "disabled" : ""}
+      aria-label="${esc(t.aggiungiCarta(t.carte[k].nome))}">
+      <span class="chip grande" style="background:${CARTE[k].carta}"></span>
+      <span class="t"><b>${esc(t.carte[k].nome)}</b><small>${esc(t.carte[k].desc)}</small></span>
+      <span class="piu" aria-hidden="true">+</span></button></li>`).join("");
   $("blocco-taccuino").hidden = !s.includi;
   $("includi").checked = s.includi;
 }
@@ -178,7 +181,7 @@ function disegnaPila() {
 function contatore(id, chip, nome, desc, q) {
   return `<li><span class="chip" style="background:${chip}"></span>
     <span class="t">${esc(nome)}${desc ? `<small>${esc(desc)}</small>` : ""}</span>
-    <span class="passo"><button type="button" class="quad" data-c="${id}" data-d="-1" aria-label="${T().meno}: ${esc(nome)}" ${q ? "" : "disabled"}>−</button>
+    <span class="quantita"><button type="button" class="quad" data-c="${id}" data-d="-1" aria-label="${T().meno}: ${esc(nome)}" ${q ? "" : "disabled"}>−</button>
     <span class="qta" aria-live="polite">${q}</span>
     <button type="button" class="quad" data-c="${id}" data-d="1" aria-label="${T().piu}: ${esc(nome)}">+</button></span></li>`;
 }
@@ -248,6 +251,9 @@ function disegnaRiepilogo() {
   const btn = $("acquista"), nota = $("acquista-nota");
   btn.disabled = inCorso || statoNegozio !== "ok" || !r.length || mancano.length > 0;
   btn.textContent = inCorso ? t.preparo : t.acquista;
+  // barra fissa in alto: stesso totale e stesso pulsante
+  if ($("barra-totale")) $("barra-totale").textContent = statoNegozio === "ok" && r.length ? soldi(tot) : "—";
+  if ($("barra-acquista")) { $("barra-acquista").disabled = btn.disabled; $("barra-acquista").textContent = btn.textContent; }
   nota.textContent = statoNegozio === "carico" ? t.caricoPrezzi
     : statoNegozio === "errore" ? t.erroreNegozio
     : mancano.length ? t.esaurito(mancano.map(nome).join(", "))
@@ -304,7 +310,7 @@ function disegnaTesti() {
   document.documentElement.lang = lingua;
   document.querySelectorAll("[data-t]").forEach(e => { const v = t[e.dataset.t]; if (typeof v === "string") e.textContent = v; });
   const langs = Object.keys(TESTI);
-  $("lingue").innerHTML = langs.length > 1 && !LINGUA_FISSA ? langs.map(l =>
+  if ($("lingue")) $("lingue").innerHTML = langs.length > 1 && !LINGUA_FISSA ? langs.map(l =>
     `<button type="button" data-l="${l}" aria-pressed="${l === lingua}">${TESTI[l].lingua}</button>`).join("") : "";
 }
 
@@ -343,8 +349,9 @@ $("base").onclick = () => { s.pila = [...BASE]; sel = -1; doppiaIx = 0; tutto();
 $("copertina").onclick = () => { retro = !retro; disegnaOggetto(); };
 $("prec").onclick = () => { if (doppiaIx > 0) { doppiaIx--; disegnaSfoglio(); } };
 $("succ").onclick = () => { if (doppiaIx < doppie().length - 1) { doppiaIx++; disegnaSfoglio(); } };
-$("lingue").onclick = e => { const b = e.target.closest("button[data-l]"); if (b) { lingua = b.dataset.l; tutto(); } };
+if ($("lingue")) $("lingue").onclick = e => { const b = e.target.closest("button[data-l]"); if (b) { lingua = b.dataset.l; tutto(); } };
 $("acquista").onclick = acquista;
+if ($("barra-acquista")) $("barra-acquista").onclick = acquista;
 document.addEventListener("keydown", e => {
   if (e.target.closest && e.target.closest("input,textarea")) return;
   if (e.key === "ArrowLeft") $("prec").click();

@@ -28,12 +28,12 @@ ul{list-style:none;margin:0;padding:0}
     padding:28px 24px 40px;align-items:start}
   .testa{grid-column:1/-1}
   /* la colonna sinistra resta ferma e tutta visibile: le pagine si adattano all'altezza della finestra */
-  .sinistra{display:flex;flex-direction:column;gap:20px;position:sticky;top:16px}
+  .sinistra{display:flex;flex-direction:column;gap:20px;position:sticky;top:72px}   /* 56 px di barra + 16 */
   .sinistra>*{order:0}
   /* altezza disponibile = finestra − margini − titolo e frecce dello sfoglio − taccuino chiuso (16vh di copertina) */
   .sinistra .oggetti{--cw:clamp(100px,16vh,200px)}
   .sinistra{container-type:inline-size}
-  .sinistra .pg{width:min(calc((100cqw - 40px) / 2),calc((77.8vh - 184px) / 1.4))}
+  .sinistra .pg{width:min(calc((100cqw - 40px) / 2),calc((77.8vh - 240px) / 1.4))}
   .sinistra .doppia{align-self:center;width:fit-content}
   .sinistra .sfoglio .riga-nav{width:100%}
   .destra{display:flex;flex-direction:column;gap:0}
@@ -138,7 +138,7 @@ h1{font-size:28px;font-weight:500;letter-spacing:-.02em;line-height:1.1;margin:0
 .codice{font-family:var(--mono);font-size:13px;word-break:break-all}
 
 /* aggiungi un quaterno: tre pulsanti in fila */
-.tipi{display:flex;flex-wrap:wrap;gap:8px}
+.tipi{display:flex;flex-direction:column;gap:10px}
 .tipi button{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;padding:9px 14px 9px 12px;cursor:pointer}
 .tipi button:hover:not(:disabled){border-color:var(--ink)}
 .tipi button:disabled{opacity:.35;cursor:default}
@@ -149,7 +149,7 @@ h1{font-size:28px;font-weight:500;letter-spacing:-.02em;line-height:1.1;margin:0
 .contatori li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
 .contatori .t{flex:1}
 small{display:block;color:var(--soft);font-size:12px;line-height:1.35}
-.passo{display:flex;align-items:center;border:1px solid var(--line);flex:none}
+.quantita{display:flex;align-items:center;border:1px solid var(--line);flex:none}
 .quad{border:0;background:none;width:32px;height:32px;cursor:pointer;font-size:15px}
 .quad:hover:not(:disabled){background:var(--spread)}
 .quad:disabled{color:var(--faint);cursor:default}
@@ -176,3 +176,25 @@ small{display:block;color:var(--soft);font-size:12px;line-height:1.35}
 .embed .app{padding:4px 12px 12px;max-width:none}
 .embed .testa h1,.embed .testa .sotto{display:none}
 .embed .testa:has(.lingue:empty){display:none}
+
+/* ---------- passi «Nero. Grigio.» (come la pagina d'acquisto Apple) ---------- */
+.passo{font-family:var(--sans);font-size:24px;line-height:1.2;font-weight:600;letter-spacing:-.015em;margin:72px 0 18px;color:var(--ink)}
+.passo::before{content:attr(data-n);display:block;font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:.04em;color:var(--faint);margin-bottom:8px}
+.passo .grigio{color:var(--faint);font-weight:600}
+.titolo-riga{border-top:0;align-items:flex-end;margin:0 0 10px}
+.titolo-riga .passo{margin:0}
+.compositore>.titolo-riga:first-child .passo{margin-top:0}
+.interruttore{padding-top:0;padding-bottom:4px}
+@media (max-width:879px){.passo{font-size:21px;margin-top:48px}}
+
+/* ---------- carte come riquadri ---------- */
+.riquadro{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:1px solid var(--line);border-radius:12px;
+  background:#fff;padding:14px 16px;cursor:pointer;transition:border-color .15s}
+.riquadro:hover:not(:disabled){border-color:var(--ink)}
+.riquadro:disabled{opacity:.4;cursor:default}
+.riquadro .t{flex:1}
+.riquadro b{display:block;font-weight:500;font-size:15px}
+.riquadro .piu{font-size:22px;line-height:1;color:var(--soft);font-family:var(--sans)}
+.chip.grande{width:22px;height:31px}
+.sottotitolo{margin:26px 0 10px}
+.testa h1{font-size:34px;font-weight:600;letter-spacing:-.025em}

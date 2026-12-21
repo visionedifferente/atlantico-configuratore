@@ -1,6 +1,11 @@
-# atlantico · configuratore
+# atlantico · sito e configuratore
 
-Piccola web app statica (HTML, CSS, JavaScript senza framework). Si compone il taccuino, si vede il risultato e si va al checkout di Shopify. Si inserisce nel sito Readymag con un Code widget.
+Sito statico (HTML, CSS, JavaScript senza framework) su **https://atlantico.visionedifferente.com**:
+
+- **/** la landing: racconto del taccuino, la pagina bianca, le carte, l'archivio;
+- **/componi/** il configuratore: si compone il taccuino, si vede il risultato e si va al checkout di Shopify.
+
+Readymag (visionedifferente.com) ha solo un link «atlantico» nel menu verso questo sito (decisione del 21/12/2026: tutto in codice).
 
 > Documento in costruzione: la parte **Shopify** si completa quando il negozio esiste.
 
@@ -8,14 +13,21 @@ Piccola web app statica (HTML, CSS, JavaScript senza framework). Si compone il t
 
 | Percorso | Cosa contiene |
 |---|---|
-| `index.html`, `css/`, `js/` | Il configuratore. |
-| `js/testi.js` | Tutti i testi, in italiano e in inglese. |
+| `index.html` | La landing. |
+| `componi/index.html` | Il configuratore. |
+| `css/stile.css` | Colori, caratteri e configuratore. |
+| `css/sito.css` | Barra fissa in alto e piede, comuni a tutte le pagine. |
+| `css/landing.css` | La landing. |
+| `js/sito.js` | Barra, piede e lingua, comuni a tutte le pagine. Qui ci sono anche i testi del piede (contatti, P.IVA, link legali: segnaposto). |
+| `js/testi-landing.js` | Testi della landing, IT/EN. |
+| `js/testi.js` | Testi del configuratore, IT/EN. |
+| `js/app.js` | Il configuratore. |
 | `js/negozio-config.js` | Collegamento a Shopify: l'unico file da cambiare per passare al negozio vero. |
 | `assets/pagine/` | Le pagine in SVG, ricavate dai PDF di stampa. Non si modificano a mano. |
+| `assets/immagini/` | Doppie pagine e guida per la landing, ricavate dalle pagine di stampa. |
 | `strumenti/pdf_in_svg.py` | Rigenera `assets/pagine/` da `../01_STAMPA`. |
-| `readymag/` | I blocchi da incollare in Readymag. |
-| `readymag/kit/` | Kit per la landing: testi IT/EN, link dei pulsanti, immagini, istruzioni di montaggio (`MONTAGGIO.md`). |
-| `strumenti/kit_immagini.py` | Rigenera le immagini del kit dalle pagine di stampa. |
+| `strumenti/kit_immagini.py` | Rigenera `assets/immagini/`. |
+| `readymag/` | Vecchi blocchi per il Code widget. Non servono più, ma se sono ancora incollati funzionano: portano a `/componi/`. |
 | `prove/` | Pagine di prova. Non vanno pubblicate. |
 
 ## Aggiornare le pagine dopo una modifica a `genera.py`
@@ -24,6 +36,9 @@ Piccola web app statica (HTML, CSS, JavaScript senza framework). Si compone il t
 2. Dalla cartella `05_SITO`, lancia:
    ```bash
    python3 strumenti/pdf_in_svg.py
+   ```
+   ```bash
+   python3 strumenti/kit_immagini.py
    ```
 3. Pubblica di nuovo il sito.
 
@@ -37,7 +52,8 @@ python3 -m http.server 8765 --bind 127.0.0.1
 
 Poi apri questi indirizzi nel browser:
 
-- http://127.0.0.1:8765: il configuratore;
+- http://127.0.0.1:8765: la landing;
+- http://127.0.0.1:8765/componi/: il configuratore;
 - http://127.0.0.1:8765/prove/readymag.html: il configuratore dentro riquadri grandi come i Code widget, anche con lo Scale Layout simulato;
 - http://127.0.0.1:8765/prove/iframe.html: il pulsante «acquista» dentro un iframe, nel caso normale e in quello che vieta di cambiare pagina.
 
@@ -45,49 +61,19 @@ Poi apri questi indirizzi nel browser:
 
 | Parametro | Effetto |
 |---|---|
-| `?lang=it` / `?lang=en` | Lingua. Senza il parametro, il configuratore segue quella del browser. |
-| `?ricarica=B` / `Y` / `L` | Arrivo dalla landing: un quaterno sciolto di quella carta, senza taccuino. |
+| `?lang=it` / `?lang=en` | Lingua, su tutte le pagine. Senza il parametro si segue quella del browser. I link interni la portano con sé. |
+| `/componi/?ricarica=B` / `Y` / `L` | Arrivo dalla landing: un quaterno sciolto di quella carta, senza taccuino. |
 | `?archivio=1` | Arrivo dalla landing: un archivio, senza taccuino. |
 | `?taccuino=1` | Arrivo dalla landing: il taccuino incluso (è già il comportamento normale). |
-| `?embed=1` | Modalità Readymag: sfondo trasparente e niente titolo. Se c'è anche `lang`, sparisce il selettore della lingua. |
+| `?embed=1` | Vecchia modalità Readymag: niente barra né piede, sfondo trasparente. |
+
+Gli indirizzi vecchi della home con questi parametri (es. `/?embed=1&lang=it`) vengono portati da soli a `/componi/`.
 
 ## Readymag
 
-Il configuratore entra in Readymag dentro un **Code widget con «Use iFrame» attivo**. Il riquadro di Readymag ha un'altezza fissa, che decidi tu nell'editor, e non si allunga da solo. Se il contenuto è più alto, scorre all'interno del riquadro.
+In Readymag basta un link «atlantico» nel menu di visionedifferente.com verso `https://atlantico.visionedifferente.com/` (e `…/?lang=en` per la versione inglese).
 
-### Prima di cominciare
-
-Il configuratore è pubblicato su https://atlantico.visionedifferente.com. I blocchi in `readymag/` puntano già lì.
-
-### Passo per passo
-
-1. Nel progetto visionedifferente.com crea la pagina **atlantico**. Se vuoi anche l'inglese, crea una seconda pagina, per esempio **atlantico-en**.
-2. Aggiungi un **Code widget** alla pagina.
-3. Apri `readymag/widget-it.html`, copia **tutto** il contenuto e incollalo nel widget. Per la pagina inglese usa `readymag/widget-en.html`.
-4. Controlla che il blocco punti a `https://atlantico.visionedifferente.com/`.
-5. Attiva l'opzione **Use iFrame** del widget.
-6. Dai al riquadro queste misure:
-
-   | Layout | Larghezza del riquadro | Altezza consigliata |
-   |---|---|---|
-   | Desktop, due colonne («scheda prodotto») | 880 px o più | **800 px**, cioè circa uno schermo |
-   | Sotto gli 880 px, una colonna | da 320 a 879 px | **2400 px** |
-   | Telefono (layout mobile) | 320 px | **2400 px** |
-
-   Su desktop il riquadro è volutamente più basso del contenuto: la colonna destra scorre dentro il riquadro, mentre la colonna sinistra (pagine e taccuino chiuso) resta ferma e sempre visibile. Le pagine si adattano all'altezza del riquadro. Se lo fai più alto di uno schermo, la colonna sinistra non può più restare ferma, perché a scorrere è la pagina Readymag e non il riquadro.
-7. Apri l'anteprima e controlla che:
-   - si vedano le pagine e i prezzi;
-   - il pulsante «acquista» porti al pagamento. Può aprirlo nella stessa scheda, oppure mostrare il link «continua al pagamento ↗», che lo apre in una nuova scheda. Vanno bene tutti e due.
-
-### Scale Layout
-
-Il configuratore si adatta alla **larghezza del riquadro**, non a quella della finestra. Con lo Scale Layout, Readymag ingrandisce o rimpicciolisce l'intero riquadro, e il configuratore resta impaginato come alla misura progettata.
-
-Nella simulazione ha funzionato sia ingrandito sia ridotto. C'è però un limite: a scala ridotta si riduce anche il testo. Un riquadro progettato a 1024 px e visto in una finestra di 800 px porta il testo da 14 a circa 11 px. Se ti sembra troppo piccolo, conviene un layout mobile separato invece di affidarsi solo alla scala.
-
-### Altezza automatica (per altri siti)
-
-Il configuratore comunica alla pagina che lo ospita la propria altezza, con il messaggio `{ tipo: "atlantico:altezza", altezza: <px> }`. In Readymag non serve, perché il riquadro ha altezza fissa. Sarebbe invece utile se un giorno il configuratore finisse in una pagina Shopify o in un altro sito.
+Se la pagina con il Code widget esiste ancora, si può cancellare. Se resta, continua a funzionare.
 
 ## Decisioni da riportare nei file di stampa
 
@@ -96,7 +82,7 @@ Il configuratore comunica alla pagina che lo ospita la propria altezza, con il m
 
 ## Pubblicazione
 
-Il configuratore è ospitato gratis su **GitHub Pages** e risponde all'indirizzo **https://atlantico.visionedifferente.com**.
+Il sito è ospitato gratis su **GitHub Pages** e risponde all'indirizzo **https://atlantico.visionedifferente.com**.
 
 - **Repository:** `visionedifferente/atlantico-configuratore`, pubblico. Il piano gratuito di Pages lo richiede.
 - **Esclusi dal repository** (vedi `.gitignore`): `CLAUDE.md` e `prove/`.
@@ -112,7 +98,7 @@ Il configuratore è ospitato gratis su **GitHub Pages** e risponde all'indirizzo
 
 ### Al lancio
 
-Togli da `index.html` la riga `<meta name="robots" content="noindex">`. Serve solo finché il negozio è quello di prova.
+Togli da `index.html` e da `componi/index.html` la riga `<meta name="robots" content="noindex">`. Serve solo finché il negozio è quello di prova. Compila anche i segnaposto del piede in `js/sito.js`.
 
 ## Shopify
 

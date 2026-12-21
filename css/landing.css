@@ -1,0 +1,64 @@
+/* atlantico · landing (home). Stessi colori e caratteri del configuratore (stile.css). */
+.landing{max-width:1600px;margin:0 auto;padding:0 24px}
+@media (max-width:760px){.landing{padding:0 16px}}
+
+/* apertura */
+.apertura{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:48px;align-items:center;padding:56px 0 24px}
+.apertura h1{font-size:clamp(56px,8vw,112px);font-weight:600;letter-spacing:-.045em;line-height:.95;margin:0}
+.apertura-sotto{font-family:var(--mono);font-size:13px;letter-spacing:.04em;color:var(--soft);margin:14px 0 36px}
+.apertura-claim{font-size:clamp(24px,2.6vw,34px);font-weight:600;letter-spacing:-.02em;line-height:1.15;margin:0 0 14px}
+.apertura-par{font-size:17px;color:var(--soft);max-width:42ch;margin:0}
+.apertura-img{margin:0}
+.apertura-img img,.landing figure img{display:block;width:100%;height:auto}
+.dati{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;list-style:none;margin:24px 0 0;padding:18px 0 0;border-top:1px solid var(--line)}
+.dati li{font-family:var(--mono);font-size:12px;color:var(--soft)}
+@media (max-width:880px){
+  .apertura{grid-template-columns:1fr;gap:28px;padding-top:32px}
+  .dati{grid-template-columns:1fr 1fr}
+}
+
+/* azioni */
+.azioni{display:flex;flex-wrap:wrap;align-items:center;gap:22px;margin:30px 0 0}
+.btn-pieno{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;padding:14px 26px;font-weight:500}
+.btn-pieno:hover{background:#000}
+.btn-vuoto{display:inline-block;border:1px solid var(--ink);color:var(--ink);text-decoration:none;padding:11px 18px;font-size:14px}
+.btn-vuoto:hover{background:var(--ink);color:#fff}
+.landing .testo-btn{text-decoration:underline;text-decoration-color:var(--line)}
+
+/* sezioni: titoli «Nero. Grigio.» come nel configuratore */
+.sezione{padding:96px 0 0}
+.sezione .passo{font-size:clamp(28px,3.2vw,44px);letter-spacing:-.025em;margin:0 0 40px;max-width:24ch}
+.sezione .passo::before{content:none}
+.due{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:56px;align-items:start}
+.due.inverso{grid-template-columns:minmax(0,.8fr) minmax(0,1fr)}
+@media (max-width:880px){.due,.due.inverso{grid-template-columns:1fr;gap:28px}.sezione{padding-top:72px}}
+.testo-lungo{font-size:17px;line-height:1.55;max-width:60ch}
+.testo-lungo p{margin:0 0 16px}
+.testo-lungo.stretto{max-width:52ch}
+.landing figure{margin:0}
+.landing figcaption{margin-top:10px}
+.pagina-singola{max-width:420px}
+
+.dati-tecnici{margin:28px 0 0;border-top:1px solid var(--line)}
+.dati-tecnici div{display:grid;grid-template-columns:minmax(110px,.4fr) 1fr;gap:16px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.dati-tecnici dt{font-family:var(--mono);font-size:12px;color:var(--soft);padding-top:2px}
+.dati-tecnici dd{margin:0}
+
+.voci{margin:24px 0 0;padding-left:1.4em;font-size:16px}
+.voci li{margin:0 0 10px}
+.voci b{font-weight:500}
+
+/* le carte */
+.tre{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;list-style:none;margin:0;padding:0}
+@media (max-width:880px){.tre{grid-template-columns:1fr}}
+.carta-scheda img{display:block;width:100%;height:auto;margin-bottom:18px}
+.carta-scheda h3{font-size:22px;font-weight:600;letter-spacing:-.015em;margin:0 0 6px}
+.carta-scheda p{color:var(--soft);margin:0 0 18px;min-height:3em}
+
+/* archivio: segnaposto finché non c'è la foto */
+.segnaposto-img{aspect-ratio:4/3;background:var(--spread);display:grid;place-items:center;font-family:var(--mono);font-size:12px;color:var(--faint)}
+
+/* chiusura */
+.chiusura{padding:120px 0 24px;text-align:center}
+.chiusura p:first-child{font-size:clamp(26px,3vw,40px);font-weight:600;letter-spacing:-.02em;margin:0 auto;max-width:22ch}
+.chiusura .azioni{justify-content:center}

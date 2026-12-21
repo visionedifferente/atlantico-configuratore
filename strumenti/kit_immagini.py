@@ -4,7 +4,7 @@ Immagini per la landing in Readymag, ricavate dalle pagine di stampa (assets/pag
 
     python3 strumenti/kit_immagini.py
 
-Scrive readymag/kit/immagini/*.svg e, con QuickLook di macOS, i PNG a 2400 px.
+Scrive assets/immagini/*.svg e, con QuickLook di macOS, i PNG a 2400 px.
 Si rilancia dopo strumenti/pdf_in_svg.py, se cambiano i file di stampa.
 """
 import os, re, subprocess, shutil, tempfile
@@ -12,7 +12,7 @@ import os, re, subprocess, shutil, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITO = os.path.dirname(HERE)
 PAG = os.path.join(SITO, "assets", "pagine")
-OUT = os.path.join(SITO, "readymag", "kit", "immagini")
+OUT = os.path.join(SITO, "assets", "immagini")
 CARTA = {"bianca": "#f7f6f2", "gialla": "#f1d97a", "guida": "#f7f6f2"}
 FONDO = "#e8e6e1"                       # lo stesso fondo dello sfoglio nel configuratore
 

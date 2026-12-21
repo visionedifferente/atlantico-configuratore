@@ -3,95 +3,120 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>atlantico · configuratore</title>
-<meta name="description" content="Componi il tuo taccuino atlantico: guida fissa e quaterni da 16 pagine su carta bianca, gialla o lucido.">
+<script>
+  // vecchi indirizzi del configuratore (blocco Readymag, link con ?ricarica…): li porto a /componi/
+  (function () {
+    var q = new URLSearchParams(location.search);
+    if (["embed", "ricarica", "archivio", "taccuino"].some(function (k) { return q.has(k); }))
+      location.replace("/componi/" + location.search + location.hash);
+  })();
+</script>
+<title>atlantico · taccuino a quaterni</title>
+<meta name="description" content="Un taccuino tascabile che si compone: quaterni da 16 pagine su carta bianca, gialla o lucido, tenuti da un elastico.">
 <meta name="color-scheme" content="light">
-<!-- finché il negozio è quello di prova il configuratore non va nei motori di ricerca: togliere al lancio -->
+<!-- finché il negozio è quello di prova il sito non va nei motori di ricerca: togliere al lancio -->
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="css/stile.css">
+<link rel="stylesheet" href="/css/stile.css">
+<link rel="stylesheet" href="/css/sito.css">
+<link rel="stylesheet" href="/css/landing.css">
 </head>
 <body>
-<div class="app" id="app">
-  <header class="testa">
-    <div>
-      <h1 data-t="titolo">atlantico</h1>
-      <p class="sotto" data-t="sottotitolo"></p>
+<header id="barra"></header>
+
+<main class="landing">
+  <section class="apertura">
+    <div class="apertura-testo">
+      <h1 data-t="aperturaTitolo">atlantico</h1>
+      <p class="apertura-sotto" data-t="aperturaSotto"></p>
+      <p class="apertura-claim" data-t="aperturaClaim"></p>
+      <p class="apertura-par" data-t="aperturaTesto"></p>
+      <p class="azioni">
+        <a class="btn-pieno" data-link="/componi/" data-t="componi"></a>
+        <a class="testo-btn" data-link="/#carte" data-t="scopriCarte"></a>
+      </p>
     </div>
-    <div class="lingue" id="lingue" role="group" aria-label="lingua / language"></div>
-  </header>
+    <figure class="apertura-img"><img src="/assets/immagini/doppia-bianca.svg" alt="" width="2400" height="1745"></figure>
+    <ul class="dati" id="dati"></ul>
+  </section>
 
-  <!-- colonna sinistra: si guarda. Su desktop resta ferma mentre a destra si compone -->
-  <div class="sinistra">
-    <section class="sfoglio" aria-live="polite">
-      <div class="riga-nav">
-        <p class="etichetta" id="sf-titolo"></p>
-        <div class="schede" id="schede"></div>
+  <section class="sezione" id="come">
+    <h2 class="passo"><span data-t="comeA"></span> <span class="grigio" data-t="comeB"></span></h2>
+    <div class="due">
+      <div class="testo-lungo">
+        <p data-t="come1"></p>
+        <p data-t="come2"></p>
+        <p data-t="come3"></p>
+        <dl class="dati-tecnici" id="scheda"></dl>
       </div>
-      <div class="doppia" id="doppia"></div>
-      <div class="riga-nav basso">
-        <button type="button" class="testo-btn" id="prec" data-t="indietro"></button>
-        <span class="nota" id="sf-nota"></span>
-        <button type="button" class="testo-btn" id="succ" data-t="avanti"></button>
+      <figure>
+        <img src="/assets/immagini/guida-2-3.svg" alt="" loading="lazy" width="2400" height="1745">
+        <figcaption class="nota" data-t="didGuida"></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sezione" id="pagina">
+    <h2 class="passo"><span data-t="paginaA"></span> <span class="grigio" data-t="paginaB"></span></h2>
+    <div class="due inverso">
+      <figure class="pagina-singola"><img src="/assets/immagini/pagina-bianca.svg" alt="" loading="lazy" width="1800" height="2400"></figure>
+      <div class="testo-lungo">
+        <p data-t="pagina1"></p>
+        <ol class="voci" id="voci"></ol>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="oggetto" aria-labelledby="t-oggetto">
-      <div class="oggetti">
-        <button class="copertina" id="copertina" type="button" aria-describedby="t-oggetto-nota"></button>
-        <div class="dorso" id="dorso" aria-hidden="true"></div>
-        <div class="taglio" id="taglio" aria-hidden="true"></div>
+  <section class="sezione" id="carte">
+    <h2 class="passo"><span data-t="carteA"></span> <span class="grigio" data-t="carteB"></span></h2>
+    <ul class="tre" id="carte-elenco"></ul>
+  </section>
+
+  <section class="sezione" id="cambiare">
+    <h2 class="passo"><span data-t="cambiaA"></span> <span class="grigio" data-t="cambiaB"></span></h2>
+    <p class="testo-lungo stretto" data-t="cambia1"></p>
+  </section>
+
+  <section class="sezione" id="archivio">
+    <h2 class="passo"><span data-t="archivioA"></span> <span class="grigio" data-t="archivioB"></span></h2>
+    <div class="due">
+      <div class="segnaposto-img" aria-hidden="true">[foto archivio]</div>
+      <div class="testo-lungo">
+        <p data-t="archivio1"></p>
+        <p class="azioni"><a class="btn-vuoto" data-link="/componi/?archivio=1" data-t="aggiungiArchivio"></a></p>
       </div>
-      <div class="oggetto-testo">
-        <p class="etichetta" id="t-oggetto" data-t="oggetto"></p>
-        <p class="didascalie" aria-hidden="true"><span id="cap-copertina"></span> · <span data-t="dorso"></span> · <span data-t="taglio"></span></p>
-        <p class="nota" id="t-oggetto-nota"><span data-t="oggettoNota"></span> <span data-t="copertinaNota"></span></p>
-      </div>
-    </section>
-  </div>
+    </div>
+  </section>
 
-  <!-- colonna destra: si compone e si compra -->
-  <div class="destra">
-    <section class="compositore">
-      <div class="titolo-riga">
-        <h2 class="titolo" data-n="01" data-t="composizione"></h2>
-        <label class="interruttore"><input type="checkbox" id="includi" checked> <span data-t="includi"></span></label>
-      </div>
-      <div id="blocco-taccuino">
-        <ul class="pila" id="pila"></ul>
-        <div class="somma">
-          <span id="conteggio"></span>
-          <span class="avviso" id="avviso"></span>
-          <code class="codice" id="codice"></code>
-          <button type="button" class="testo-btn" id="base" data-t="base"></button>
-        </div>
-        <p class="sottotitolo" data-t="aggiungi"></p>
-        <ul class="tipi" id="tipi"></ul>
-      </div>
+  <section class="chiusura">
+    <p data-t="chiusura"></p>
+    <p class="azioni"><a class="btn-pieno" data-link="/componi/" data-t="chiusuraBtn"></a></p>
+  </section>
+</main>
 
-    </section>
+<footer id="piede"></footer>
 
-    <section class="extra">
-      <h2 class="titolo" data-n="02" data-t="ricariche"></h2>
-      <p class="nota" data-t="ricaricheNota"></p>
-      <ul class="contatori" id="ricariche"></ul>
-      <ul class="contatori" id="altro"></ul>
-    </section>
-
-    <section class="riepilogo">
-      <h2 class="titolo" data-n="03" data-t="riepilogo"></h2>
-      <p class="prova" id="prova" data-t="negozioProva" hidden></p>
-      <ul class="righe" id="righe"></ul>
-      <button type="button" class="acquista" id="acquista" disabled></button>
-      <p class="nota" id="acquista-nota" aria-live="polite"></p>
-      <a class="continua" id="continua" target="_blank" rel="noopener" data-t="continua" hidden></a>
-    </section>
-  </div>
-</div>
-
-<script src="assets/pagine/pagine.js"></script>
-<script src="js/testi.js"></script>
-<script src="js/negozio-config.js"></script>
-<script src="js/negozio.js"></script>
-<script src="js/app.js"></script>
+<script src="/js/sito.js"></script>
+<script src="/js/testi-landing.js"></script>
+<script>
+(function () {
+  "use strict";
+  var S = ATLANTICO_SITO, T = ATLANTICO_LANDING[S.lingua];
+  S.avvia("landing");
+  document.title = T.titoloPagina;
+  document.querySelector('meta[name="description"]').content = T.descrizione;
+  document.querySelectorAll("[data-t]").forEach(function (e) { if (typeof T[e.dataset.t] === "string") e.textContent = T[e.dataset.t]; });
+  document.querySelectorAll("[data-link]").forEach(function (e) { e.href = S.conLingua(e.dataset.link); });
+  var esc = function (v) { return String(v).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  document.getElementById("dati").innerHTML = T.dati.map(function (d) { return "<li>" + esc(d) + "</li>"; }).join("");
+  document.getElementById("scheda").innerHTML = T.scheda.map(function (r) { return "<div><dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd></div>"; }).join("");
+  document.getElementById("voci").innerHTML = T.paginaVoci.map(function (r) { return "<li><b>" + esc(r[0]) + "</b> · " + esc(r[1]) + "</li>"; }).join("");
+  var IMG = { B: "doppia-bianca.svg", Y: "doppia-gialla.svg", L: "lucido-su-bianca.svg" };
+  document.getElementById("carte-elenco").innerHTML = ["B", "Y", "L"].map(function (k) {
+    return '<li class="carta-scheda"><img src="/assets/immagini/' + IMG[k] + '" alt="" loading="lazy" width="2400" height="1745">' +
+      "<h3>" + esc(T.carte[k][0]) + "</h3><p>" + esc(T.carte[k][1]) + "</p>" +
+      '<a class="btn-vuoto" href="' + S.conLingua("/componi/?ricarica=" + k) + '">' + esc(T.ricarica) + " →</a></li>";
+  }).join("");
+})();
+</script>
 </body>
 </html>

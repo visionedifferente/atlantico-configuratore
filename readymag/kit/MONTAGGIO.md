@@ -1,3 +1,5 @@
+> **Non più in uso (21/12/2026).** La landing ora è nel sito stesso (`/index.html`, testi in `js/testi-landing.js`), non in Readymag. Questo kit resta come archivio.
+
 # atlantico · come montare la landing in Readymag
 
 Il kit contiene:

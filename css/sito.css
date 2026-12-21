@@ -1,0 +1,46 @@
+/* atlantico · parti comuni del sito: barra fissa in alto e piede con le informazioni.
+   Si usa insieme a stile.css (colori, caratteri e regole di base). */
+
+/* ---------- barra in alto: resta ferma mentre si scorre ---------- */
+.barra{position:sticky;top:0;z-index:50;background:rgba(244,243,240,.9);
+  -webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.barra-dentro{max-width:1600px;margin:0 auto;height:56px;display:flex;align-items:center;gap:28px;padding:0 24px}
+.marchio{font-family:var(--sans);font-weight:500;font-size:19px;letter-spacing:-.02em;color:var(--ink);text-decoration:none;margin:0}
+.menu{display:flex;gap:22px}
+.menu a{color:var(--soft);text-decoration:none;font-size:14px}
+.menu a:hover{color:var(--ink)}
+.barra-dx{display:flex;align-items:center;gap:18px;margin-left:auto}
+.lingue-sito{display:flex;gap:2px}
+.lingue-sito a{font-family:var(--mono);font-size:11px;color:var(--faint);padding:4px 5px;text-decoration:none}
+.lingue-sito a[aria-current="true"]{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.barra-totale{font-family:var(--mono);font-size:13px;white-space:nowrap}
+.barra-totale .etichetta{display:inline}
+.barra-btn{background:var(--ink);color:#fff;border:0;padding:9px 18px;font-size:14px;font-weight:500;text-decoration:none;cursor:pointer;white-space:nowrap}
+.barra-btn:hover:not(:disabled){background:#000}
+.barra-btn:disabled{opacity:.3;cursor:default}
+@media (max-width:760px){
+  .barra-dentro{padding:0 16px;gap:14px}
+  .menu{display:none}
+  .barra-dx{gap:12px}
+  .barra-totale .etichetta{display:none}
+}
+
+/* ---------- piede ---------- */
+.piede{border-top:1px solid var(--ink);margin-top:72px;padding:36px 24px 28px}
+.piede-dentro{max-width:1600px;margin:0 auto;display:grid;grid-template-columns:2fr repeat(3,1fr);gap:32px}
+.piede p{margin:0 0 4px}
+.piede .marchio{margin-bottom:6px}
+.piede .etichetta{margin-bottom:10px}
+.piede ul{list-style:none;margin:0;padding:0}
+.piede li{margin:0 0 6px}
+.piede a{color:var(--ink);text-decoration:none;font-size:14px}
+.piede a:hover{text-decoration:underline;text-underline-offset:4px}
+.piede-legale{max-width:1600px;margin:32px auto 0}
+@media (max-width:760px){
+  .piede{padding:32px 16px 24px}
+  .piede-dentro{grid-template-columns:1fr 1fr;gap:24px}
+  .piede-marchio{grid-column:1/-1}
+}
+
+/* dentro Readymag (?embed=1) la barra e il piede non servono */
+.embed .barra,.embed .piede{display:none}

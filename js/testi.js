@@ -4,8 +4,11 @@
 window.ATLANTICO_TESTI = {
   it: {
     lingua: "IT",
-    titolo: "atlantico",
-    sottotitolo: "taccuino a quaterni · componi il tuo",
+    titolo: "Componi il tuo atlantico",
+    sottotitolo: "Scegli i quaterni, mettili nell'ordine che vuoi.",
+    passo1: "Quaterni.", passo1b: "Scegli le carte e l'ordine.",
+    passo2: "Ricariche e archivio.", passo2b: "Per quando un quaterno è finito.",
+    passo3: "Riepilogo.", passo3b: "Controlla e acquista.",
     oggetto: "Il taccuino chiuso",
     oggettoNota: "Clicca la copertina per girarla.",
     fronte: "piatto anteriore", retro: "piatto posteriore", dorso: "dorso", taglio: "taglio",
@@ -56,8 +59,11 @@ window.ATLANTICO_TESTI = {
   },
   en: {
     lingua: "EN",
-    titolo: "atlantico",
-    sottotitolo: "notebook of quaterni · build your own",
+    titolo: "Build your atlantico",
+    sottotitolo: "Choose your quaterni, put them in the order you like.",
+    passo1: "Quaterni.", passo1b: "Choose the papers and the order.",
+    passo2: "Refills and archive.", passo2b: "For when a quaterno is full.",
+    passo3: "Summary.", passo3b: "Check and buy.",
     oggetto: "The closed notebook",
     oggettoNota: "Click the cover to turn it over.",
     fronte: "front cover", retro: "back cover", dorso: "spine", taglio: "edge",
