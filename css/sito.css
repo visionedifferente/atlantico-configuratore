@@ -46,3 +46,27 @@
 
 /* dentro Readymag (?embed=1) la barra e il piede non servono */
 .embed .barra,.embed .piede{display:none}
+
+/* ---------- dettagli arancioni (il colore di visionedifferente) ----------
+   Tutti qui, per poterli cambiare o togliere insieme. Le pagine e la copertina del taccuino restano nei loro colori veri. */
+::selection{background:var(--arancio);color:var(--ink)}
+:focus-visible{outline-color:var(--arancio)}
+/* al tocco sui telefoni (dove non c'è il passaggio del cursore) i bottoni diventano arancioni */
+.barra-btn:active:not(:disabled),.acquista:active:not(:disabled),.btn-pieno:active{background:var(--arancio)}
+.btn-vuoto:active,.continua:active{background:var(--arancio);border-color:var(--arancio);color:var(--ink)}
+/* voce attiva: linguetta dello sfoglio, lingua */
+.scheda[aria-current="true"],.lingue-sito a[aria-current="true"],.lingue button[aria-pressed="true"]{text-decoration-color:var(--arancio);text-decoration-thickness:2px}
+/* menu e link sottolineati */
+.menu a:hover{color:var(--arancio)}
+.testo-btn:hover:not(:disabled){text-decoration-color:var(--arancio)}
+/* numeri dei passi 01 · 02 · 03 */
+.passo::before{color:var(--arancio)}
+/* quaterno selezionato nella pila */
+.pila li.sel .n{color:var(--arancio)}
+.pila li.sel .apri span:last-child{text-decoration-color:var(--arancio);text-decoration-thickness:2px}
+/* riquadri delle carte */
+.riquadro:hover:not(:disabled){border-color:var(--arancio)}
+.riquadro:hover:not(:disabled) .piu{color:var(--arancio)}
+.quad:hover:not(:disabled){color:var(--arancio)}
+/* landing: numeri della pagina bianca */
+.voci li::marker{color:var(--arancio)}

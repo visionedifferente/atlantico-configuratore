@@ -95,7 +95,7 @@ Il sito è ospitato gratis su **GitHub Pages** e risponde all'indirizzo **https:
 
 ### Aggiornare il sito
 
-1. Modifica i file, oppure fai fare le modifiche a Claude.
+1. Modifica i file, oppure fai fare le modifiche a Claude. Se cambiano file in `css/` o `js/`, aumenta di uno il numero `?v=` nei link di `index.html` e `componi/index.html`: così telefoni e browser scaricano subito la versione nuova invece di quella in memoria.
 2. In **GitHub Desktop** compaiono le modifiche. Scrivi una riga di descrizione e premi **Commit to main**.
 3. Premi **Push origin**. Dopo uno o due minuti il sito è aggiornato.
 
