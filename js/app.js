@@ -155,8 +155,10 @@ function disegnaPila() {
       <span class="n">·</span><span class="chip" style="background:${GUIDA_CARTA}"></span><span>${t.guida}</span></button>
       <span class="fissa">${t.fissa}</span></li>`;
   $("pila").innerHTML = guida + s.pila.map((k, i) => `<li class="${i === sel ? "sel" : ""}">
-      <button type="button" class="apri" data-i="${i}"><span class="n">${i + 1}</span>
-        <span class="chip" style="background:${CARTE[k].carta}"></span><span>${esc(t.carte[k].nome)}</span></button>
+      <span class="n">${i + 1}</span>
+      <button type="button" class="carta" data-a="carta" data-i="${i}" aria-label="${esc(t.cambiaCarta(t.carte[k].nome))}" title="${esc(t.cambiaCarta(t.carte[k].nome))}">
+        <span class="chip" style="background:${CARTE[k].carta}"></span></button>
+      <button type="button" class="apri" data-i="${i}"><span>${esc(t.carte[k].nome)}</span></button>
       <button type="button" class="az" data-a="su" data-i="${i}" aria-label="${t.su}" ${i === 0 ? "disabled" : ""}>↑</button>
       <button type="button" class="az" data-a="giu" data-i="${i}" aria-label="${t.giu}" ${i === n - 1 ? "disabled" : ""}>↓</button>
       <button type="button" class="az" data-a="togli" data-i="${i}" aria-label="${t.togli}" title="${n === 1 ? t.minimo : t.togli}" ${n === 1 ? "disabled" : ""}>×</button>
@@ -315,8 +317,12 @@ $("pila").onclick = e => {
   if (a === "su" && i > 0) { [p[i - 1], p[i]] = [p[i], p[i - 1]]; sel = i - 1; }
   else if (a === "giu" && i < p.length - 1) { [p[i + 1], p[i]] = [p[i], p[i + 1]]; sel = i + 1; }
   else if (a === "togli" && p.length > 1) { p.splice(i, 1); sel = Math.min(sel, p.length - 1); }
+  else if (a === "carta") {                       // bianca → gialla → lucido → bianca, sullo stesso posto
+    const giro = Object.keys(CARTE); p[i] = giro[(giro.indexOf(p[i]) + 1) % giro.length]; sel = i;
+  }
   else if (!a) { sel = i; doppiaIx = 0; }
   tutto();
+  if (a === "carta") { const c = document.querySelector(`#pila .carta[data-i="${i}"]`); if (c) c.focus(); }
 };
 $("tipi").onclick = e => {
   const b = e.target.closest("button[data-k]"); if (!b) return;

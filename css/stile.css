@@ -120,7 +120,11 @@ h1{font-size:28px;font-weight:500;letter-spacing:-.02em;line-height:1.1;margin:0
 /* pila dei quaterni */
 .pila li{display:flex;align-items:center;gap:10px;min-height:38px;border-bottom:1px solid var(--line)}
 .pila .apri{flex:1;display:flex;align-items:center;gap:10px;border:0;background:none;padding:8px 0;text-align:left;cursor:pointer}
-.pila .n{width:20px;color:var(--faint);font-family:var(--mono);font-size:11px}
+.pila .n{width:20px;color:var(--faint);font-family:var(--mono);font-size:11px;flex:none}
+/* quadratino della carta: un clic cambia bianca → gialla → lucido */
+.pila .carta{border:0;background:none;padding:6px 4px;margin:0 -4px;cursor:pointer;display:flex}
+.pila .carta .chip{transition:transform .12s}
+.pila .carta:hover .chip{border-color:var(--ink);transform:scale(1.15)}
 .pila li.sel .n{color:var(--ink)}
 .pila li.sel .apri span:last-child{text-decoration:underline;text-underline-offset:4px}
 .pila .fissa{color:var(--faint);font-size:12px;font-family:var(--mono)}
