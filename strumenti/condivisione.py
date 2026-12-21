@@ -24,6 +24,16 @@ def taccuino(fondo=None):
             '<rect x="22" y="49" width="13" height="2" rx="1" fill="#7d7871"/>'
             '</svg>\n' % f)
 
+def cerchio(fondo=None):
+    """il cerchio arancione di visionedifferente (favicon dello studio); su iPhone su fondo bianco"""
+    if fondo:
+        return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#ffffff"/>'
+                '<circle cx="32" cy="32" r="24.3" fill="#ec6608"/></svg>\n')
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#ec6608"/></svg>\n'
+
+# per ora l'icona è quella di visionedifferente; per tornare al taccuino: ICONA = taccuino
+ICONA = cerchio
+
 def condivisione():
     doppia = K.doppia("bianca", "bianca-02.svg", "bianca-01.svg")
     doppia = re.sub(r'^<svg xmlns="http://www.w3.org/2000/svg" viewBox="([^"]+)">',
@@ -40,9 +50,9 @@ def scrivi(nome, testo):
     p = os.path.join(ASSETS, nome); open(p, "w").write(testo); return p
 
 def main():
-    scrivi("icona.svg", taccuino())
+    scrivi("icona.svg", ICONA())
     for lato, nome in ((180, "icona-180.png"), (32, "icona-32.png")):
-        p = scrivi("_icona.svg", taccuino(FONDO if lato == 180 else None))
+        p = scrivi("_icona.svg", ICONA(FONDO if lato == 180 else None))
         dst, w, h = K.png(p, lato)
         shutil.move(dst, os.path.join(ASSETS, nome)); os.remove(p)
         print(nome, w, h)
