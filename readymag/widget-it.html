@@ -4,5 +4,19 @@
   html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; }
   iframe { display: block; width: 100%; height: 100%; border: 0; }
 </style>
-<iframe src="https://atlantico.visionedifferente.com/?embed=1&lang=it"
-        title="atlantico · configuratore" loading="lazy"></iframe>
+<iframe id="atlantico" title="atlantico · configuratore"
+        src="https://atlantico.visionedifferente.com/?embed=1&lang=it"></iframe>
+<script>
+  // I pulsanti della landing portano a questa pagina con ?ricarica=B|Y|L, ?archivio=1 o ?taccuino=1:
+  // qui li passo al configuratore. Se Readymag non li lascia leggere, il configuratore parte normale.
+  (function () {
+    var q = "";
+    try { q = window.top.location.search; } catch (e) {
+      try { q = new URL(document.referrer).search; } catch (e2) {}
+    }
+    var dentro = new URLSearchParams(q), fuori = new URLSearchParams({ embed: "1", lang: "it" });
+    ["ricarica", "archivio", "taccuino"].forEach(function (k) { if (dentro.get(k)) fuori.set(k, dentro.get(k)); });
+    if (fuori.toString() !== "embed=1&lang=it")
+      document.getElementById("atlantico").src = "https://atlantico.visionedifferente.com/?" + fuori.toString();
+  })();
+</script>

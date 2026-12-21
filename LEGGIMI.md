@@ -14,6 +14,8 @@ Piccola web app statica (HTML, CSS, JavaScript senza framework). Si compone il t
 | `assets/pagine/` | Le pagine in SVG, ricavate dai PDF di stampa. Non si modificano a mano. |
 | `strumenti/pdf_in_svg.py` | Rigenera `assets/pagine/` da `../01_STAMPA`. |
 | `readymag/` | I blocchi da incollare in Readymag. |
+| `readymag/kit/` | Kit per la landing: testi IT/EN, link dei pulsanti, immagini, istruzioni di montaggio (`MONTAGGIO.md`). |
+| `strumenti/kit_immagini.py` | Rigenera le immagini del kit dalle pagine di stampa. |
 | `prove/` | Pagine di prova. Non vanno pubblicate. |
 
 ## Aggiornare le pagine dopo una modifica a `genera.py`

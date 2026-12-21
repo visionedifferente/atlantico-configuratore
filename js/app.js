@@ -26,10 +26,15 @@ let sel = -1, doppiaIx = 0, retro = false;          // sel -1 = guida
 // ?ricarica=B|Y|L   un quaterno sciolto di quella carta, senza taccuino
 // ?archivio=1       un archivio, senza taccuino
 // ?taccuino=1       il taccuino base (comportamento normale)
+// Chi arriva da un pulsante della landing parte da zero, non dalla composizione salvata.
+// Senza parametri il taccuino è sempre incluso all'apertura, anche se l'ultima volta era stato tolto.
 (() => {
   const q = new URLSearchParams(location.search), r = q.get("ricarica");
-  if (r && CARTE[r]) { s.includi = false; s.ricariche[r] = Math.max(1, s.ricariche[r]); }
-  if (q.get("archivio") === "1") { s.includi = false; s.archivio = Math.max(1, s.archivio); }
+  const dallaLanding = (r && CARTE[r]) || q.get("archivio") === "1" || q.get("taccuino") === "1";
+  if (dallaLanding) s = { pila: [...BASE], includi: true, ricariche: { B: 0, Y: 0, L: 0 }, archivio: 0 };
+  else s.includi = true;
+  if (r && CARTE[r]) { s.includi = false; s.ricariche[r] = 1; }
+  if (q.get("archivio") === "1") { s.includi = false; s.archivio = 1; }
   if (q.get("taccuino") === "1") s.includi = true;
 })();
 
