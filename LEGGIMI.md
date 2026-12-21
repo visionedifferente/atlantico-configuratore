@@ -65,11 +65,11 @@ Il configuratore è pubblicato su https://atlantico.visionedifferente.com. I blo
 
    | Layout | Larghezza del riquadro | Altezza consigliata |
    |---|---|---|
-   | Desktop, tre colonne | 960 px o più | **1100 px** |
-   | Desktop stretto, due colonne | da 700 a 959 px | **1700 px** |
-   | Telefono (layout mobile) | 320 px | **2300 px** |
+   | Desktop, due colonne («scheda prodotto») | 880 px o più | **1500 px** |
+   | Sotto gli 880 px, una colonna | da 320 a 879 px | **2400 px** |
+   | Telefono (layout mobile) | 320 px | **2400 px** |
 
-   Le misure valgono per il taccuino base da 8 quaterni. Ogni quaterno in più aggiunge circa 40 px: oltre, il riquadro scorre al suo interno.
+   Le misure valgono per il taccuino base da 8 quaterni. Ogni quaterno in più aggiunge circa 40 px: oltre, il riquadro scorre al suo interno. Se il riquadro desktop è più basso, il contenuto scorre dentro e la colonna delle pagine resta ferma in vista.
 7. Apri l'anteprima e controlla che:
    - si vedano le pagine e i prezzi;
    - il pulsante «acquista» porti al pagamento. Può aprirlo nella stessa scheda, oppure mostrare il link «continua al pagamento ↗», che lo apre in una nuova scheda. Vanno bene tutti e due.

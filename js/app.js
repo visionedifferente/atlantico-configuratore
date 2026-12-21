@@ -150,9 +150,10 @@ function disegnaPila() {
   $("conteggio").textContent = t.conteggio(n);
   $("avviso").textContent = n > MAX_MORBIDO ? t.avvisoCapienza(MAX_MORBIDO) : "";
   $("codice").textContent = codice();
-  $("tipi").innerHTML = Object.keys(CARTE).map(k => `<li><span class="chip" style="background:${CARTE[k].carta}"></span>
-      <span class="t">${esc(t.carte[k].nome)}<small>${esc(t.carte[k].desc)}</small></span>
-      <button type="button" class="quad" data-k="${k}" aria-label="${esc(t.aggiungiCarta(t.carte[k].nome))}">+</button></li>`).join("");
+  // un pulsante per carta; la descrizione della carta si legge sotto le pagine quando la si sfoglia
+  $("tipi").innerHTML = Object.keys(CARTE).map(k => `<li><button type="button" data-k="${k}"
+      aria-label="${esc(t.aggiungiCarta(t.carte[k].nome))}" title="${esc(t.carte[k].desc)}">
+      <span class="chip" style="background:${CARTE[k].carta}"></span><span class="piu">+</span>${esc(t.carte[k].nome)}</button></li>`).join("");
   $("blocco-taccuino").hidden = !s.includi;
   $("includi").checked = s.includi;
 }
@@ -160,9 +161,9 @@ function disegnaPila() {
 function contatore(id, chip, nome, desc, q) {
   return `<li><span class="chip" style="background:${chip}"></span>
     <span class="t">${esc(nome)}${desc ? `<small>${esc(desc)}</small>` : ""}</span>
-    <button type="button" class="quad" data-c="${id}" data-d="-1" aria-label="${T().meno}: ${esc(nome)}" ${q ? "" : "disabled"}>−</button>
+    <span class="passo"><button type="button" class="quad" data-c="${id}" data-d="-1" aria-label="${T().meno}: ${esc(nome)}" ${q ? "" : "disabled"}>−</button>
     <span class="qta" aria-live="polite">${q}</span>
-    <button type="button" class="quad" data-c="${id}" data-d="1" aria-label="${T().piu}: ${esc(nome)}">+</button></li>`;
+    <button type="button" class="quad" data-c="${id}" data-d="1" aria-label="${T().piu}: ${esc(nome)}">+</button></span></li>`;
 }
 function disegnaContatori() {
   const t = T();
