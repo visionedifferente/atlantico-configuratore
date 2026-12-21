@@ -21,6 +21,7 @@ Readymag (visionedifferente.com) ha solo un link «atlantico» nel menu verso qu
 | `css/landing.css` | La landing. |
 | `js/sito.js` | Barra, piede e lingua, comuni a tutte le pagine. Qui ci sono anche i testi del piede (contatti, P.IVA, link legali: segnaposto). |
 | `js/testi-landing.js` | Testi della landing, IT/EN. Le parole tra `**due asterischi**` escono in grassetto. |
+| `assets/foto/` | Foto del sito: basta copiarle qui con il nome giusto, l'elenco è in `assets/foto/LEGGIMI.md`. |
 | `js/movimento.js` | Movimento della landing: onda del titolo, parole che si riordinano nella chiusura, disegni a penna e matita sulle carte. |
 | `js/testi.js` | Testi del configuratore, IT/EN. |
 | `js/app.js` | Il configuratore. |

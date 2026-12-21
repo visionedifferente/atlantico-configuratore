@@ -80,11 +80,28 @@ function piede() {
     <p class="piede-legale nota">${esc(T.legale)}</p>`;
 }
 
+// Foto: un elemento con data-foto="nome.jpg" cerca /assets/foto/nome.jpg.
+// Se il file c'è compare da solo; se non c'è resta quello che c'era: il disegno, oppure il riquadro grigio
+// che dice quale file metterci. Così per aggiungere una foto basta copiarla nella cartella con il nome giusto.
+function foto(radice = document) {
+  radice.querySelectorAll("[data-foto]").forEach(el => {
+    const nome = el.dataset.foto, src = "/assets/foto/" + nome;
+    if (el.classList.contains("segnaposto-img")) el.textContent = `[foto · ${nome}]`;
+    const im = new Image();
+    im.alt = el.dataset.alt || ""; im.decoding = "async"; im.className = "foto";
+    im.onload = () => {
+      if (el.tagName === "IMG") { el.src = src; el.classList.add("con-foto"); }
+      else { el.textContent = ""; el.classList.add("con-foto"); el.appendChild(im); }
+    };
+    im.src = src;
+  });
+}
+
 function avvia(pagina) {
   document.documentElement.lang = lingua;
   document.documentElement.classList.toggle("embed", embed);
   barra(pagina); piede();
 }
 
-return { avvia, lingua, conLingua, embed };
+return { avvia, lingua, conLingua, embed, foto };
 })();

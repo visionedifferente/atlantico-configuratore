@@ -33,9 +33,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- finché il negozio è quello di prova il sito non va nei motori di ricerca: togliere al lancio -->
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="/css/stile.css?v=4">
-<link rel="stylesheet" href="/css/sito.css?v=4">
-<link rel="stylesheet" href="/css/landing.css?v=4">
+<link rel="stylesheet" href="/css/stile.css?v=5">
+<link rel="stylesheet" href="/css/sito.css?v=5">
+<link rel="stylesheet" href="/css/landing.css?v=5">
 </head>
 <body>
 <header id="barra"></header>
@@ -52,7 +52,7 @@
         <a class="testo-btn" data-link="/#carte" data-t="scopriCarte"></a>
       </p>
     </div>
-    <figure class="apertura-img"><img src="/assets/immagini/doppia-bianca.svg" alt="" width="2400" height="1745"></figure>
+    <figure class="apertura-img"><img data-foto="apertura.jpg" src="/assets/immagini/doppia-bianca.svg" alt="" width="2400" height="1745"></figure>
     <ul class="dati" id="dati"></ul>
   </section>
 
@@ -83,6 +83,12 @@
     </div>
   </section>
 
+  <!-- fascia di foto d'uso a tutta larghezza -->
+  <section class="fascia" aria-labelledby="t-fascia">
+    <h2 class="etichetta" id="t-fascia" data-t="fasciaTitolo"></h2>
+    <ul class="fascia-foto" id="fascia"></ul>
+  </section>
+
   <section class="sezione" id="carte">
     <h2 class="passo"><span data-t="carteA"></span> <span class="grigio" data-t="carteB"></span></h2>
     <ul class="tre" id="carte-elenco"></ul>
@@ -91,6 +97,7 @@
   <section class="sezione" id="cambiare">
     <h2 class="passo"><span data-t="cambiaA"></span> <span class="grigio" data-t="cambiaB"></span></h2>
     <p class="testo-lungo stretto" data-t="cambia1"></p>
+    <ol class="gesto" id="gesto"></ol>
   </section>
 
   <section class="sezione" id="archivio">
@@ -112,9 +119,9 @@
 
 <footer id="piede"></footer>
 
-<script src="/js/sito.js?v=4"></script>
-<script src="/js/testi-landing.js?v=4"></script>
-<script src="/js/movimento.js?v=4"></script>
+<script src="/js/sito.js?v=5"></script>
+<script src="/js/testi-landing.js?v=5"></script>
+<script src="/js/movimento.js?v=5"></script>
 <script>
 (function () {
   "use strict";
@@ -131,8 +138,17 @@
   document.getElementById("scheda").innerHTML = T.scheda.map(function (r) { return "<div><dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd></div>"; }).join("");
   document.getElementById("voci").innerHTML = T.paginaVoci.map(function (r) { return "<li><b>" + esc(r[0]) + "</b> · " + esc(r[1]) + "</li>"; }).join("");
   var IMG = { B: "doppia-bianca.svg", Y: "doppia-gialla.svg", L: "lucido-su-bianca.svg" };
+  var FOTO = { B: "bianca", Y: "gialla", L: "lucido" };
+  // fascia d'uso e gesto del cambio: riquadri che aspettano le foto
+  document.getElementById("fascia").innerHTML = T.fascia.map(function (t, i) {
+    return '<li><figure><div class="segnaposto-img" data-foto="uso-' + (i + 1) + '.jpg"></div><figcaption class="nota">' + esc(t) + "</figcaption></figure></li>";
+  }).join("");
+  document.getElementById("gesto").innerHTML = T.gesto.map(function (t, i) {
+    return '<li><figure><div class="segnaposto-img" data-foto="gesto-' + (i + 1) + '.jpg"></div><figcaption class="nota"><span class="num">' + (i + 1) + "</span> " + esc(t) + "</figcaption></figure></li>";
+  }).join("");
   document.getElementById("carte-elenco").innerHTML = ["B", "Y", "L"].map(function (k) {
-    return '<li class="carta-scheda"><div class="carta-img" data-k="' + k + '"><img src="/assets/immagini/' + IMG[k] + '" alt="" loading="lazy" width="2400" height="1745"></div>' +
+    return '<li class="carta-scheda"><div class="carta-img" data-k="' + k + '"><img src="/assets/immagini/' + IMG[k] + '" alt="" loading="lazy" width="2400" height="1745">' +
+      '<div class="foto-carta" data-foto="carta-' + FOTO[k] + '.jpg"></div></div>' +
       "<h3>" + esc(T.carte[k][0]) + "</h3><p>" + esc(T.carte[k][1]) + "</p>" +
       '<a class="btn-vuoto" href="' + S.conLingua("/componi/?ricarica=" + k) + '">' + esc(T.ricarica) + " →</a></li>";
   }).join("");
@@ -140,6 +156,7 @@
   M.titolo(document.getElementById("titolo"));
   M.chiusura(document.getElementById("frase-chiusura"));
   M.carte(document.getElementById("carte-elenco"));
+  S.foto();
 })();
 </script>
 </body>

@@ -27,6 +27,10 @@ window.ATLANTICO_LANDING = {
     paginaVoci: [["testata", "data, argomento, cliente, numero del tavolo"], ["cerchi", "da spuntare, quantità, pagina della fonte"],
                  ["campo", "scrivere, disegnare, misurare: un passo è 5 mm, un punto grande ogni 25 mm"], ["pentagrammi", "per la musica, continuano sulla doppia pagina"]],
 
+    fasciaTitolo: "atlantico in uso",
+    fascia: ["in cantiere", "per la musica", "in cucina", "nello studio"],
+    gesto: ["[SEGNAPOSTO · si sgancia la staffa]", "[SEGNAPOSTO · si sfila il quaterno finito]", "[SEGNAPOSTO · si aggancia il nuovo]"],
+
     carteA: "Le carte.", carteB: "Tre quaterni, tre usi.",
     carte: {
       B: ["bianca", "la pagina universale: testata, cerchi, campo a punti, pentagrammi"],
@@ -70,6 +74,10 @@ window.ATLANTICO_LANDING = {
     pagina1: "A line at the top for date and subject, a column of circles to tick, a dot field to write and draw on, and two music staves that run across the whole spread.",
     paginaVoci: [["header", "date, subject, client, table number"], ["circles", "to tick, quantities, source page"],
                  ["field", "write, draw, measure: one step is 5 mm, a large dot every 25 mm"], ["staves", "for music, they continue across the spread"]],
+
+    fasciaTitolo: "atlantico in use",
+    fascia: ["on site", "for music", "in the kitchen", "in the studio"],
+    gesto: ["[PLACEHOLDER · unclip the clip]", "[PLACEHOLDER · slide out the finished quaterno]", "[PLACEHOLDER · clip in the new one]"],
 
     carteA: "The papers.", carteB: "Three quaterni, three uses.",
     carte: {

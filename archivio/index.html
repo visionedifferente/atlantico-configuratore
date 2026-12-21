@@ -25,9 +25,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- finché il negozio è quello di prova il sito non va nei motori di ricerca: togliere al lancio -->
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="/css/stile.css?v=4">
-<link rel="stylesheet" href="/css/sito.css?v=4">
-<link rel="stylesheet" href="/css/landing.css?v=4">
+<link rel="stylesheet" href="/css/stile.css?v=5">
+<link rel="stylesheet" href="/css/sito.css?v=5">
+<link rel="stylesheet" href="/css/landing.css?v=5">
 </head>
 <body>
 <header id="barra"></header>
@@ -46,14 +46,14 @@
         <a class="testo-btn" data-link="/" data-t="torna"></a>
       </p>
     </div>
-    <div class="segnaposto-img" aria-hidden="true" data-t="fotoApertura"></div>
+    <div class="segnaposto-img" data-foto="archivio-1.jpg"></div>
   </section>
 
   <section class="sezione">
     <h2 class="passo"><span data-t="servaA"></span> <span class="grigio" data-t="servaB"></span></h2>
     <div class="due">
       <div class="testo-lungo"><p data-t="serve1"></p><p data-t="serve2"></p></div>
-      <div class="segnaposto-img" aria-hidden="true" data-t="fotoUso"></div>
+      <div class="segnaposto-img" data-foto="archivio-2.jpg"></div>
     </div>
   </section>
 
@@ -61,7 +61,7 @@
     <h2 class="passo"><span data-t="fattoA"></span> <span class="grigio" data-t="fattoB"></span></h2>
     <div class="due">
       <div class="testo-lungo"><p data-t="fatto1"></p><dl class="dati-tecnici" id="scheda"></dl></div>
-      <div class="segnaposto-img" aria-hidden="true" data-t="fotoDettaglio"></div>
+      <div class="segnaposto-img" data-foto="archivio-3.jpg"></div>
     </div>
   </section>
 
@@ -73,8 +73,8 @@
 
 <footer id="piede"></footer>
 
-<script src="/js/sito.js?v=4"></script>
-<script src="/js/testi-archivio.js?v=4"></script>
+<script src="/js/sito.js?v=5"></script>
+<script src="/js/testi-archivio.js?v=5"></script>
 <script>
 (function () {
   "use strict";
@@ -85,6 +85,7 @@
   var forte = function (v) { return esc(v).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>"); };
   document.querySelectorAll("[data-t]").forEach(function (e) { if (typeof T[e.dataset.t] === "string") e.innerHTML = forte(T[e.dataset.t]); });
   document.querySelectorAll("[data-link]").forEach(function (e) { e.href = S.conLingua(e.dataset.link); });
+  S.foto();
   document.getElementById("scheda").innerHTML = T.scheda.map(function (r) { return "<div><dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd></div>"; }).join("");
 })();
 </script>

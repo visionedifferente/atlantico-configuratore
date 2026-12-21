@@ -95,3 +95,36 @@
   .onda .lettera{animation:none}
   .disegno path{transition:none}
 }
+
+/* ---------- foto (compaiono da sole quando il file è in assets/foto/: vedi assets/foto/LEGGIMI.md) ---------- */
+.segnaposto-img{position:relative;overflow:hidden;text-align:center;padding:12px}
+.segnaposto-img.con-foto{padding:0;background:none}
+.segnaposto-img .foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.apertura-img img.con-foto{aspect-ratio:4/3;object-fit:cover}
+
+/* carte: dopo il disegno, la foto della carta in uso */
+.foto-carta{position:absolute;inset:0;opacity:0;transition:opacity .5s;pointer-events:none}
+.foto-carta .foto{width:100%;height:100%;object-fit:cover;display:block}
+.disegnata .foto-carta.con-foto{opacity:1;transition:opacity .8s 2.6s}
+
+/* fascia d'uso a tutta larghezza; sul telefono si scorre di lato */
+.fascia{margin:96px calc(50% - 50vw) 0;padding:0 24px}
+.fascia .etichetta{margin:0 0 14px;max-width:1600px;margin-inline:auto}
+.fascia-foto{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:1600px}
+.fascia-foto .segnaposto-img{aspect-ratio:4/5}
+.fascia figure,.gesto figure{margin:0}
+.fascia figcaption,.gesto figcaption{margin-top:8px}
+@media (max-width:760px){
+  .fascia{padding:0 16px}
+  .fascia-foto{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px}
+  .fascia-foto li{flex:0 0 72%;scroll-snap-align:start}
+}
+
+/* il gesto del cambio: tre foto in fila */
+.gesto{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.gesto .segnaposto-img{aspect-ratio:1}
+.gesto .num{font-family:var(--mono);color:var(--arancio);margin-right:4px}
+@media (max-width:760px){.gesto{grid-template-columns:1fr;gap:24px}}
+
+/* la fascia a tutta larghezza non deve far scorrere la pagina di lato */
+body{overflow-x:clip}
