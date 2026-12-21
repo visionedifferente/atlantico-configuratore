@@ -27,6 +27,9 @@ Readymag (visionedifferente.com) ha solo un link «atlantico» nel menu verso qu
 | `assets/immagini/` | Doppie pagine e guida per la landing, ricavate dalle pagine di stampa. |
 | `strumenti/pdf_in_svg.py` | Rigenera `assets/pagine/` da `../01_STAMPA`. |
 | `strumenti/kit_immagini.py` | Rigenera `assets/immagini/`. |
+| `strumenti/condivisione.py` | Rigenera icona (`assets/icona*`) e anteprima di condivisione (`assets/condivisione.png`, 1200 × 630). |
+| `strumenti/qr.swift` | Genera il QR code vettoriale per la stampa (`assets/qr/`). |
+| `sitemap.xml`, `robots.txt` | Mappa del sito per i motori di ricerca; serve dal lancio. |
 | `readymag/` | Vecchi blocchi per il Code widget. Non servono più, ma se sono ancora incollati funzionano: portano a `/componi/`. |
 | `prove/` | Pagine di prova. Non vanno pubblicate. |
 
@@ -96,9 +99,22 @@ Il sito è ospitato gratis su **GitHub Pages** e risponde all'indirizzo **https:
 2. In **GitHub Desktop** compaiono le modifiche. Scrivi una riga di descrizione e premi **Commit to main**.
 3. Premi **Push origin**. Dopo uno o due minuti il sito è aggiornato.
 
+### QR code
+
+`assets/qr/atlantico-qr.svg` è vettoriale, nero su bianco, e porta a https://atlantico.visionedifferente.com. Si apre in Illustrator o InDesign.
+
+- **Lato minimo consigliato:** 20 mm.
+- **Margine:** non ridurre il bordo bianco attorno, sono 4 moduli.
+
+Per rifarlo con un altro indirizzo, lancia:
+
+```bash
+swift strumenti/qr.swift "https://…" assets/qr/nome.svg
+```
+
 ### Al lancio
 
-Togli da `index.html` e da `componi/index.html` la riga `<meta name="robots" content="noindex">`. Serve solo finché il negozio è quello di prova. Compila anche i segnaposto del piede in `js/sito.js`.
+Togli da `index.html` e da `componi/index.html` la riga `<meta name="robots" content="noindex">`. Serve solo finché il negozio è quello di prova. Compila anche i segnaposto del piede in `js/sito.js`. Poi segnala il sito a Google con Search Console (proprietà `atlantico.visionedifferente.com`) e invia `https://atlantico.visionedifferente.com/sitemap.xml`. Per controllare l'anteprima di condivisione, incolla il link in una chat WhatsApp con te stesso.
 
 ## Shopify
 
