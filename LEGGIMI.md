@@ -81,6 +81,8 @@ Se la pagina con il Code widget esiste ancora, si può cancellare. Se resta, con
 ## Decisioni da riportare nei file di stampa
 
 - **Lucido senza stampa** (21/12/2026). Il configuratore mostra il lucido come carta nuda. `genera.py` e `quaterno_lucido.pdf` hanno ancora il puntinato sulle facce esterne. Anche la guida, a p. 4, dice «puntinato su una faccia».
+- **Staffe metalliche al posto degli elastici** (22/12/2026). I quaterni si fissano al dorso con staffe metalliche costruite su misura. Il sito è aggiornato (con un segnaposto su come si sganciano), ma `genera.py` e la guida stampata, a p. 4, parlano ancora di elastico.
+- **Taccuino solo completo** (22/12/2026). Il configuratore parte vuoto e si compra solo con 8 quaterni su 8. La carta di un quaterno non si cambia: si toglie e se ne aggiunge un altro.
 - **Scritta «atlantico» sul dorso.** È solo una proposta del configuratore e non è ancora nel cliché (`copertina_cliche.pdf`).
 
 ## Pubblicazione

@@ -2,7 +2,7 @@
    Si usa insieme a stile.css (colori, caratteri e regole di base). */
 
 /* ---------- barra in alto: resta ferma mentre si scorre ---------- */
-.barra{position:sticky;top:0;z-index:50;background:rgba(244,243,240,.9);
+.barra{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);
   -webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
 .barra-dentro{max-width:1600px;margin:0 auto;height:56px;display:flex;align-items:center;gap:28px;padding:0 24px}
 .marchio{font-family:var(--sans);font-weight:500;font-size:19px;letter-spacing:-.02em;color:var(--ink);text-decoration:none;margin:0}
@@ -27,7 +27,7 @@
 
 /* ---------- piede ---------- */
 /* piede arancione: testo nero, perché il bianco sull'arancione si legge poco */
-.piede{background:var(--arancio);color:var(--ink);margin-top:72px;padding:40px 24px 32px}
+.piede{background:var(--arancio);color:var(--ink);margin-top:72px;padding:40px 24px calc(32px + env(safe-area-inset-bottom))}
 .piede .etichetta,.piede .nota{color:var(--ink);opacity:.75}
 .piede-dentro{max-width:1600px;margin:0 auto;display:grid;grid-template-columns:2fr repeat(3,1fr);gap:32px}
 .piede p{margin:0 0 4px}
@@ -39,7 +39,7 @@
 .piede a:hover{text-decoration:underline;text-underline-offset:4px}
 .piede-legale{max-width:1600px;margin:32px auto 0}
 @media (max-width:760px){
-  .piede{padding:32px 16px 24px}
+  .piede{padding:32px 16px calc(24px + env(safe-area-inset-bottom))}
   .piede-dentro{grid-template-columns:1fr 1fr;gap:24px}
   .piede-marchio{grid-column:1/-1}
 }
@@ -70,3 +70,10 @@
 .quad:hover:not(:disabled){color:var(--arancio)}
 /* landing: numeri della pagina bianca */
 .voci li::marker{color:var(--arancio)}
+
+/* ---------- grassetto al passaggio del cursore ----------
+   Il link diventa grassetto senza spostare quelli accanto: una copia invisibile in grassetto tiene la larghezza. */
+.menu a,.piede li a{display:inline-flex;flex-direction:column;transition:color .15s}
+.menu a::after,.piede li a::after{content:attr(data-testo);font-weight:600;height:0;visibility:hidden;overflow:hidden;user-select:none;pointer-events:none}
+.menu a:hover,.piede li a:hover{font-weight:600}
+.piede li a:hover{text-decoration:none}

@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>atlantico · componi il tuo taccuino</title>
 <meta name="description" content="Componi il tuo taccuino atlantico: guida fissa e quaterni da 16 pagine su carta bianca, gialla o lucido.">
 <meta name="color-scheme" content="light">
@@ -16,7 +16,7 @@
 <meta property="og:locale" content="it_IT">
 <meta property="og:locale:alternate" content="en_GB">
 <meta property="og:title" content="atlantico · componi il tuo taccuino">
-<meta property="og:description" content="Un taccuino tascabile che si compone: quaterni da 16 pagine su carta bianca, gialla o lucido, tenuti da un elastico.">
+<meta property="og:description" content="Un taccuino tascabile che si compone: quaterni da 16 pagine su carta bianca, gialla o lucido, fissati al dorso da staffe metalliche su misura.">
 <meta property="og:url" content="https://atlantico.visionedifferente.com/componi/">
 <meta property="og:image" content="https://atlantico.visionedifferente.com/assets/condivisione.png">
 <meta property="og:image:width" content="1200">
@@ -25,8 +25,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- finché il negozio è quello di prova il configuratore non va nei motori di ricerca: togliere al lancio -->
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="/css/stile.css?v=3">
-<link rel="stylesheet" href="/css/sito.css?v=3">
+<link rel="stylesheet" href="/css/stile.css?v=4">
+<link rel="stylesheet" href="/css/sito.css?v=4">
 </head>
 <body>
 <header id="barra"></header>
@@ -40,30 +40,22 @@
 
   <!-- colonna sinistra: si guarda. Su desktop resta ferma mentre a destra si compone -->
   <div class="sinistra">
-    <section class="sfoglio" aria-live="polite">
+    <section class="sfoglio">
       <div class="riga-nav">
-        <p class="etichetta" id="sf-titolo"></p>
+        <p class="etichetta" id="sf-titolo" aria-live="polite"></p>
         <div class="schede" id="schede"></div>
       </div>
-      <div class="doppia" id="doppia"></div>
+      <!-- a sinistra la sezione del taccuino composto (copertina, guida, quaterni, retro): un clic sceglie cosa sfogliare -->
+      <div class="vista">
+        <svg class="spaccato" id="sezione" viewBox="0 0 100 140" preserveAspectRatio="none" role="group" aria-labelledby="t-sezione"></svg>
+        <div class="doppia" id="doppia"></div>
+      </div>
       <div class="riga-nav basso">
         <button type="button" class="testo-btn" id="prec" data-t="indietro"></button>
         <span class="nota" id="sf-nota"></span>
         <button type="button" class="testo-btn" id="succ" data-t="avanti"></button>
       </div>
-    </section>
-
-    <section class="oggetto" aria-labelledby="t-oggetto">
-      <div class="oggetti">
-        <button class="copertina" id="copertina" type="button" aria-describedby="t-oggetto-nota"></button>
-        <div class="dorso" id="dorso" aria-hidden="true"></div>
-        <div class="taglio" id="taglio" aria-hidden="true"></div>
-      </div>
-      <div class="oggetto-testo">
-        <p class="etichetta" id="t-oggetto" data-t="oggetto"></p>
-        <p class="didascalie" aria-hidden="true"><span id="cap-copertina"></span> · <span data-t="dorso"></span> · <span data-t="taglio"></span></p>
-        <p class="nota" id="t-oggetto-nota"><span data-t="oggettoNota"></span> <span data-t="copertinaNota"></span></p>
-      </div>
+      <p class="didascalie" id="t-sezione" data-t="sezioneNota"></p>
     </section>
   </div>
 
@@ -80,7 +72,8 @@
           <span id="conteggio"></span>
           <span class="avviso" id="avviso"></span>
           <code class="codice" id="codice"></code>
-          <button type="button" class="testo-btn" id="base" data-t="base"></button>
+          <span class="comandi"><button type="button" class="testo-btn" id="base" data-t="base"></button>
+          <button type="button" class="testo-btn" id="svuota" data-t="svuota"></button></span>
         </div>
         <p class="sottotitolo" data-t="aggiungi"></p>
         <ul class="tipi" id="tipi"></ul>
@@ -107,12 +100,12 @@
 </div>
 <footer id="piede"></footer>
 
-<script src="/js/sito.js?v=3"></script>
+<script src="/js/sito.js?v=4"></script>
 <script>ATLANTICO_SITO.avvia("componi");</script>
-<script src="/assets/pagine/pagine.js?v=3"></script>
-<script src="/js/testi.js?v=3"></script>
-<script src="/js/negozio-config.js?v=3"></script>
-<script src="/js/negozio.js?v=3"></script>
-<script src="/js/app.js?v=3"></script>
+<script src="/assets/pagine/pagine.js?v=4"></script>
+<script src="/js/testi.js?v=4"></script>
+<script src="/js/negozio-config.js?v=4"></script>
+<script src="/js/negozio.js?v=4"></script>
+<script src="/js/app.js?v=4"></script>
 </body>
 </html>

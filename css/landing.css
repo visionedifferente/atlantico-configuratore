@@ -62,3 +62,10 @@
 .chiusura{padding:120px 0 24px;text-align:center}
 .chiusura p:first-child{font-size:clamp(26px,3vw,40px);font-weight:600;letter-spacing:-.02em;margin:0 auto;max-width:22ch}
 .chiusura .azioni{justify-content:center}
+
+/* titolo e sottotitolo arancioni */
+.apertura h1,.apertura-sotto{color:var(--arancio)}
+
+/* grassetti: le parole chiave nei testi lunghi (nei testi si scrivono tra **due asterischi**) */
+.testo-lungo b,.apertura-par b{font-weight:600;color:var(--ink)}
+.dati-tecnici dd b{font-weight:600}

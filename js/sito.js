@@ -63,7 +63,7 @@ function barra(pagina) {
   el.className = "barra";
   el.innerHTML = `<div class="barra-dentro">
       <a class="marchio" href="${conLingua("/")}">atlantico</a>
-      <nav class="menu" aria-label="atlantico">${T.menu.map(([h, t]) => `<a href="${conLingua(h)}">${esc(t)}</a>`).join("")}</nav>
+      <nav class="menu" aria-label="atlantico">${T.menu.map(([h, t]) => `<a href="${conLingua(h)}" data-testo="${esc(t)}">${esc(t)}</a>`).join("")}</nav>
       <div class="barra-dx"><span class="lingue-sito">${lingue}</span>${destra}</div>
     </div>`;
 }
@@ -71,7 +71,7 @@ function barra(pagina) {
 function piede() {
   const el = document.getElementById("piede"); if (!el || embed) return;
   const col = (titolo, voci) => `<div><p class="etichetta">${esc(titolo)}</p><ul>${voci.map(([h, t]) =>
-    `<li><a href="${esc(conLingua(h))}"${h.startsWith("http") ? ' rel="noopener"' : ""}>${esc(t)}</a></li>`).join("")}</ul></div>`;
+    `<li><a href="${esc(conLingua(h))}" data-testo="${esc(t)}"${h.startsWith("http") ? ' rel="noopener"' : ""}>${esc(t)}</a></li>`).join("")}</ul></div>`;
   el.className = "piede";
   el.innerHTML = `<div class="piede-dentro">
       <div class="piede-marchio"><p class="marchio">atlantico</p><p>${esc(T.piedeMarchio)}</p><p class="nota">${esc(T.piedeStudio)}</p></div>
