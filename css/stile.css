@@ -29,19 +29,20 @@ ul{list-style:none;margin:0;padding:0}
 .testa{order:0}.sfoglio{order:1}.compositore{order:2}.extra{order:3}.riepilogo{order:4}
 
 @media (min-width:880px){
-  .app{display:grid;grid-template-columns:minmax(0,2fr) minmax(300px,1fr);column-gap:clamp(28px,3.5vw,56px);row-gap:20px;
+  .app{display:grid;grid-template-columns:minmax(0,3fr) minmax(320px,1fr);column-gap:clamp(28px,3.5vw,56px);row-gap:20px;
     padding:28px 24px 40px;align-items:start}
   .testa{grid-column:1/-1}
   /* la colonna sinistra resta ferma e tutta visibile: le pagine si adattano all'altezza della finestra */
   .sinistra{display:flex;flex-direction:column;gap:20px;position:sticky;top:72px}   /* 56 px di barra + 16 */
   .sinistra>*{order:0}
-  /* larghezza di una pagina (--pw): due pagine + la sezione (0,55 pagine) devono stare nella colonna,
-     e l'altezza nella finestra (barra, titolo, frecce e didascalia ≈ 270 px) */
+  /* la vista riempie l'altezza della finestra (barra, etichetta, frecce e didascalia ≈ 210 px);
+     larghezza di una pagina (--pw): due pagine + la sezione (0,7 pagine) nella colonna, e l'altezza nella vista */
   .sinistra{container-type:inline-size}
-  .sinistra .vista{--pw:min(calc((100cqw - 56px) / 2.55),calc((100vh - 270px) / 1.4));flex-direction:row;justify-content:center;align-items:stretch;gap:20px;padding:18px}
+  .sinistra .vista{--h:max(360px,calc(100vh - 210px));--pw:min(calc((100cqw - 84px) / 2.7),calc((var(--h) - 48px) / 1.4));
+    height:var(--h);flex-direction:row;justify-content:flex-start;align-items:center;gap:24px;padding:24px}
   .sinistra .pg{width:var(--pw)}
-  .sinistra .doppia{flex:none;width:auto}
-  .sinistra .spaccato{order:0;width:calc(var(--pw) * .55);height:auto}
+  .sinistra .doppia{flex:1;width:auto;align-self:center}
+  .sinistra .spaccato{order:0;flex:none;width:calc(var(--pw) * .7);height:100%}
   .sinistra .sfoglio .riga-nav{width:100%}
   .destra{display:flex;flex-direction:column;gap:0}
 }
@@ -77,6 +78,8 @@ h1{font-size:28px;font-weight:500;letter-spacing:-.02em;line-height:1.1;margin:0
 /* lucido: carta nuda e traslucida */
 .pg.nuda{background-image:linear-gradient(115deg,rgba(255,255,255,.55),rgba(255,255,255,0) 45%,rgba(255,255,255,.35))!important}
 .pg.vuota{visibility:hidden}
+/* la copertina si mostra da sola, al centro: niente pagina vuota accanto */
+.doppia:has(.da-sola) .pg.vuota{display:none}
 .schede{display:flex;flex-wrap:wrap;gap:0 2px}
 .scheda{font-family:var(--mono);font-size:11px;border:0;background:none;padding:4px 6px;cursor:pointer;color:var(--faint)}
 .scheda:hover{color:var(--ink)}

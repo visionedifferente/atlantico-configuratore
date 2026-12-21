@@ -109,7 +109,7 @@ function cartone(tipo) {
 function pagina(tipo, n) {
   const d = document.createElement("div");
   if (!n) { d.className = "pg vuota"; return d; }
-  if (tipo === "F" || tipo === "R") return cartone(tipo);
+  if (tipo === "F" || tipo === "R") { const c = cartone(tipo); c.classList.add("da-sola"); return c; }
   d.className = "pg";
   d.style.background = tipo === "G" ? GUIDA_CARTA : CARTE[tipo].carta;
   const file = tipo === "G" ? PAGINE.guida[n - 1] : CARTE[tipo].nuda ? null : PAGINE[CARTE[tipo].file][n - 1];
