@@ -15,11 +15,13 @@ Readymag (visionedifferente.com) ha solo un link «atlantico» nel menu verso qu
 |---|---|
 | `index.html` | La landing. |
 | `componi/index.html` | Il configuratore. |
+| `archivio/index.html` | Pagina dell'archivio (per ora quasi tutta segnaposti; testi in `js/testi-archivio.js`). |
 | `css/stile.css` | Colori, caratteri e configuratore. |
 | `css/sito.css` | Barra fissa in alto e piede, comuni a tutte le pagine. |
 | `css/landing.css` | La landing. |
 | `js/sito.js` | Barra, piede e lingua, comuni a tutte le pagine. Qui ci sono anche i testi del piede (contatti, P.IVA, link legali: segnaposto). |
-| `js/testi-landing.js` | Testi della landing, IT/EN. |
+| `js/testi-landing.js` | Testi della landing, IT/EN. Le parole tra `**due asterischi**` escono in grassetto. |
+| `js/movimento.js` | Movimento della landing: onda del titolo, parole che si riordinano nella chiusura, disegni a penna e matita sulle carte. |
 | `js/testi.js` | Testi del configuratore, IT/EN. |
 | `js/app.js` | Il configuratore. |
 | `js/negozio-config.js` | Collegamento a Shopify: l'unico file da cambiare per passare al negozio vero. |
@@ -97,7 +99,7 @@ Il sito è ospitato gratis su **GitHub Pages** e risponde all'indirizzo **https:
 
 ### Aggiornare il sito
 
-1. Modifica i file, oppure fai fare le modifiche a Claude. Se cambiano file in `css/` o `js/`, aumenta di uno il numero `?v=` nei link di `index.html` e `componi/index.html`: così telefoni e browser scaricano subito la versione nuova invece di quella in memoria.
+1. Modifica i file, oppure fai fare le modifiche a Claude. Se cambiano file in `css/` o `js/`, aumenta di uno il numero `?v=` nei link di `index.html`, `componi/index.html` e `archivio/index.html`: così telefoni e browser scaricano subito la versione nuova invece di quella in memoria.
 2. In **GitHub Desktop** compaiono le modifiche. Scrivi una riga di descrizione e premi **Commit to main**.
 3. Premi **Push origin**. Dopo uno o due minuti il sito è aggiornato.
 
@@ -116,7 +118,7 @@ swift strumenti/qr.swift "https://…" assets/qr/nome.svg
 
 ### Al lancio
 
-Togli da `index.html` e da `componi/index.html` la riga `<meta name="robots" content="noindex">`. Serve solo finché il negozio è quello di prova. Compila anche i segnaposto del piede in `js/sito.js`. Poi segnala il sito a Google con Search Console (proprietà `atlantico.visionedifferente.com`) e invia `https://atlantico.visionedifferente.com/sitemap.xml`. Per controllare l'anteprima di condivisione, incolla il link in una chat WhatsApp con te stesso.
+Togli da `index.html`, `componi/index.html` e `archivio/index.html` la riga `<meta name="robots" content="noindex">`. Serve solo finché il negozio è quello di prova. Compila anche i segnaposto del piede in `js/sito.js`. Poi segnala il sito a Google con Search Console (proprietà `atlantico.visionedifferente.com`) e invia `https://atlantico.visionedifferente.com/sitemap.xml`. Per controllare l'anteprima di condivisione, incolla il link in una chat WhatsApp con te stesso.
 
 ## Shopify
 

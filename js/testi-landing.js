@@ -41,6 +41,7 @@ window.ATLANTICO_LANDING = {
     archivioA: "L’archivio.", archivioB: "Per i quaterni finiti.",
     archivio1: "[SEGNAPOSTO · cos’è, misure, capienza, materiale]",
     aggiungiArchivio: "aggiungi l’archivio",
+    scopriArchivio: "scopri l’archivio",
 
     chiusura: "Scegli i quaterni, mettili nell’ordine che vuoi.",
     chiusuraBtn: "componi il tuo taccuino"
@@ -84,6 +85,7 @@ window.ATLANTICO_LANDING = {
     archivioA: "The archive.", archivioB: "For finished quaterni.",
     archivio1: "[PLACEHOLDER · what it is, size, capacity, material]",
     aggiungiArchivio: "add the archive",
+    scopriArchivio: "discover the archive",
 
     chiusura: "Choose your quaterni, put them in the order you like.",
     chiusuraBtn: "build your notebook"

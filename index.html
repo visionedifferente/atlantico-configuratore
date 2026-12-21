@@ -43,7 +43,7 @@
 <main class="landing">
   <section class="apertura">
     <div class="apertura-testo">
-      <h1 data-t="aperturaTitolo">atlantico</h1>
+      <h1 id="titolo" data-t="aperturaTitolo">atlantico</h1>
       <p class="apertura-sotto" data-t="aperturaSotto"></p>
       <p class="apertura-claim" data-t="aperturaClaim"></p>
       <p class="apertura-par" data-t="aperturaTesto"></p>
@@ -99,13 +99,13 @@
       <div class="segnaposto-img" aria-hidden="true">[foto archivio]</div>
       <div class="testo-lungo">
         <p data-t="archivio1"></p>
-        <p class="azioni"><a class="btn-vuoto" data-link="/componi/?archivio=1" data-t="aggiungiArchivio"></a></p>
+        <p class="azioni"><a class="btn-vuoto" data-link="/archivio/" data-t="scopriArchivio"></a><a class="testo-btn" data-link="/componi/?archivio=1" data-t="aggiungiArchivio"></a></p>
       </div>
     </div>
   </section>
 
   <section class="chiusura">
-    <p data-t="chiusura"></p>
+    <p id="frase-chiusura" data-t="chiusura"></p>
     <p class="azioni"><a class="btn-pieno" data-link="/componi/" data-t="chiusuraBtn"></a></p>
   </section>
 </main>
@@ -114,6 +114,7 @@
 
 <script src="/js/sito.js?v=4"></script>
 <script src="/js/testi-landing.js?v=4"></script>
+<script src="/js/movimento.js?v=4"></script>
 <script>
 (function () {
   "use strict";
@@ -131,10 +132,14 @@
   document.getElementById("voci").innerHTML = T.paginaVoci.map(function (r) { return "<li><b>" + esc(r[0]) + "</b> · " + esc(r[1]) + "</li>"; }).join("");
   var IMG = { B: "doppia-bianca.svg", Y: "doppia-gialla.svg", L: "lucido-su-bianca.svg" };
   document.getElementById("carte-elenco").innerHTML = ["B", "Y", "L"].map(function (k) {
-    return '<li class="carta-scheda"><img src="/assets/immagini/' + IMG[k] + '" alt="" loading="lazy" width="2400" height="1745">' +
+    return '<li class="carta-scheda"><div class="carta-img" data-k="' + k + '"><img src="/assets/immagini/' + IMG[k] + '" alt="" loading="lazy" width="2400" height="1745"></div>' +
       "<h3>" + esc(T.carte[k][0]) + "</h3><p>" + esc(T.carte[k][1]) + "</p>" +
       '<a class="btn-vuoto" href="' + S.conLingua("/componi/?ricarica=" + k) + '">' + esc(T.ricarica) + " →</a></li>";
   }).join("");
+  var M = ATLANTICO_MOVIMENTO;
+  M.titolo(document.getElementById("titolo"));
+  M.chiusura(document.getElementById("frase-chiusura"));
+  M.carte(document.getElementById("carte-elenco"));
 })();
 </script>
 </body>

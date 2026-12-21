@@ -69,3 +69,29 @@
 /* grassetti: le parole chiave nei testi lunghi (nei testi si scrivono tra **due asterischi**) */
 .testo-lungo b,.apertura-par b{font-weight:600;color:var(--ink)}
 .dati-tecnici dd b{font-weight:600}
+
+/* ---------- movimento (js/movimento.js) ---------- */
+/* titolo: il peso delle lettere sale e scende in onda, come la pressione della penna */
+.onda .lettera{display:inline-block;animation:inchiostro 5.2s cubic-bezier(.45,0,.55,1) infinite;animation-delay:calc(var(--i) * .16s)}
+@keyframes inchiostro{0%,100%{font-weight:300}50%{font-weight:800}}
+
+/* chiusura: le parole si mescolano e tornano in ordine */
+.riordina .parola{display:inline-block;will-change:transform;transition:color .4s}
+.riordina:not(.in-ordine) .parola{color:var(--faint)}
+.riordina.in-ordine .parola:nth-child(n){color:var(--ink)}
+
+/* carte: disegno sopra l'immagine, si traccia al passaggio */
+.carta-img{position:relative;margin-bottom:18px}
+.carta-img img{margin-bottom:0!important}
+.disegno{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.disegno path{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;
+  transition:stroke-dashoffset .5s ease-in calc(var(--n) * 0s)}
+.disegno .penna{stroke:#1f2a44;stroke-width:.32}
+.disegno .matita{stroke:#4a4a48;stroke-width:.28;opacity:.75}
+.disegnata .disegno path{stroke-dashoffset:0;transition:stroke-dashoffset 1.1s cubic-bezier(.5,0,.3,1) calc(var(--n) * .09s)}
+.carta-scheda{cursor:default}
+
+@media (prefers-reduced-motion:reduce){
+  .onda .lettera{animation:none}
+  .disegno path{transition:none}
+}

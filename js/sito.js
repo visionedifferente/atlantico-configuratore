@@ -6,7 +6,7 @@ window.ATLANTICO_SITO = (() => {
 
 const TESTI = {
   it: {
-    menu: [["/#come", "come è fatto"], ["/#carte", "le carte"], ["/#archivio", "archivio"]],
+    menu: [["/#come", "come è fatto"], ["/#carte", "le carte"], ["/archivio/", "archivio"]],
     componi: "componi il tuo",
     totale: "totale",
     acquista: "acquista",
@@ -21,7 +21,7 @@ const TESTI = {
     legale: "[SEGNAPOSTO · ragione sociale e P.IVA]"
   },
   en: {
-    menu: [["/#come", "how it is made"], ["/#carte", "the papers"], ["/#archivio", "archive"]],
+    menu: [["/#come", "how it is made"], ["/#carte", "the papers"], ["/archivio/", "archive"]],
     componi: "build yours",
     totale: "total",
     acquista: "buy",
