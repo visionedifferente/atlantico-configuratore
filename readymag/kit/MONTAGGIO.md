@@ -47,7 +47,7 @@ Ordine consigliato. Ogni sezione è una fascia a tutta larghezza.
 
    | Layout | Larghezza | Altezza |
    |---|---|---|
-   | Desktop | tutta la pagina, almeno 880 px | circa 1,1 × la larghezza (1024 → 1200 px, 1280 → 1400 px) |
+   | Desktop | tutta la pagina, almeno 880 px | **800 px**, circa uno schermo: a destra si scorre dentro il riquadro, a sinistra pagine e taccuino restano fermi |
    | Telefono (layout mobile) | 320 px | 2400 px |
 
 3. Pubblica e prova i link di `LINK.md`.

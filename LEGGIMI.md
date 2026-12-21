@@ -70,11 +70,11 @@ Il configuratore è pubblicato su https://atlantico.visionedifferente.com. I blo
 
    | Layout | Larghezza del riquadro | Altezza consigliata |
    |---|---|---|
-   | Desktop, due colonne («scheda prodotto») | 880 px o più | **circa 1,1 × la larghezza** (1024 → 1200 px, 1280 → 1400 px) |
+   | Desktop, due colonne («scheda prodotto») | 880 px o più | **800 px**, cioè circa uno schermo |
    | Sotto gli 880 px, una colonna | da 320 a 879 px | **2400 px** |
    | Telefono (layout mobile) | 320 px | **2400 px** |
 
-   Le misure valgono per il taccuino base da 8 quaterni. Su desktop le pagine crescono con la larghezza, e con loro l'altezza. Ogni quaterno in più aggiunge circa 40 px: oltre, il riquadro scorre al suo interno.
+   Su desktop il riquadro è volutamente più basso del contenuto: la colonna destra scorre dentro il riquadro, mentre la colonna sinistra (pagine e taccuino chiuso) resta ferma e sempre visibile. Le pagine si adattano all'altezza del riquadro. Se lo fai più alto di uno schermo, la colonna sinistra non può più restare ferma, perché a scorrere è la pagina Readymag e non il riquadro.
 7. Apri l'anteprima e controlla che:
    - si vedano le pagine e i prezzi;
    - il pulsante «acquista» porti al pagamento. Può aprirlo nella stessa scheda, oppure mostrare il link «continua al pagamento ↗», che lo apre in una nuova scheda. Vanno bene tutti e due.
