@@ -148,34 +148,32 @@ function disegnaSfoglio() {
   $("succ").disabled = doppiaIx === SP.length - 1;
 }
 
-// Sezione del taccuino vista dalla testa, in forma schematica: dorso in alto, piatti ai lati,
-// la guida e gli 8 posti dei quaterni come blocchi pieni nel colore della carta; i posti liberi sono appena accennati.
+// Sezione del taccuino: una striscia piccola sotto le pagine, che serve da indice.
+// Piatti ai lati, la guida e gli 8 posti dei quaterni come pastiglie nel colore della carta; i posti liberi sono appena accennati.
 // Spessori non in scala. Un clic su una parte la mostra nello sfoglio.
 function disegnaSezione() {
   const t = T(), pila = s.includi ? s.pila : [];
-  const CART = 5, SP = 1.4, GU = 2, Q = (92 - 2 * CART - GU - 10 * SP) / MAX_QUATERNI;   // larghezze in unità del disegno (100 × 140)
-  const Y0 = 4, Y1 = 136, TESTA = 10.5;
+  const H = 40, SP = 4, CART = 6, GU = 5, Q = 18, M = 2;   // unità del disegno; M = margine per il contorno di selezione
   const parti = [];
-  // il disegno si stira (preserveAspectRatio none): raggi diversi in x e y per angoli che sembrano tondi
-  const blocco = (cls, x, y, w, colore) =>
-    `<rect class="${cls}" x="${x}" y="${y}" width="${w}" height="${Y1 - y}" rx=".9" ry=".45"${colore ? ` style="fill:${colore}"` : ""}/>`;
-  const gruppo = (id, etichetta, x, w, dentro) => parti.push(
-    `<g class="parte${sel === id ? " sel" : ""}" data-s="${id}" tabindex="0" role="button" aria-label="${esc(etichetta)}"${sel === id ? ' aria-current="true"' : ""}>
-      <title>${esc(etichetta)}</title><rect class="presa" x="${x - SP / 2}" y="0" width="${w + SP}" height="140"/>${dentro}</g>`);
-  let x = 4;
-  gruppo(FRONTE, t.fronte, x, CART, blocco("cartone-s", x, Y0, CART));
-  x += CART + SP;
-  gruppo(GUIDA, `${t.guida} · ${t.fissa}`, x, GU, blocco("foglio", x, TESTA, GU, GUIDA_CARTA));
-  x += GU + SP;
+  let x = M;
+  const blocco = (cls, w, colore) =>
+    `<rect class="${cls}" x="${x}" y="${M}" width="${w}" height="${H}" rx="${Math.min(w / 2, 5)}"${colore ? ` style="fill:${colore}"` : ""}/>`;
+  const parte = (id, etichetta, w, cls, colore) => {
+    parti.push(`<g class="parte${sel === id ? " sel" : ""}" data-s="${id}" tabindex="0" role="button" aria-label="${esc(etichetta)}"${sel === id ? ' aria-current="true"' : ""}>
+      <title>${esc(etichetta)}</title><rect class="presa" x="${x - SP / 2}" y="0" width="${w + SP}" height="${H + 2 * M}"/>${blocco(cls, w, colore)}</g>`);
+    x += w + SP;
+  };
+  parte(FRONTE, t.fronte, CART, "cartone-s");
+  parte(GUIDA, `${t.guida} · ${t.fissa}`, GU, "foglio", GUIDA_CARTA);
   for (let i = 0; i < MAX_QUATERNI; i++) {
     const k = pila[i];
-    if (k) gruppo(i, `${t.quaternoDiN(i + 1, MAX_QUATERNI)} · ${t.carte[k].nome}`, x, Q, blocco("foglio", x, TESTA, Q, CARTE[k].sezione));
-    else parti.push(blocco("libero", x, TESTA, Q).replace("/>", `><title>${esc(t.postoLibero(i + 1))}</title></rect>`));
-    x += Q + SP;
+    if (k) parte(i, `${t.quaternoDiN(i + 1, MAX_QUATERNI)} · ${t.carte[k].nome}`, Q, "foglio", CARTE[k].sezione);
+    else { parti.push(`<g><title>${esc(t.postoLibero(i + 1))}</title>${blocco("libero", Q)}</g>`); x += Q + SP; }
   }
-  gruppo(RETRO, t.retro, x, CART, blocco("cartone-s", x, Y0, CART));
-  // dorso: la tela che unisce i due piatti
-  $("sezione").innerHTML = `<rect class="dorso-s" x="4" y="${Y0}" width="92" height="4" rx=".9" ry=".45"/>` + parti.join("");
+  parte(RETRO, t.retro, CART, "cartone-s");
+  const svg = $("sezione");
+  svg.setAttribute("viewBox", `0 0 ${x - SP + M} ${H + 2 * M}`);
+  svg.innerHTML = parti.join("");
 }
 
 function disegnaPila() {

@@ -15,7 +15,7 @@
 .lingue-sito a[aria-current="true"]{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
 .barra-totale{font-family:var(--mono);font-size:13px;white-space:nowrap}
 .barra-totale .etichetta{display:inline}
-.barra-btn{background:var(--ink);color:#fff;border:0;padding:9px 18px;font-size:14px;font-weight:500;text-decoration:none;cursor:pointer;white-space:nowrap}
+.barra-btn{background:var(--ink);color:#fff;border:0;border-radius:var(--r-btn);padding:9px 18px;font-size:14px;font-weight:500;text-decoration:none;cursor:pointer;white-space:nowrap}
 .barra-btn:hover:not(:disabled){background:var(--arancio)}
 .barra-btn:disabled{opacity:.3;cursor:default}
 @media (max-width:760px){

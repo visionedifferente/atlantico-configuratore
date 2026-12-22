@@ -7,6 +7,8 @@
   --ink:#1c1c1b; --soft:#6f6c67; --faint:#a9a59e; --line:#e2e0db; --bg:#ffffff;
   --arancio:#ec6608;              /* colore d'accento: hover dei bottoni e piede */
   --board:#8f8a82; --spread:#efeeeb;
+  /* angoli: niente spigoli vivi. Bottoni a pillola, riquadri e immagini tondi, fogli appena smussati */
+  --r-btn:999px; --r:18px; --r-foglio:5px;
   --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
   --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
 }
@@ -21,6 +23,7 @@ body{font-family:var(--sans);font-size:15px;line-height:1.45;-webkit-font-smooth
 button{font:inherit;color:inherit}
 ul{list-style:none;margin:0;padding:0}
 :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+:where(a,.testo-btn,.apri,.scheda,summary){border-radius:6px}
 
 /* ---------- impaginazione ---------- */
 /* telefono: una colonna, nell'ordine pagine e sezione → composizione → ricariche → acquisto */
@@ -35,14 +38,13 @@ ul{list-style:none;margin:0;padding:0}
   /* la colonna sinistra resta ferma e tutta visibile: le pagine si adattano all'altezza della finestra */
   .sinistra{display:flex;flex-direction:column;gap:20px;position:sticky;top:72px}   /* 56 px di barra + 16 */
   .sinistra>*{order:0}
-  /* la vista riempie l'altezza della finestra (barra, etichetta, frecce e didascalia ≈ 210 px);
-     larghezza di una pagina (--pw): due pagine + la sezione (0,7 pagine) nella colonna, e l'altezza nella vista */
+  /* la vista riempie l'altezza della finestra (barra, etichetta, frecce e didascalia ≈ 210 px).
+     Larghezza di una pagina (--pw): due pagine nella colonna, e in altezza la pagina più la striscia della sezione (≈ 120 px con i margini).
+     Se la finestra è stretta e alta la vista si ferma poco oltre le pagine, per non lasciare troppo grigio */
   .sinistra{container-type:inline-size}
-  .sinistra .vista{--h:max(360px,calc(100vh - 210px));--pw:min(calc((100cqw - 84px) / 2.7),calc((var(--h) - 48px) / 1.4));
-    height:var(--h);flex-direction:row;justify-content:flex-start;align-items:center;gap:24px;padding:24px}
+  .sinistra .vista{--h:max(400px,calc(100vh - 210px));--pw:min(calc((100cqw - 56px) / 2),calc((var(--h) - 120px) / 1.4));
+    height:min(var(--h),calc(var(--pw) * 1.4 + 180px));justify-content:center;gap:24px;padding:24px 28px}
   .sinistra .pg{width:var(--pw)}
-  .sinistra .doppia{flex:1;width:auto;align-self:center}
-  .sinistra .spaccato{order:0;flex:none;width:calc(var(--pw) * .7);height:100%}
   .sinistra .sfoglio .riga-nav{width:100%}
   .destra{display:flex;flex-direction:column;gap:0}
 }
@@ -71,9 +73,13 @@ h1{font-size:28px;font-weight:500;letter-spacing:-.02em;line-height:1.1;margin:0
   .basso .nota{grid-column:1/-1;grid-row:2;text-align:left}
   .basso #prec{justify-self:start}.basso #succ{justify-self:end}
 }
-.vista{display:flex;flex-direction:column;gap:14px;background:var(--spread);padding:14px;border-radius:8px}
+.vista{display:flex;flex-direction:column;gap:14px;background:var(--spread);padding:14px;border-radius:var(--r)}
 .doppia{display:flex;justify-content:center}
 .pg{position:relative;width:50%;aspect-ratio:100/140;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.12),0 8px 24px -16px rgba(0,0,0,.35)}
+/* fogli: smussati solo gli angoli esterni, dalla parte della piega restano dritti */
+.pg{border-radius:var(--r-foglio)}
+.pg:not(.vuota):not(.da-sola):first-child{border-radius:var(--r-foglio) 0 0 var(--r-foglio)}
+.pg:not(.vuota):not(.da-sola):last-child{border-radius:0 var(--r-foglio) var(--r-foglio) 0}
 .pg img{position:absolute;inset:0;width:100%;height:100%;display:block}
 /* lucido: carta nuda e traslucida */
 .pg.nuda{background-image:linear-gradient(115deg,rgba(255,255,255,.55),rgba(255,255,255,0) 45%,rgba(255,255,255,.35))!important}
@@ -86,7 +92,7 @@ h1{font-size:28px;font-weight:500;letter-spacing:-.02em;line-height:1.1;margin:0
 .scheda[aria-current="true"]{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
 
 /* ---------- copertina nello sfoglio: cartone grigio grezzo ---------- */
-.pg.cartone{background:var(--board);border-radius:1.5px;container-type:inline-size}
+.pg.cartone{background:var(--board);container-type:inline-size}
 /* grana fine + fibre e macchie più larghe */
 .pg.cartone::before,.pg.cartone::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply}
 .pg.cartone::before{opacity:.8;
@@ -97,17 +103,15 @@ h1{font-size:28px;font-weight:500;letter-spacing:-.02em;line-height:1.1;margin:0
 .secco{position:absolute;z-index:1;white-space:nowrap;color:#7d7871;line-height:1;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
   text-shadow:0 -0.6px 0 rgba(0,0,0,.45),0 0.8px 0 rgba(255,255,255,.22)}
 
-/* ---------- sezione del taccuino (vista dalla testa) ----------
-   Il disegno si stira per riempire il riquadro: le linee restano sottili grazie a vector-effect. */
-.spaccato{display:block;order:2;width:100%;height:84px;overflow:visible}
+/* ---------- sezione del taccuino: striscia piccola sotto le pagine, fa da indice ---------- */
+.spaccato{display:block;flex:none;align-self:center;width:min(100%,248px);height:auto;overflow:visible}
 .spaccato *{vector-effect:non-scaling-stroke}
-.spaccato .dorso-s{fill:#3f3d3a}
 .spaccato .cartone-s{fill:var(--board);stroke:rgba(0,0,0,.25);stroke-width:1}
 .spaccato .foglio{stroke:rgba(0,0,0,.2);stroke-width:1;transition:stroke .15s}
 .spaccato .libero{fill:rgba(0,0,0,.04);stroke:none}
 .spaccato .presa{fill:transparent}
 .spaccato .parte{cursor:pointer;outline:none}
-/* passaggio e selezione: si colora solo il bifoglio esterno, i colori della carta restano leggibili */
+/* passaggio e selezione: si colora solo il contorno, i colori della carta restano leggibili */
 .spaccato .parte:hover .foglio,.spaccato .parte:focus-visible .foglio{stroke:var(--arancio)}
 .spaccato .parte.sel .foglio{stroke:var(--arancio);stroke-width:2}
 .spaccato .parte:hover .cartone-s,.spaccato .parte:focus-visible .cartone-s,.spaccato .parte.sel .cartone-s{stroke:var(--arancio);stroke-width:2}
@@ -125,7 +129,7 @@ h1{font-size:28px;font-weight:500;letter-spacing:-.02em;line-height:1.1;margin:0
 .interruttore input{margin:0;accent-color:var(--ink)}
 .sottotitolo{font-size:13px;color:var(--soft);margin:22px 0 10px}
 
-.chip{width:12px;height:17px;border:1px solid rgba(0,0,0,.18);flex:none}
+.chip{width:12px;height:17px;border-radius:3.5px;border:1px solid rgba(0,0,0,.18);flex:none}
 
 /* pila dei quaterni */
 .pila li{display:flex;align-items:center;gap:10px;min-height:38px;border-bottom:1px solid var(--line)}
@@ -137,8 +141,8 @@ h1{font-size:28px;font-weight:500;letter-spacing:-.02em;line-height:1.1;margin:0
 .pila li.sel .n{color:var(--ink)}
 .pila li.sel .apri span:last-child{text-decoration:underline;text-underline-offset:4px}
 .pila .fissa{color:var(--faint);font-size:12px;font-family:var(--mono)}
-.pila .az{border:0;background:none;color:var(--faint);cursor:pointer;font-size:14px;width:30px;height:30px}
-.pila .az:hover:not(:disabled){color:var(--ink)}
+.pila .az{border:0;background:none;color:var(--faint);cursor:pointer;font-size:14px;width:30px;height:30px;border-radius:50%}
+.pila .az:hover:not(:disabled){color:var(--ink);background:var(--spread)}
 .pila .az:disabled{opacity:.3;cursor:default}
 .somma{margin-top:12px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
 .somma #conteggio{flex-basis:100%;font-size:13px;color:var(--soft)}
@@ -160,8 +164,8 @@ h1{font-size:28px;font-weight:500;letter-spacing:-.02em;line-height:1.1;margin:0
 .contatori li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
 .contatori .t{flex:1}
 small{display:block;color:var(--soft);font-size:12px;line-height:1.35}
-.quantita{display:flex;align-items:center;border:1px solid var(--line);flex:none}
-.quad{border:0;background:none;width:32px;height:32px;cursor:pointer;font-size:15px}
+.quantita{display:flex;align-items:center;border:1px solid var(--line);border-radius:var(--r-btn);flex:none}
+.quad{border:0;background:none;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:15px}
 .quad:hover:not(:disabled){background:var(--spread)}
 .quad:disabled{color:var(--faint);cursor:default}
 .qta{font-family:var(--mono);font-size:13px;width:24px;text-align:center}
@@ -176,12 +180,12 @@ small{display:block;color:var(--soft);font-size:12px;line-height:1.35}
 .righe .sub .prezzo{color:var(--soft)}
 .righe .totale{margin-top:10px;padding-top:12px;border-top:1px solid var(--ink);font-size:17px;font-weight:500}
 .righe .totale .prezzo{font-size:17px}
-.acquista{width:100%;margin:18px 0 10px;padding:15px;background:var(--ink);color:#fff;border:0;font-weight:500;font-size:15px;cursor:pointer;letter-spacing:.01em}
+.acquista{width:100%;margin:18px 0 10px;padding:15px;background:var(--ink);color:#fff;border:0;border-radius:var(--r-btn);font-weight:500;font-size:15px;cursor:pointer;letter-spacing:.01em}
 .acquista:hover:not(:disabled){background:var(--arancio)}
 .acquista:disabled{opacity:.3;cursor:default}
-.continua{display:block;text-align:center;margin-top:8px;padding:12px;border:1px solid var(--ink);color:var(--ink);text-decoration:none}
+.continua{display:block;text-align:center;margin-top:8px;padding:12px;border:1px solid var(--ink);border-radius:var(--r-btn);color:var(--ink);text-decoration:none}
 .continua:hover{background:var(--arancio);border-color:var(--arancio);color:var(--ink)}
-.prova{font-family:var(--mono);font-size:11px;background:#fff6d6;border:1px solid #ecd98a;padding:7px 8px;margin:0 0 12px}
+.prova{font-family:var(--mono);font-size:11px;background:#fff6d6;border:1px solid #ecd98a;border-radius:12px;padding:8px 12px;margin:0 0 12px}
 
 /* ---------- dentro Readymag (?embed=1) ---------- */
 .embed,.embed body{background:transparent}
@@ -196,17 +200,17 @@ small{display:block;color:var(--soft);font-size:12px;line-height:1.35}
 .titolo-riga{border-top:0;align-items:flex-end;margin:0 0 10px}
 .titolo-riga .passo{margin:0}
 .compositore>.titolo-riga:first-child .passo{margin-top:0}
-.interruttore{padding-top:0;padding-bottom:4px}
+.interruttore{flex:none;padding-top:0;padding-bottom:4px}
 @media (max-width:879px){.passo{font-size:21px;margin-top:48px}}
 
 /* ---------- carte come riquadri ---------- */
-.riquadro{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:1px solid var(--line);border-radius:12px;
+.riquadro{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:1px solid var(--line);border-radius:var(--r);
   background:#fff;padding:14px 16px;cursor:pointer;transition:border-color .15s}
 .riquadro:hover:not(:disabled){border-color:var(--ink)}
 .riquadro:disabled{opacity:.4;cursor:default}
 .riquadro .t{flex:1}
 .riquadro b{display:block;font-weight:500;font-size:15px}
 .riquadro .piu{font-size:22px;line-height:1;color:var(--soft);font-family:var(--sans)}
-.chip.grande{width:22px;height:31px}
+.chip.grande{width:22px;height:31px;border-radius:6px}
 .sottotitolo{margin:26px 0 10px}
 .testa h1{font-size:34px;font-weight:600;letter-spacing:-.025em}

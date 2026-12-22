@@ -30,14 +30,21 @@ def svg(w, h, corpo):
             '<stop offset=".5" stop-color="#fbfbf8" stop-opacity=".62"/><stop offset="1" stop-color="#fff" stop-opacity=".74"/></linearGradient>'
             '</defs>%s</svg>\n' % (w, h, corpo))
 
-def pagina(x, y, carta, contenuto):
-    return ('<g transform="translate(%g %g)"><rect width="100" height="140" fill="%s"/>%s</g>' % (x, y, carta, contenuto))
+RAGGIO = 1.6                            # angoli dei fogli, in mm: solo resa a schermo, la stampa non cambia
+
+def foglio(sx=RAGGIO, dx=RAGGIO):
+    """contorno del foglio 100 × 140 con raggi diversi a sinistra e a destra (0 dalla parte della piega)"""
+    return ("M%g 0H%gA%g %g 0 0 1 100 %gV%gA%g %g 0 0 1 %g 140H%gA%g %g 0 0 1 0 %gV%gA%g %g 0 0 1 %g 0Z"
+            % (sx, 100 - dx, dx, dx, dx, 140 - dx, dx, dx, 100 - dx, sx, sx, sx, 140 - sx, sx, sx, sx, sx))
+
+def pagina(x, y, carta, contenuto, sx=RAGGIO, dx=RAGGIO):
+    return ('<g transform="translate(%g %g)"><path d="%s" fill="%s"/>%s</g>' % (x, y, foglio(sx, dx), carta, contenuto))
 
 def doppia(carta, sx, dx, m=10):
     """doppia pagina aperta su fondo, con l'ombra della piega"""
     w, h = 200 + 2 * m, 140 + 2 * m
     corpo = ('<rect width="%g" height="%g" fill="%s"/>' % (w, h, FONDO) +
-             pagina(m, m, CARTA[carta], interno(sx)) + pagina(m + 100, m, CARTA[carta], interno(dx)) +
+             pagina(m, m, CARTA[carta], interno(sx), dx=0) + pagina(m + 100, m, CARTA[carta], interno(dx), sx=0) +
              '<rect x="%g" y="%g" width="6" height="140" fill="url(#g)"/>' % (m + 94, m) +
              '<rect x="%g" y="%g" width="6" height="140" fill="url(#d)"/>' % (m + 100, m))
     return svg(w, h, corpo)
@@ -50,11 +57,11 @@ def lucido(m=10):
     """il lucido è carta nuda: lo mostro appoggiato su una pagina bianca, spostato, per far vedere la trasparenza"""
     w, h = 200 + 2 * m, 140 + 2 * m
     corpo = ('<rect width="%g" height="%g" fill="%s"/>' % (w, h, FONDO) +
-             pagina(m, m, CARTA["bianca"], interno("bianca-02.svg")) + pagina(m + 100, m, CARTA["bianca"], interno("bianca-01.svg")) +
+             pagina(m, m, CARTA["bianca"], interno("bianca-02.svg"), dx=0) + pagina(m + 100, m, CARTA["bianca"], interno("bianca-01.svg"), sx=0) +
              '<rect x="%g" y="%g" width="6" height="140" fill="url(#g)"/>' % (m + 94, m) +
              '<rect x="%g" y="%g" width="6" height="140" fill="url(#d)"/>' % (m + 100, m) +
              # foglio di lucido sulla pagina destra, leggermente ruotato
-             '<g transform="translate(%g %g) rotate(-3 50 70)"><rect width="100" height="140" fill="url(#luc)" stroke="#d9d7d0" stroke-width=".25"/></g>' % (m + 104, m + 2))
+             '<g transform="translate(%g %g) rotate(-3 50 70)"><rect width="100" height="140" rx="1.6" fill="url(#luc)" stroke="#d9d7d0" stroke-width=".25"/></g>' % (m + 104, m + 2))
     return svg(w, h, corpo)
 
 LAVORI = {
