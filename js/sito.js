@@ -1,6 +1,6 @@
 // Parti comuni del sito atlantico: barra fissa in alto, piede con le informazioni, lingua.
 // Ogni pagina ha <header id="barra"></header> e <footer id="piede"></footer>; qui si riempiono.
-// La lingua viene da ?lang=it|en, altrimenti dal browser. Cambiarla ricarica la pagina con ?lang=…
+// La lingua viene da ?lang=it|en, altrimenti è l’inglese. Cambiarla ricarica la pagina con ?lang=…
 window.ATLANTICO_SITO = (() => {
 "use strict";
 
@@ -38,7 +38,7 @@ const TESTI = {
 };
 
 const q = new URLSearchParams(location.search);
-const lingua = TESTI[q.get("lang")] ? q.get("lang") : ((navigator.language || "").slice(0, 2) === "it" ? "it" : "en");
+const lingua = TESTI[q.get("lang")] ? q.get("lang") : "en";
 const embed = q.get("embed") === "1";
 const T = TESTI[lingua];
 const esc = v => String(v).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));

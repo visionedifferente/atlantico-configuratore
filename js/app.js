@@ -65,8 +65,7 @@ if (window.parent !== window) {
 function scegliLingua() {
   const q = new URLSearchParams(location.search).get("lang");
   if (q && TESTI[q]) return q;
-  const nav = (navigator.language || "").slice(0, 2);
-  return TESTI[nav] ? nav : (TESTI.en ? "en" : Object.keys(TESTI)[0]);
+  return TESTI.en ? "en" : Object.keys(TESTI)[0]; // senza scelta il sito si apre in inglese
 }
 function carica() {
   try {

@@ -67,7 +67,7 @@ Poi apri questi indirizzi nel browser:
 
 | Parametro | Effetto |
 |---|---|
-| `?lang=it` / `?lang=en` | Lingua, su tutte le pagine. Senza il parametro si segue quella del browser. I link interni la portano con sé. |
+| `?lang=it` / `?lang=en` | Lingua, su tutte le pagine. Senza il parametro il sito si apre in inglese. I link interni la portano con sé. |
 | `/componi/?ricarica=B` / `Y` / `L` | Arrivo dalla landing: un quaterno sciolto di quella carta, senza taccuino. |
 | `?archivio=1` | Arrivo dalla landing: un archivio, senza taccuino. |
 | `?taccuino=1` | Arrivo dalla landing: il taccuino incluso (è già il comportamento normale). |
