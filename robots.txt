@@ -3,4 +3,4 @@ User-agent: *
 Disallow: /prove/
 Disallow: /readymag/
 
-Sitemap: https://atlantico.visionedifferente.com/sitemap.xml
+Sitemap: https://www.atlantico.visionedifferente.com/sitemap.xml

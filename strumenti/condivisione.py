@@ -43,7 +43,7 @@ def condivisione():
             '<text x="72" y="270" font-family="Helvetica Neue, Helvetica, Arial" font-weight="500" font-size="112" letter-spacing="-4" fill="%s">atlantico</text>' % INK +
             '<text x="76" y="322" font-family="Menlo, monospace" font-size="24" fill="%s">taccuino a quaterni</text>' % SOFT +
             '<text x="74" y="420" font-family="Helvetica Neue, Helvetica, Arial" font-weight="500" font-size="36" fill="%s">Un taccuino che si compone.</text>' % INK +
-            '<text x="76" y="560" font-family="Menlo, monospace" font-size="20" fill="%s">atlantico.visionedifferente.com</text>' % SOFT +
+            '<text x="76" y="560" font-family="Menlo, monospace" font-size="20" fill="%s">www.atlantico.visionedifferente.com</text>' % SOFT +
             doppia + '</svg>\n')
 
 def scrivi(nome, testo):

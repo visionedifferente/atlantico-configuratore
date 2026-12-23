@@ -1,6 +1,6 @@
 # atlantico · sito e configuratore
 
-Sito statico (HTML, CSS, JavaScript senza framework) su **https://atlantico.visionedifferente.com**:
+Sito statico (HTML, CSS, JavaScript senza framework) su **https://www.atlantico.visionedifferente.com**:
 
 - **/** la landing: racconto del taccuino, la pagina bianca, le carte, l'archivio;
 - **/componi/** il configuratore: si compone il taccuino, si vede il risultato e si va al checkout di Shopify.
@@ -77,7 +77,7 @@ Gli indirizzi vecchi della home con questi parametri (es. `/?embed=1&lang=it`) v
 
 ## Readymag
 
-In Readymag basta un link «atlantico» nel menu di visionedifferente.com verso `https://atlantico.visionedifferente.com/` (e `…/?lang=en` per la versione inglese).
+In Readymag basta un link «atlantico» nel menu di visionedifferente.com verso `https://www.atlantico.visionedifferente.com/` (e `…/?lang=en` per la versione inglese).
 
 Se la pagina con il Code widget esiste ancora, si può cancellare. Se resta, continua a funzionare.
 
@@ -90,11 +90,11 @@ Se la pagina con il Code widget esiste ancora, si può cancellare. Se resta, con
 
 ## Pubblicazione
 
-Il sito è ospitato gratis su **GitHub Pages** e risponde all'indirizzo **https://atlantico.visionedifferente.com**.
+Il sito è ospitato gratis su **GitHub Pages** e risponde all'indirizzo **https://www.atlantico.visionedifferente.com**.
 
 - **Repository:** `visionedifferente/atlantico-configuratore`, pubblico. Il piano gratuito di Pages lo richiede.
 - **Esclusi dal repository** (vedi `.gitignore`): `CLAUDE.md` e `prove/`.
-- **DNS su GoDaddy:** un record `CNAME`, con nome `atlantico` e valore `visionedifferente.github.io`. Gli altri record (`@`, `www`) restano quelli di Readymag.
+- **DNS su GoDaddy:** due record `CNAME`, con nome `www.atlantico` (indirizzo principale, dal 23/12/2026) e `atlantico` (rimanda al primo), entrambi con valore `visionedifferente.github.io`. Servono tutti e due. Non toccare gli altri record.
 - **File `CNAME`** nel repository: dice a GitHub quale indirizzo usare. Non va cancellato.
 - **File `.nojekyll`:** pubblica i file così come sono, senza trasformazioni.
 
@@ -106,7 +106,7 @@ Il sito è ospitato gratis su **GitHub Pages** e risponde all'indirizzo **https:
 
 ### QR code
 
-`assets/qr/atlantico-qr.svg` è vettoriale, nero su bianco, e porta a https://atlantico.visionedifferente.com. Si apre in Illustrator o InDesign.
+`assets/qr/atlantico-qr.svg` è vettoriale, nero su bianco, e porta a https://atlantico.visionedifferente.com, che rimanda da solo all'indirizzo con `www`. Si apre in Illustrator o InDesign.
 
 - **Lato minimo consigliato:** 20 mm.
 - **Margine:** non ridurre il bordo bianco attorno, sono 4 moduli.
@@ -119,7 +119,7 @@ swift strumenti/qr.swift "https://…" assets/qr/nome.svg
 
 ### Al lancio
 
-Togli da `index.html`, `componi/index.html` e `archivio/index.html` la riga `<meta name="robots" content="noindex">`. Serve solo finché il negozio è quello di prova. Compila anche i segnaposto del piede in `js/sito.js`. Poi segnala il sito a Google con Search Console (proprietà `atlantico.visionedifferente.com`) e invia `https://atlantico.visionedifferente.com/sitemap.xml`. Per controllare l'anteprima di condivisione, incolla il link in una chat WhatsApp con te stesso.
+Togli da `index.html`, `componi/index.html` e `archivio/index.html` la riga `<meta name="robots" content="noindex">`. Serve solo finché il negozio è quello di prova. Compila anche i segnaposto del piede in `js/sito.js`. Poi segnala il sito a Google con Search Console (proprietà `www.atlantico.visionedifferente.com`) e invia `https://www.atlantico.visionedifferente.com/sitemap.xml`. Per controllare l'anteprima di condivisione, incolla il link in una chat WhatsApp con te stesso.
 
 ## Shopify
 

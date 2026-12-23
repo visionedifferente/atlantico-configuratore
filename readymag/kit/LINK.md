@@ -28,7 +28,7 @@ Il blocco del Code widget (`../widget-it.html`, `../widget-en.html`) legge l'agg
 
 | Pulsante | Link di ripiego (IT) | Link di ripiego (EN) |
 |---|---|---|
-| bianca | `https://atlantico.visionedifferente.com/?lang=it&ricarica=B` | `…/?lang=en&ricarica=B` |
-| gialla | `https://atlantico.visionedifferente.com/?lang=it&ricarica=Y` | `…/?lang=en&ricarica=Y` |
-| lucido | `https://atlantico.visionedifferente.com/?lang=it&ricarica=L` | `…/?lang=en&ricarica=L` |
-| archivio | `https://atlantico.visionedifferente.com/?lang=it&archivio=1` | `…/?lang=en&archivio=1` |
+| bianca | `https://www.atlantico.visionedifferente.com/?lang=it&ricarica=B` | `…/?lang=en&ricarica=B` |
+| gialla | `https://www.atlantico.visionedifferente.com/?lang=it&ricarica=Y` | `…/?lang=en&ricarica=Y` |
+| lucido | `https://www.atlantico.visionedifferente.com/?lang=it&ricarica=L` | `…/?lang=en&ricarica=L` |
+| archivio | `https://www.atlantico.visionedifferente.com/?lang=it&archivio=1` | `…/?lang=en&archivio=1` |
