@@ -12,10 +12,11 @@ const TESTI = {
     acquista: "acquista",
     piedeMarchio: "taccuino a quaterni",
     piedeStudio: "un progetto di visionedifferente · Torino",
+    dimmi: ["Qualcosa non va? Hai un'idea?", "Dimmi la tua", "https://www.visionedifferente.com/scrivania/"],
     negozio: "Negozio",
     negozioVoci: [["/componi/", "componi il taccuino"], ["/componi/?ricarica=B", "ricariche"], ["/componi/?archivio=1", "archivio"]],
     info: "Informazioni",
-    infoVoci: [["#", "spedizioni e resi [SEGNAPOSTO]"], ["#", "privacy [SEGNAPOSTO]"], ["#", "cookie [SEGNAPOSTO]"]],
+    infoVoci: [["#", "spedizioni e resi [SEGNAPOSTO]"], ["https://www.visionedifferente.com/privacy/", "privacy"], ["#", "cookie [SEGNAPOSTO]"]],
     contatti: "Contatti",
     contattiVoci: [["https://visionedifferente.com", "visionedifferente.com"], ["#", "email [SEGNAPOSTO]"], ["#", "instagram [SEGNAPOSTO]"]],
     legale: "[SEGNAPOSTO · ragione sociale e P.IVA]"
@@ -27,10 +28,11 @@ const TESTI = {
     acquista: "buy",
     piedeMarchio: "a notebook made of quaterni",
     piedeStudio: "a project by visionedifferente · Turin",
+    dimmi: ["Something broken? Got an idea?", "Tell me what you think", "https://www.visionedifferente.com/en/scrivania/"],
     negozio: "Shop",
     negozioVoci: [["/componi/", "build the notebook"], ["/componi/?ricarica=B", "refills"], ["/componi/?archivio=1", "archive"]],
     info: "Information",
-    infoVoci: [["#", "shipping and returns [PLACEHOLDER]"], ["#", "privacy [PLACEHOLDER]"], ["#", "cookies [PLACEHOLDER]"]],
+    infoVoci: [["#", "shipping and returns [PLACEHOLDER]"], ["https://www.visionedifferente.com/en/privacy/", "privacy"], ["#", "cookies [PLACEHOLDER]"]],
     contatti: "Contact",
     contattiVoci: [["https://visionedifferente.com", "visionedifferente.com"], ["#", "email [PLACEHOLDER]"], ["#", "instagram [PLACEHOLDER]"]],
     legale: "[PLACEHOLDER · company name and VAT number]"
@@ -74,7 +76,7 @@ function piede() {
     `<li><a href="${esc(conLingua(h))}" data-testo="${esc(t)}"${h.startsWith("http") ? ' rel="noopener"' : ""}>${esc(t)}</a></li>`).join("")}</ul></div>`;
   el.className = "piede";
   el.innerHTML = `<div class="piede-dentro">
-      <div class="piede-marchio"><p class="marchio">atlantico</p><p>${esc(T.piedeMarchio)}</p><p class="nota">${esc(T.piedeStudio)}</p></div>
+      <div class="piede-marchio"><p class="marchio">atlantico</p><p>${esc(T.piedeMarchio)}</p><p class="nota">${esc(T.piedeStudio)}</p><p class="piede-dimmi">${esc(T.dimmi[0])} <a href="${esc(T.dimmi[2])}?modulo=dimmi&amp;sito=atlantico&amp;da=${encodeURIComponent(location.pathname)}">${esc(T.dimmi[1])}</a></p></div>
       ${col(T.negozio, T.negozioVoci)}${col(T.info, T.infoVoci)}${col(T.contatti, T.contattiVoci)}
     </div>
     <p class="piede-legale nota">${esc(T.legale)}</p>`;

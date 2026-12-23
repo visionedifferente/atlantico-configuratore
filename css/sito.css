@@ -33,6 +33,7 @@
 .piede p{margin:0 0 4px}
 .piede .marchio{margin-bottom:6px}
 .piede .etichetta{margin-bottom:10px}
+.piede .piede-dimmi{margin-top:16px}.piede .piede-dimmi a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
 .piede ul{list-style:none;margin:0;padding:0}
 .piede li{margin:0 0 6px}
 .piede a{color:var(--ink);text-decoration:none;font-size:14px}
