@@ -26,7 +26,7 @@ ul{list-style:none;margin:0;padding:0}
 :where(a,.testo-btn,.apri,.scheda,summary){border-radius:6px}
 
 /* ---------- impaginazione ---------- */
-/* telefono: una colonna, nell'ordine pagine e sezione → composizione → ricariche → acquisto */
+/* telefono: una colonna, nell'ordine pagine e sezione → composizione → ricariche → prenotazione */
 .app{display:flex;flex-direction:column;gap:32px;padding:20px 16px 32px;max-width:1600px;margin:0 auto}
 .sinistra,.destra{display:contents}
 .testa{order:0}.sfoglio{order:1}.compositore{order:2}.extra{order:3}.riepilogo{order:4}
@@ -170,22 +170,15 @@ small{display:block;color:var(--soft);font-size:12px;line-height:1.35}
 .quad:disabled{color:var(--faint);cursor:default}
 .qta{font-family:var(--mono);font-size:13px;width:24px;text-align:center}
 
-/* ---------- riepilogo e acquisto ---------- */
+/* ---------- riepilogo e prenotazione ---------- */
 .righe li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-size:14px}
 .righe li>span:first-child{min-width:0;overflow-wrap:anywhere}
 .righe .qx{font-family:var(--mono);font-size:12px;color:var(--soft)}
 .righe .blocco{display:block}
-.righe .prezzo{font-family:var(--mono);font-size:13px;white-space:nowrap}
 .righe .sub{padding-left:14px;color:var(--soft);font-size:13px}
-.righe .sub .prezzo{color:var(--soft)}
-.righe .totale{margin-top:10px;padding-top:12px;border-top:1px solid var(--ink);font-size:17px;font-weight:500}
-.righe .totale .prezzo{font-size:17px}
-.acquista{width:100%;margin:18px 0 10px;padding:15px;background:var(--ink);color:#fff;border:0;border-radius:var(--r-btn);font-weight:500;font-size:15px;cursor:pointer;letter-spacing:.01em}
-.acquista:hover:not(:disabled){background:var(--arancio)}
-.acquista:disabled{opacity:.3;cursor:default}
-.continua{display:block;text-align:center;margin-top:8px;padding:12px;border:1px solid var(--ink);border-radius:var(--r-btn);color:var(--ink);text-decoration:none}
-.continua:hover{background:var(--arancio);border-color:var(--arancio);color:var(--ink)}
-.prova{font-family:var(--mono);font-size:11px;background:#fff6d6;border:1px solid #ecd98a;border-radius:12px;padding:8px 12px;margin:0 0 12px}
+.prenota{width:100%;margin:18px 0 10px;padding:15px;background:var(--ink);color:#fff;border:0;border-radius:var(--r-btn);font-weight:500;font-size:15px;cursor:pointer;letter-spacing:.01em}
+.prenota:hover:not(:disabled){background:var(--arancio)}
+.prenota:disabled{opacity:.3;cursor:default}
 
 /* ---------- dentro Readymag (?embed=1) ---------- */
 .embed,.embed body{background:transparent}

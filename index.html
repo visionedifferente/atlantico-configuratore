@@ -14,9 +14,9 @@
 <title>atlantico · a notebook made of quaterni</title>
 <meta name="description" content="A pocket notebook you put together: 16-page quaterni in white, yellow or tracing paper, fixed to the spine by custom-made metal clips.">
 <meta name="color-scheme" content="light">
-<link rel="icon" href="/assets/icona.svg?v=2" type="image/svg+xml">
-<link rel="icon" href="/assets/icona-32.png?v=2" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="/assets/icona-180.png?v=2">
+<link rel="icon" href="/assets/icona.svg?v=11" type="image/svg+xml">
+<link rel="icon" href="/assets/icona-32.png?v=11" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icona-180.png?v=11">
 <link rel="canonical" href="https://www.atlantico.visionedifferente.com/">
 <!-- anteprima quando si condivide il link (WhatsApp, Instagram, Facebook, Telegram…) -->
 <meta property="og:type" content="website">
@@ -31,11 +31,12 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="atlantico, a notebook made of quaterni: a white double page">
 <meta name="twitter:card" content="summary_large_image">
-<!-- finché il negozio è quello di prova il sito non va nei motori di ricerca: togliere al lancio -->
+<!-- finché ci sono segnaposto il sito non va nei motori di ricerca: togliere al lancio -->
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="/css/stile.css?v=9">
-<link rel="stylesheet" href="/css/sito.css?v=10">
-<link rel="stylesheet" href="/css/landing.css?v=9">
+<link rel="stylesheet" href="/css/stile.css?v=11">
+<link rel="stylesheet" href="/css/sito.css?v=11">
+<link rel="stylesheet" href="/css/moduli.css?v=11">
+<link rel="stylesheet" href="/css/landing.css?v=11">
 </head>
 <body>
 <header id="barra"></header>
@@ -106,7 +107,7 @@
       <div class="segnaposto-img" aria-hidden="true">[foto archivio]</div>
       <div class="testo-lungo">
         <p data-t="archivio1"></p>
-        <p class="azioni"><a class="btn-vuoto" data-link="/archivio/" data-t="scopriArchivio"></a><a class="testo-btn" data-link="/componi/?archivio=1" data-t="aggiungiArchivio"></a></p>
+        <p class="azioni"><a class="btn-vuoto" data-link="/archivio/" data-t="scopriArchivio"></a><a data-vendita class="testo-btn" data-link="/componi/?archivio=1" data-t="aggiungiArchivio"></a></p>
       </div>
     </div>
   </section>
@@ -119,9 +120,9 @@
 
 <footer id="piede"></footer>
 
-<script src="/js/sito.js?v=10"></script>
-<script src="/js/testi-landing.js?v=9"></script>
-<script src="/js/movimento.js?v=9"></script>
+<script src="/js/sito.js?v=11"></script>
+<script src="/js/testi-landing.js?v=11"></script>
+<script src="/js/movimento.js?v=11"></script>
 <script>
 (function () {
   "use strict";
@@ -150,7 +151,7 @@
     return '<li class="carta-scheda"><div class="carta-img" data-k="' + k + '"><img src="/assets/immagini/' + IMG[k] + '" alt="" loading="lazy" width="2400" height="1745">' +
       '<div class="foto-carta" data-foto="carta-' + FOTO[k] + '.jpg"></div></div>' +
       "<h3>" + esc(T.carte[k][0]) + "</h3><p>" + esc(T.carte[k][1]) + "</p>" +
-      '<a class="btn-vuoto" href="' + S.conLingua("/componi/?ricarica=" + k) + '">' + esc(T.ricarica) + " →</a></li>";
+      '<a data-vendita class="btn-vuoto" href="' + S.conLingua("/componi/?ricarica=" + k) + '">' + esc(T.ricarica) + " →</a></li>";
   }).join("");
   var M = ATLANTICO_MOVIMENTO;
   M.titolo(document.getElementById("titolo"));
@@ -159,5 +160,6 @@
   S.foto();
 })();
 </script>
+<script src="/js/moduli.js?v=11"></script>
 </body>
 </html>

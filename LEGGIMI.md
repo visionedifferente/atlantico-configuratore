@@ -3,11 +3,9 @@
 Sito statico (HTML, CSS, JavaScript senza framework) su **https://www.atlantico.visionedifferente.com**:
 
 - **/** la landing: racconto del taccuino, la pagina bianca, le carte, l'archivio;
-- **/componi/** il configuratore: si compone il taccuino, si vede il risultato e si va al checkout di Shopify.
+- **/componi/** il configuratore: si compone il taccuino, si vede il risultato e si prenota. Niente prezzi e niente pagamenti: il prezzo non è deciso.
 
 Readymag (visionedifferente.com) ha solo un link «atlantico» nel menu verso questo sito (decisione del 21/12/2026: tutto in codice).
-
-> Documento in costruzione: la parte **Shopify** si completa quando il negozio esiste.
 
 ## Cartelle
 
@@ -19,13 +17,13 @@ Readymag (visionedifferente.com) ha solo un link «atlantico» nel menu verso qu
 | `css/stile.css` | Colori, caratteri e configuratore. |
 | `css/sito.css` | Barra fissa in alto e piede, comuni a tutte le pagine. |
 | `css/landing.css` | La landing. |
-| `js/sito.js` | Barra, piede e lingua, comuni a tutte le pagine. Qui ci sono anche i testi del piede (contatti, P.IVA, link legali: segnaposto). |
+| `js/sito.js` | Barra, piede e lingua, comuni a tutte le pagine. Qui ci sono anche i testi del piede (spedizioni e instagram sono ancora segnaposto) e l'interruttore `vendita`. |
 | `js/testi-landing.js` | Testi della landing, IT/EN. Le parole tra `**due asterischi**` escono in grassetto. |
 | `assets/foto/` | Foto del sito: basta copiarle qui con il nome giusto, l'elenco è in `assets/foto/LEGGIMI.md`. |
 | `js/movimento.js` | Movimento della landing: onda del titolo, parole che si riordinano nella chiusura, disegni a penna e matita sulle carte. |
 | `js/testi.js` | Testi del configuratore, IT/EN. |
 | `js/app.js` | Il configuratore. |
-| `js/negozio-config.js` | Collegamento a Shopify: l'unico file da cambiare per passare al negozio vero. |
+| `js/moduli.js`, `css/moduli.css` | Prenotazione e «Dimmi la tua», gli stessi del sito madre. **Non si modificano qui**: li riscrive `SITO_2026/strumenti/moduli_atlantico.py`. |
 | `assets/pagine/` | Le pagine in SVG, ricavate dai PDF di stampa. Non si modificano a mano. |
 | `assets/immagini/` | Doppie pagine e guida per la landing, ricavate dalle pagine di stampa. |
 | `strumenti/pdf_in_svg.py` | Rigenera `assets/pagine/` da `../01_STAMPA`. |
@@ -61,15 +59,13 @@ Poi apri questi indirizzi nel browser:
 - http://127.0.0.1:8765: la landing;
 - http://127.0.0.1:8765/componi/: il configuratore;
 - http://127.0.0.1:8765/prove/readymag.html: il configuratore dentro riquadri grandi come i Code widget, anche con lo Scale Layout simulato;
-- http://127.0.0.1:8765/prove/iframe.html: il pulsante «acquista» dentro un iframe, nel caso normale e in quello che vieta di cambiare pagina.
 
 ## Parametri dell'indirizzo
 
 | Parametro | Effetto |
 |---|---|
 | `?lang=it` / `?lang=en` | Lingua, su tutte le pagine. Senza il parametro il sito si apre in inglese. I link interni la portano con sé. |
-| `/componi/?ricarica=B` / `Y` / `L` | Arrivo dalla landing: un quaterno sciolto di quella carta, senza taccuino. |
-| `?archivio=1` | Arrivo dalla landing: un archivio, senza taccuino. |
+| `/componi/?ricarica=B` / `Y` / `L`, `?archivio=1` | Senza effetto finché `vendita` è `false` in `js/sito.js`. |
 | `?taccuino=1` | Arrivo dalla landing: il taccuino incluso (è già il comportamento normale). |
 | `?embed=1` | Vecchia modalità Readymag: niente barra né piede, sfondo trasparente. |
 
@@ -85,7 +81,7 @@ Se la pagina con il Code widget esiste ancora, si può cancellare. Se resta, con
 
 - **Lucido senza stampa** (21/12/2026). Il configuratore mostra il lucido come carta nuda. `genera.py` e `quaterno_lucido.pdf` hanno ancora il puntinato sulle facce esterne. Anche la guida, a p. 4, dice «puntinato su una faccia».
 - **Staffe metalliche al posto degli elastici** (22/12/2026). I quaterni si fissano al dorso con staffe metalliche costruite su misura. Il sito è aggiornato (con un segnaposto su come si sganciano), ma `genera.py` e la guida stampata, a p. 4, parlano ancora di elastico.
-- **Taccuino solo completo** (22/12/2026). Il configuratore parte vuoto e si compra solo con 8 quaterni su 8. La carta di un quaterno non si cambia: si toglie e se ne aggiunge un altro.
+- **Taccuino solo completo** (22/12/2026). Il configuratore parte vuoto e si prenota solo con 8 quaterni su 8. La carta di un quaterno non si cambia: si toglie e se ne aggiunge un altro.
 - **Scritta «atlantico» sul dorso.** È solo una proposta del configuratore e non è ancora nel cliché (`copertina_cliche.pdf`).
 
 ## Pubblicazione
@@ -119,15 +115,10 @@ swift strumenti/qr.swift "https://…" assets/qr/nome.svg
 
 ### Al lancio
 
-Togli da `index.html`, `componi/index.html` e `archivio/index.html` la riga `<meta name="robots" content="noindex">`. Serve solo finché il negozio è quello di prova. Compila anche i segnaposto del piede in `js/sito.js`. Poi segnala il sito a Google con Search Console (proprietà `www.atlantico.visionedifferente.com`) e invia `https://www.atlantico.visionedifferente.com/sitemap.xml`. Per controllare l'anteprima di condivisione, incolla il link in una chat WhatsApp con te stesso.
+Togli da `index.html`, `componi/index.html` e `archivio/index.html` la riga `<meta name="robots" content="noindex">`. Serve solo finché ci sono segnaposto. Compila anche i segnaposto del piede in `js/sito.js`. Poi segnala il sito a Google con Search Console (proprietà `www.atlantico.visionedifferente.com`) e invia `https://www.atlantico.visionedifferente.com/sitemap.xml`. Per controllare l'anteprima di condivisione, incolla il link in una chat WhatsApp con te stesso.
 
-## Shopify
+## Prenotazioni
 
-*Da completare al passo 5.* Per ora il configuratore usa mock.shop, un negozio di prova. Vedi i commenti in `js/negozio-config.js`.
+Per ora si prenota soltanto, senza impegno e senza pagamento. «Prenota» si accende quando il taccuino ha 8 quaterni e apre il modulo con le carte già scelte (per esempio `BBBBYYYL`: B = bianca, Y = gialla, L = lucido, nell'ordine di montaggio). Con il modulo parte tutto verso la funzione su Cloudflare, che scrive in Notion.
 
-### Cosa arriva nell'ordine
-
-- **Attributo del carrello `composizione`**: per esempio `atlantico/BBBYBYYL`, dove B = bianca, Y = gialla, L = lucido, nell'ordine di montaggio.
-- **Attributo del carrello `quaterni in ordine`**: per esempio `1 bianca, 2 bianca, 3 bianca, 4 gialla, …`.
-- **Riga «copertina con guida»**: proprietà `composizione`.
-- **Righe dei quaterni del taccuino**: proprietà `per il taccuino`. Le ricariche sciolte stanno su righe separate, senza proprietà.
+Ricariche, archivio e «includi il taccuino» sono nascosti, perché non c'è ancora un modo di prenotarli: sono gli elementi con `data-vendita`. Tornano con `vendita = true` in `js/sito.js`, ma prima va deciso come si vendono. Il vecchio collegamento a Shopify è stato tolto il 24/12/2026: si ritrova nella storia del repository.

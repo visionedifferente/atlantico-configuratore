@@ -13,8 +13,6 @@
 .lingue-sito{display:flex;gap:2px}
 .lingue-sito a{font-family:var(--mono);font-size:11px;color:var(--faint);padding:4px 5px;text-decoration:none}
 .lingue-sito a[aria-current="true"]{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
-.barra-totale{font-family:var(--mono);font-size:13px;white-space:nowrap}
-.barra-totale .etichetta{display:inline}
 .barra-btn{background:var(--ink);color:#fff;border:0;border-radius:var(--r-btn);padding:9px 18px;font-size:14px;font-weight:500;text-decoration:none;cursor:pointer;white-space:nowrap}
 .barra-btn:hover:not(:disabled){background:var(--arancio)}
 .barra-btn:disabled{opacity:.3;cursor:default}
@@ -22,7 +20,6 @@
   .barra-dentro{padding:0 16px;gap:14px}
   .menu{display:none}
   .barra-dx{gap:12px}
-  .barra-totale .etichetta{display:none}
 }
 
 /* ---------- piede ---------- */
@@ -38,7 +35,7 @@
 .piede li{margin:0 0 6px}
 .piede a{color:var(--ink);text-decoration:none;font-size:14px}
 .piede a:hover{text-decoration:underline;text-underline-offset:4px}
-.piede-legale{max-width:1600px;margin:32px auto 0}
+@media (max-width:1023px){.piede-dentro{grid-template-columns:repeat(3,auto)}.piede-marchio{grid-column:1/-1}}
 @media (max-width:760px){
   .piede{padding:32px 16px calc(24px + env(safe-area-inset-bottom))}
   .piede-dentro{grid-template-columns:1fr 1fr;gap:24px}
@@ -47,14 +44,15 @@
 
 /* dentro Readymag (?embed=1) la barra e il piede non servono */
 .embed .barra,.embed .piede{display:none}
+.senza-vendita [data-vendita]{display:none!important}
 
 /* ---------- dettagli arancioni (il colore di visionedifferente) ----------
    Tutti qui, per poterli cambiare o togliere insieme. Le pagine e la copertina del taccuino restano nei loro colori veri. */
 ::selection{background:var(--arancio);color:var(--ink)}
 :focus-visible{outline-color:var(--arancio)}
 /* al tocco sui telefoni (dove non c'è il passaggio del cursore) i bottoni diventano arancioni */
-.barra-btn:active:not(:disabled),.acquista:active:not(:disabled),.btn-pieno:active{background:var(--arancio)}
-.btn-vuoto:active,.continua:active{background:var(--arancio);border-color:var(--arancio);color:var(--ink)}
+.barra-btn:active:not(:disabled),.prenota:active:not(:disabled),.btn-pieno:active{background:var(--arancio)}
+.btn-vuoto:active{background:var(--arancio);border-color:var(--arancio);color:var(--ink)}
 /* voce attiva: linguetta dello sfoglio, lingua */
 .scheda[aria-current="true"],.lingue-sito a[aria-current="true"],.lingue button[aria-pressed="true"]{text-decoration-color:var(--arancio);text-decoration-thickness:2px}
 /* menu e link sottolineati */

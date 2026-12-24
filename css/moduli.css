@@ -1,0 +1,66 @@
+/* Generato da strumenti/moduli_atlantico.py del sito madre: non modificare qui. */
+.modulo{--soft:#66635e;--carta:#efeeeb;--r-s:.5rem;--r-l:1rem;--r-tondo:999px;--c-medio:1.625rem;--curva:cubic-bezier(.3,.9,.25,1);--t1:.16s;--t2:.42s;font-size:1rem;line-height:1.45}
+:where(.modulo) :where(h2,p,ul){margin:0;padding:0}
+.modulo button{border:0;background:none;padding:0;cursor:pointer}.modulo a{color:inherit}
+.modulo .btn-pieno{display:inline-block;background:var(--ink);color:#fff;padding:.875rem 1.5rem;border-radius:var(--r-btn);font-weight:500;transition:background var(--t1)}
+.modulo .btn-pieno:hover,.modulo .btn-pieno:active{background:var(--arancio);color:var(--ink)}
+@keyframes compare{from{opacity:0;transform:translateY(-.5rem) scale(.97)}}
+.tasto{flex:none;width:max(16px,1rem);height:max(16px,1rem);border-radius:50%;position:relative;transition:background var(--t1),transform var(--t1)}
+.tasto::after{content:"";position:absolute;inset:-.5rem}
+.tasto::before{content:"";position:absolute;inset:0;background:center/100% no-repeat;opacity:0;transition:opacity var(--t1)}
+.chiudi::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3.7 3.7L8.3 8.3M8.3 3.7L3.7 8.3' stroke='%231c1c1b' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E")}
+.modulo .chiudi{background:var(--arancio)}
+@media (hover:hover){.contatto-chiudi:hover{transform:scale(1.2)}.contatto-chiudi:hover::before{opacity:1}}.contatto-chiudi:focus-visible::before{opacity:1}
+.contatto{border:0;padding:0;margin:max(48px,3.75rem) 1.25rem auto auto;width:26rem;max-width:calc(100vw - 2rem);background:#fff;color:var(--ink);border-radius:var(--r-l);box-shadow:0 0 0 1px rgba(0,0,0,.06),0 2.5rem 5rem -1.5rem rgba(0,0,0,.45);overscroll-behavior:contain}
+.contatto[open]{animation:compare var(--t2) var(--curva)}
+.contatto::backdrop{background:rgba(28,28,27,.28)}
+.contatto-dentro{padding:1.5rem}
+.contatto-testa{display:flex;justify-content:space-between;align-items:center}
+.contatto h2{font-size:var(--c-medio);font-weight:600;letter-spacing:-.03em;line-height:1.1}
+.contatto-chiudi::after{inset:-.875rem}
+.contatto p{margin-top:1.25rem;color:var(--soft);font-size:max(13px,.875rem)}
+/* ---------- moduli: «Dimmi la tua» e prenotazioni ---------- */
+.modulo{width:27rem;max-height:calc(100dvh - 5rem);overflow-y:auto}
+.modulo [hidden]{display:none!important}
+.modulo form{display:grid;gap:1.125rem;margin-top:.75rem}
+.modulo form p{margin:0}
+.modulo fieldset{border:0;margin:0;padding:0;min-width:0}
+.modulo-tipi legend,.modulo .ripeti{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.modulo-tipi{display:flex;flex-wrap:wrap;gap:.5rem}
+.modulo-tipi label{position:relative;cursor:pointer}
+.modulo-tipi input,.voto input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.modulo-tipi span{display:flex;align-items:center;min-height:max(36px,2.25rem);padding:0 .875rem;border-radius:var(--r-tondo);background:var(--carta);font-size:max(13px,.875rem);font-weight:500;transition:background var(--t1)}
+.modulo-tipi input:checked+span{background:var(--arancio)}
+.modulo-voti{border-top:1px solid var(--ink)}
+.modulo-voti small{display:block;margin-top:.625rem;color:var(--soft);font-size:max(13px,.8125rem)}
+.voto{display:grid;grid-template-columns:1fr auto;align-items:center;border-bottom:1px solid var(--line)!important}
+.voto legend{float:left;font-weight:500;padding:0}
+.voto>div{display:flex;margin-right:-.625rem}
+.voto label{position:relative;display:grid;place-items:center;width:max(34px,2.125rem);height:max(40px,2.5rem)}
+.voto i{width:.875rem;height:.875rem;border-radius:50%;background:#d6d3cd;transition:background var(--t1),transform var(--t1)}
+/* si riempiono fino al voto scelto */
+.voto label:has(input:checked) i,.voto label:has(~label input:checked) i{background:var(--arancio)}
+@media (hover:hover){.voto label:hover i{transform:scale(1.25)}.modulo-tipi label:hover input:not(:checked)+span{background:#d9d7d2}}
+.modulo :is(.voto input:focus-visible+i,.modulo-tipi input:focus-visible+span){outline:2px solid var(--ink);outline-offset:3px}
+.campo{display:grid;gap:.375rem}
+.campo span,.modulo-pezzi>span{font-weight:500}
+.campo :is(input,textarea){width:100%;font:inherit;font-size:max(16px,1rem);color:var(--ink);background:var(--carta);border:1px solid transparent;border-radius:var(--r-s);padding:.625rem .75rem;min-height:44px;resize:vertical;border-color:#8f8c86}
+.campo :is(input,textarea):focus{outline:2px solid var(--arancio);outline-offset:0;border-color:transparent}
+.campo [aria-invalid=true]{border-color:#b3261e}
+.modulo-pezzi{display:flex;justify-content:space-between;align-items:center}
+.modulo-pezzi div{display:flex;align-items:center;gap:.25rem}
+.modulo-pezzi button{width:44px;height:44px;border-radius:50%;background:var(--carta);font-size:1.25rem;line-height:1;transition:background var(--t1)}
+.modulo-pezzi button:hover:not(:disabled){background:var(--arancio)}.modulo-pezzi button:disabled{color:#a5a29c;cursor:default}
+.modulo-pezzi output{min-width:2.5rem;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+.modulo-consenso{display:grid;grid-template-columns:auto 1fr;gap:.75rem;align-items:start;min-height:44px;cursor:pointer;font-size:max(14px,.875rem);line-height:1.4}
+.modulo-consenso input{width:1.375rem;height:1.375rem;margin:0;accent-color:var(--arancio)}
+.modulo h2{outline:0}
+.modulo-invio{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.modulo-privacy{display:inline-flex;align-items:center;min-height:44px;font-size:max(13px,.875rem);text-decoration:underline;text-underline-offset:.2em}
+.modulo form .modulo-impegno,.modulo form .modulo-carte{color:var(--ink)}
+.modulo .btn-pieno{min-height:44px}.modulo .btn-pieno:disabled{opacity:.6;cursor:default}
+.modulo form .modulo-errore{color:#b3261e;font-weight:500}.modulo-errore:empty{display:none}.modulo-errore a{text-decoration:underline}
+.modulo-fatto{margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid var(--ink);outline:0}
+.modulo-fatto b{font-size:1.25rem;font-weight:600}.contatto .modulo-fatto p{margin-top:.375rem}
+.modulo-consenso+.modulo-privacy{justify-self:start;margin:-.875rem 0 -.5rem 2.125rem}
+@media (max-width:600px){.contatto{margin:auto .75rem .75rem;width:auto;max-width:none}.modulo{max-height:calc(100dvh - 1.5rem)}.modulo .chiudi{width:1.375rem;height:1.375rem}}

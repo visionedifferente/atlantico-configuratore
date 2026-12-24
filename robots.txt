@@ -1,4 +1,4 @@
-# atlantico · le pagine hanno «noindex» finché il negozio è quello di prova (vedi LEGGIMI.md, «Al lancio»).
+# atlantico · le pagine hanno «noindex» finché ci sono segnaposto (vedi LEGGIMI.md, «Al lancio»).
 User-agent: *
 Disallow: /prove/
 Disallow: /readymag/

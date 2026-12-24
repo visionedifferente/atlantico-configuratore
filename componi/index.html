@@ -6,9 +6,9 @@
 <title>atlantico · build your notebook</title>
 <meta name="description" content="Build your atlantico notebook: a fixed guide and 16-page quaterni in white, yellow or tracing paper.">
 <meta name="color-scheme" content="light">
-<link rel="icon" href="/assets/icona.svg?v=2" type="image/svg+xml">
-<link rel="icon" href="/assets/icona-32.png?v=2" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="/assets/icona-180.png?v=2">
+<link rel="icon" href="/assets/icona.svg?v=11" type="image/svg+xml">
+<link rel="icon" href="/assets/icona-32.png?v=11" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icona-180.png?v=11">
 <link rel="canonical" href="https://www.atlantico.visionedifferente.com/componi/">
 <!-- anteprima quando si condivide il link (WhatsApp, Instagram, Facebook, Telegram…) -->
 <meta property="og:type" content="website">
@@ -23,10 +23,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="atlantico, a notebook made of quaterni: a white double page">
 <meta name="twitter:card" content="summary_large_image">
-<!-- finché il negozio è quello di prova il configuratore non va nei motori di ricerca: togliere al lancio -->
+<!-- finché ci sono segnaposto il configuratore non va nei motori di ricerca: togliere al lancio -->
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="/css/stile.css?v=9">
-<link rel="stylesheet" href="/css/sito.css?v=10">
+<link rel="stylesheet" href="/css/stile.css?v=11">
+<link rel="stylesheet" href="/css/sito.css?v=11">
+<link rel="stylesheet" href="/css/moduli.css?v=11">
 </head>
 <body>
 <header id="barra"></header>
@@ -59,12 +60,12 @@
     </section>
   </div>
 
-  <!-- colonna destra: si compone e si compra -->
+  <!-- colonna destra: si compone e si prenota -->
   <div class="destra">
     <section class="compositore">
       <div class="titolo-riga">
         <h2 class="passo" data-n="01"><span data-t="passo1"></span> <span class="grigio" data-t="passo1b"></span></h2>
-        <label class="interruttore"><input type="checkbox" id="includi" checked> <span data-t="includi"></span></label>
+        <label class="interruttore" data-vendita><input type="checkbox" id="includi" checked> <span data-t="includi"></span></label>
       </div>
       <div id="blocco-taccuino">
         <ul class="pila" id="pila"></ul>
@@ -81,31 +82,28 @@
 
     </section>
 
-    <section class="extra">
-      <h2 class="passo" data-n="02"><span data-t="passo2"></span> <span class="grigio" data-t="passo2b"></span></h2>
+    <section class="extra" data-vendita>
+      <h2 class="passo" data-n="03"><span data-t="passo2"></span> <span class="grigio" data-t="passo2b"></span></h2>
       <p class="nota" data-t="ricaricheNota"></p>
       <ul class="contatori" id="ricariche"></ul>
       <ul class="contatori" id="altro"></ul>
     </section>
 
     <section class="riepilogo">
-      <h2 class="passo" data-n="03"><span data-t="passo3"></span> <span class="grigio" data-t="passo3b"></span></h2>
-      <p class="prova" id="prova" data-t="negozioProva" hidden></p>
+      <h2 class="passo" data-n="02"><span data-t="passo3"></span> <span class="grigio" data-t="passo3b"></span></h2>
       <ul class="righe" id="righe"></ul>
-      <button type="button" class="acquista" id="acquista" disabled></button>
-      <p class="nota" id="acquista-nota" aria-live="polite"></p>
-      <a class="continua" id="continua" target="_blank" rel="noopener" data-t="continua" hidden></a>
+      <button type="button" class="prenota" id="prenota" data-modulo="prenota-atlantico" data-t="prenota" aria-haspopup="dialog" disabled></button>
+      <p class="nota" id="prenota-nota" aria-live="polite"></p>
     </section>
   </div>
 </div>
 <footer id="piede"></footer>
 
-<script src="/js/sito.js?v=10"></script>
+<script src="/js/sito.js?v=11"></script>
 <script>ATLANTICO_SITO.avvia("componi"); if (ATLANTICO_SITO.lingua === "it") document.title = "atlantico · componi il tuo taccuino";</script>
-<script src="/assets/pagine/pagine.js?v=9"></script>
-<script src="/js/testi.js?v=9"></script>
-<script src="/js/negozio-config.js?v=9"></script>
-<script src="/js/negozio.js?v=9"></script>
-<script src="/js/app.js?v=9"></script>
+<script src="/assets/pagine/pagine.js?v=11"></script>
+<script src="/js/testi.js?v=11"></script>
+<script src="/js/app.js?v=11"></script>
+<script src="/js/moduli.js?v=11"></script>
 </body>
 </html>

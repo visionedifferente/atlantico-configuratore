@@ -16,7 +16,7 @@ const GUIDA_CARTA = "#f7f6f2";
 const BASE = ["B", "B", "B", "B", "Y", "Y", "Y", "L"];
 const MAX_QUATERNI = 8;               // capienza del dorso: al massimo 8 quaterni (128 pagine), deciso da Paolo il 21/12/2026
 const MEMO = "atlantico.configuratore.v2";   // v2: il taccuino parte vuoto (22/12/2026)
-// Il taccuino si compra solo completo: 8 quaterni su 8 (deciso da Paolo il 22/12/2026).
+// Il taccuino si prenota solo completo: 8 quaterni su 8 (deciso da Paolo il 22/12/2026).
 const completo = () => s.pila.length === MAX_QUATERNI;
 // cosa si sfoglia: -2 copertina (fronte), -1 guida, 0…7 quaterni, -3 retro
 const FRONTE = -2, GUIDA = -1, RETRO = -3;
@@ -40,6 +40,7 @@ let sel = FRONTE, doppiaIx = 0;
   if (r && CARTE[r]) { s.includi = false; s.ricariche[r] = 1; }
   if (q.get("archivio") === "1") { s.includi = false; s.archivio = 1; }
   if (q.get("taccuino") === "1") s.includi = true;
+  if (!window.ATLANTICO_SITO.vendita) { s.includi = true; s.ricariche = { B: 0, Y: 0, L: 0 }; s.archivio = 0; }   // si prenota solo il taccuino
 })();
 
 // ---------- dentro un'altra pagina (Readymag) ----------
@@ -221,8 +222,8 @@ function disegnaContatori() {
   $("altro").innerHTML = contatore("archivio", "#cfcac2", t.archivio, t.archivioDesc, s.archivio);
 }
 
-// Righe del carrello: le stesse che andranno a Shopify al passo 2.
-function righeCarrello() {
+// Righe del riepilogo.
+function righeRiepilogo() {
   const r = [];
   if (s.includi) {
     const conta = { B: 0, Y: 0, L: 0 }; s.pila.forEach(k => conta[k]++);
@@ -234,106 +235,16 @@ function righeCarrello() {
 }
 const codice = () => "atlantico/" + s.pila.join("");
 
-// ---------- negozio ----------
-const SHOP = window.ATLANTICO_SHOP;
-let negozio = null, statoNegozio = "carico", inCorso = false;     // negozio: { chiave: {id, prezzo, valuta, disponibile} }
-
-async function caricaNegozio() {
-  try { negozio = await SHOP.prodotti(lingua); statoNegozio = "ok"; }
-  catch (e) { console.error(e); statoNegozio = "errore"; }
-  disegnaRiepilogo();
-}
-const variante = k => negozio && negozio[k];
-const importo = (k, q) => variante(k) ? variante(k).prezzo * q : null;
-function soldi(n) {
-  if (n == null) return "—";
-  const valuta = Object.values(negozio).find(Boolean).valuta;
-  return new Intl.NumberFormat(lingua, { style: "currency", currency: valuta }).format(n);
-}
-function totaleRiga(x) {
-  if (x.chiave !== "copertina") return importo(x.chiave, x.q);
-  const parti = [importo("copertina", 1), ...x.sotto.map(y => importo(y.chiave, y.q))];
-  return parti.some(v => v == null) ? null : parti.reduce((a, b) => a + b, 0);
-}
-// le chiavi servono a tutto il carrello; mancante o esaurita = non si può comprare
-const chiaviUsate = r => [...new Set(r.flatMap(x => x.chiave === "copertina" ? ["copertina", ...x.sotto.map(y => y.chiave)] : [x.chiave]))];
-
+// Senza prezzi: non sono ancora decisi. «Prenota» apre il modulo (moduli.js) con le carte già scelte.
 function disegnaRiepilogo() {
-  const t = T(), r = righeCarrello();
+  const t = T();
   const nome = k => k === "copertina" ? t.rigaCopertina : k === "archivio" ? t.archivio : t.nomeQuaterno(t.carte[k].nome);
-  const P = v => `<span class="prezzo">${statoNegozio === "ok" ? soldi(v) : "—"}</span>`;
-  let tot = 0;
-  const html = r.map(x => {
-    const v = totaleRiga(x); tot = v == null || tot == null ? null : tot + v;
-    if (x.chiave === "copertina") {
-      return `<li><span>${t.rigaTaccuino}<span class="qx blocco">${esc(codice())}</span></span>${P(v)}</li>` +
-        `<li class="sub"><span>${t.rigaCopertina} <span class="qx">× 1</span></span>${P(importo("copertina", 1))}</li>` +
-        x.sotto.map(y => `<li class="sub"><span>${esc(nome(y.chiave))} <span class="qx">× ${y.q}</span></span>${P(importo(y.chiave, y.q))}</li>`).join("");
-    }
-    return `<li><span>${esc(nome(x.chiave))} <span class="qx">× ${x.q}</span></span>${P(v)}</li>`;
-  }).join("");
-  $("righe").innerHTML = r.length
-    ? html + `<li class="totale"><span>${t.totale}</span>${P(tot)}</li>`
-    : `<li><span class="nota">${t.vuoto}</span></li>`;
-
-  const mancano = statoNegozio === "ok" ? chiaviUsate(r).filter(k => !variante(k) || !variante(k).disponibile) : [];
-  const btn = $("acquista"), nota = $("acquista-nota");
-  const incompleto = s.includi && !completo();
-  btn.disabled = inCorso || statoNegozio !== "ok" || !r.length || mancano.length > 0 || incompleto;
-  btn.textContent = inCorso ? t.preparo : t.acquista;
-  // barra fissa in alto: stesso totale e stesso pulsante
-  if ($("barra-totale")) $("barra-totale").textContent = statoNegozio === "ok" && r.length ? soldi(tot) : "—";
-  if ($("barra-acquista")) { $("barra-acquista").disabled = btn.disabled; $("barra-acquista").textContent = btn.textContent; }
-  nota.textContent = statoNegozio === "carico" ? t.caricoPrezzi
-    : statoNegozio === "errore" ? t.erroreNegozio
-    : incompleto ? t.mancano(MAX_QUATERNI - s.pila.length)
-    : mancano.length ? t.esaurito(mancano.map(nome).join(", "))
-    : t.spedizione;
-  $("prova").hidden = !SHOP.prova;
-}
-
-// Righe per Shopify. La composizione va nel carrello due volte:
-// come attributo del carrello (si legge nell'ordine) e come proprietà della riga copertina.
-function rigaShopify(k, q, attributi) { return { id: variante(k).id, q, attributi }; }
-function datiCarrello() {
-  const righe = [], attributi = {};
-  if (s.includi) {
-    const c = codice(), conta = { B: 0, Y: 0, L: 0 }; s.pila.forEach(k => conta[k]++);
-    const nomiIt = TESTI.it ? TESTI.it.carte : T().carte;
-    attributi["composizione"] = c;
-    attributi["quaterni in ordine"] = s.pila.map((k, i) => `${i + 1} ${nomiIt[k].nome}`).join(", ");
-    righe.push(rigaShopify("copertina", 1, { "composizione": c }));
-    Object.keys(conta).forEach(k => { if (conta[k]) righe.push(rigaShopify(k, conta[k], { "per il taccuino": c })); });
-  }
-  Object.keys(CARTE).forEach(k => { if (s.ricariche[k]) righe.push(rigaShopify(k, s.ricariche[k])); });
-  if (s.archivio) righe.push(rigaShopify("archivio", s.archivio));
-  return { righe, attributi };
-}
-
-// Il checkout di Shopify non si apre dentro un iframe: va nella finestra principale.
-// Se la pagina che ci ospita lo impedisce, resta un link che apre il pagamento in una nuova scheda.
-function vaiAlPagamento(url) {
-  const link = $("continua");
-  link.href = url;
-  if (window.top === window.self) { location.href = url; return; }
-  try { window.top.location.href = url; }
-  catch (e) { link.hidden = false; return; }
-  setTimeout(() => { link.hidden = false; }, 1500);   // se la navigazione è stata bloccata in silenzio
-}
-
-async function acquista() {
-  if (inCorso) return;
-  inCorso = true; $("continua").hidden = true; disegnaRiepilogo();
-  try {
-    const { righe, attributi } = datiCarrello();
-    const cart = await SHOP.creaCarrello(righe, attributi, lingua);
-    vaiAlPagamento(cart.checkoutUrl);
-  } catch (e) {
-    console.error(e);
-    inCorso = false; disegnaRiepilogo(); $("acquista-nota").textContent = T().erroreCarrello;
-    return;
-  }
-  inCorso = false; disegnaRiepilogo();
+  const riga = (k, q, sotto) => `<li${sotto ? ' class="sub"' : ""}><span>${esc(nome(k))}</span><span class="qx">× ${q}</span></li>`;
+  $("righe").innerHTML = righeRiepilogo().map(x => x.chiave !== "copertina" ? riga(x.chiave, x.q)
+    : `<li><span>${t.rigaTaccuino}<span class="qx blocco">${esc(codice())}</span></span></li>` + riga("copertina", 1, true) + x.sotto.map(y => riga(y.chiave, y.q, true)).join("")).join("");
+  const pronto = s.includi && completo();
+  [$("prenota"), $("barra-prenota")].filter(Boolean).forEach(b => { b.disabled = !pronto; b.dataset.carte = pronto ? s.pila.join("") : ""; });
+  $("prenota-nota").textContent = pronto ? t.impegno : t.mancano(MAX_QUATERNI - s.pila.length);
 }
 
 function disegnaTesti() {
@@ -385,8 +296,6 @@ $("sezione").onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.prev
 $("prec").onclick = () => { if (doppiaIx > 0) { doppiaIx--; disegnaSfoglio(); } };
 $("succ").onclick = () => { if (doppiaIx < doppie().length - 1) { doppiaIx++; disegnaSfoglio(); } };
 if ($("lingue")) $("lingue").onclick = e => { const b = e.target.closest("button[data-l]"); if (b) { lingua = b.dataset.l; tutto(); } };
-$("acquista").onclick = acquista;
-if ($("barra-acquista")) $("barra-acquista").onclick = acquista;
 document.addEventListener("keydown", e => {
   if (e.target.closest && e.target.closest("input,textarea")) return;
   if (e.key === "ArrowLeft") $("prec").click();
@@ -394,5 +303,4 @@ document.addEventListener("keydown", e => {
 });
 
 tutto();
-caricaNegozio();
 })();

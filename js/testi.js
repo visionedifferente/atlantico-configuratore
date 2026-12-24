@@ -8,7 +8,7 @@ window.ATLANTICO_TESTI = {
     sottotitolo: "Scegli i quaterni, mettili nell'ordine che vuoi.",
     passo1: "Quaterni.", passo1b: "Scegli le carte e l'ordine.",
     passo2: "Ricariche e archivio.", passo2b: "Per quando un quaterno è finito.",
-    passo3: "Riepilogo.", passo3b: "Controlla e acquista.",
+    passo3: "Riepilogo.", passo3b: "Controlla e prenota.",
     fronte: "copertina · fronte", retro: "copertina · retro",
     copertinaNota: "Cartone grigio grezzo con scritta impressa a secco.",
     sezioneNota: "Il taccuino in sezione: copertina, guida e i tuoi quaterni nell’ordine scelto. Clicca una parte per sfogliarla. Colori della carta indicativi, spessori non in scala.",
@@ -47,17 +47,8 @@ window.ATLANTICO_TESTI = {
     riepilogo: "Riepilogo",
     rigaTaccuino: "taccuino atlantico",
     rigaCopertina: "copertina con guida",
-    vuoto: "Il carrello è vuoto.",
-    totale: "totale",
-    acquista: "acquista",
-    preparo: "preparo il carrello…",
-    caricoPrezzi: "Carico i prezzi dal negozio…",
-    erroreNegozio: "Non riesco a leggere i prezzi dal negozio. Riprova tra poco.",
-    erroreCarrello: "Non sono riuscito a creare il carrello. Riprova tra poco.",
-    esaurito: nomi => `Non disponibile ora: ${nomi}.`,
-    spedizione: "Spedizione calcolata al pagamento.",
-    continua: "continua al pagamento ↗",
-    negozioProva: "Prova: i prezzi sono segnaposto e il pagamento porta a un negozio finto (mock.shop)."
+    prenota: "prenota",
+    impegno: "Senza impegno e senza pagamento: non stai comprando nulla."
   },
   en: {
     lingua: "EN",
@@ -65,7 +56,7 @@ window.ATLANTICO_TESTI = {
     sottotitolo: "Choose your quaterni, put them in the order you like.",
     passo1: "Quaterni.", passo1b: "Choose the papers and the order.",
     passo2: "Refills and archive.", passo2b: "For when a quaterno is full.",
-    passo3: "Summary.", passo3b: "Check and buy.",
+    passo3: "Summary.", passo3b: "Check and reserve.",
     fronte: "cover · front", retro: "cover · back",
     copertinaNota: "Raw grey board with blind-debossed lettering.",
     sezioneNota: "The notebook in section: cover, guide and your quaterni in the chosen order. Click a part to leaf through it. Paper colours are indicative, thicknesses not to scale.",
@@ -104,16 +95,7 @@ window.ATLANTICO_TESTI = {
     riepilogo: "Summary",
     rigaTaccuino: "atlantico notebook",
     rigaCopertina: "cover with guide",
-    vuoto: "Your cart is empty.",
-    totale: "total",
-    acquista: "buy",
-    preparo: "preparing your cart…",
-    caricoPrezzi: "Loading prices from the shop…",
-    erroreNegozio: "Prices could not be loaded from the shop. Please try again shortly.",
-    erroreCarrello: "The cart could not be created. Please try again shortly.",
-    esaurito: names => `Not available right now: ${names}.`,
-    spedizione: "Shipping is calculated at checkout.",
-    continua: "continue to checkout ↗",
-    negozioProva: "Test: prices are placeholders and checkout leads to a dummy shop (mock.shop)."
+    prenota: "reserve",
+    impegno: "No commitment and no payment: you are not buying anything."
   }
 };
