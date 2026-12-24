@@ -39,6 +39,9 @@
 .landing figure{margin:0}
 .landing figcaption{margin-top:10px}
 .pagina-singola{max-width:420px}
+/* due immagini affiancate */
+.coppia{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:56px}
+@media (max-width:880px){.coppia{grid-template-columns:1fr;margin-top:28px}}
 
 .dati-tecnici{margin:28px 0 0;border-top:1px solid var(--line)}
 .dati-tecnici div{display:grid;grid-template-columns:minmax(110px,.4fr) 1fr;gap:16px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
@@ -69,12 +72,20 @@
 .dati-tecnici dd b{font-weight:600}
 
 /* ---------- movimento (js/movimento.js) ---------- */
-/* titolo: il peso delle lettere sale e scende in onda, come la pressione della penna */
-/* ogni lettera tiene il suo posto (copia nascosta di peso medio): cambia lo spessore, non la larghezza della parola */
-.onda .lettera{display:inline-grid;justify-items:center}
-.onda .lettera::after{content:attr(data-c);grid-area:1/1;font-weight:700;visibility:hidden}
-.onda .lettera i{grid-area:1/1;width:0;display:flex;justify-content:center;font-style:normal;animation:inchiostro 5.2s cubic-bezier(.45,0,.55,1) infinite;animation-delay:calc(var(--i) * .16s)}
-@keyframes inchiostro{0%,100%{font-weight:300}50%{font-weight:800}}
+/* titolo: si batte a macchina una volta sola e resta fermo. Ogni lettera arriva sottile e prende inchiostro;
+   il suo posto è già tenuto da una copia nascosta, quindi niente si sposta. Prima lettera dopo --da, poi una ogni --passo */
+.battuto{--da:.45s;--passo:.14s;position:relative}
+.battuto .lettera{display:inline-grid;position:relative}
+.battuto .lettera::after{content:attr(data-c);grid-area:1/1;visibility:hidden}
+.battuto i{grid-area:1/1;justify-self:center;font-style:normal;animation:batti .6s ease-out calc(var(--da) + var(--i) * var(--passo)) both}
+/* il cursore segue le lettere, lampeggia tre volte in fondo e sparisce */
+.battuto::before,.battuto .lettera::before{content:"";position:absolute;top:.1em;height:.8em;width:.045em;background:currentColor;opacity:0}
+.battuto::before{left:0;animation:cursore var(--da)}
+.battuto .lettera::before{right:-.03em;animation:cursore var(--passo) calc(var(--da) + var(--i) * var(--passo))}
+.battuto .lettera:last-child::before{right:-.1em;animation:lampeggia .8s calc(var(--da) + var(--i) * var(--passo)) 3}
+@keyframes batti{0%{opacity:0;font-weight:300}1%{opacity:1;font-weight:300}100%{opacity:1;font-weight:600}}
+@keyframes cursore{0%,100%{opacity:1}}
+@keyframes lampeggia{0%,55%{opacity:1}56%,100%{opacity:0}}
 
 /* chiusura: le parole si mescolano e tornano in ordine */
 .riordina .parola{display:inline-block;will-change:transform;transition:color .4s}
@@ -93,7 +104,7 @@
 .carta-scheda{cursor:default}
 
 @media (prefers-reduced-motion:reduce){
-  .onda .lettera i{animation:none}
+  .battuto i,.battuto::before,.battuto .lettera::before{animation:none!important}
   .disegno path{transition:none}
 }
 

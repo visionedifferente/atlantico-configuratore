@@ -10,21 +10,26 @@
 .menu a{color:var(--soft);text-decoration:none;font-size:14px}
 .menu a:hover{color:var(--ink)}
 .barra-dx{display:flex;align-items:center;gap:18px;margin-left:auto}
-.lingue-sito{display:flex;gap:2px}
-.lingue-sito a{font-family:var(--mono);font-size:11px;color:var(--faint);padding:4px 5px;text-decoration:none}
-.lingue-sito a[aria-current="true"]{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
-.barra-btn{background:var(--ink);color:#fff;border:0;border-radius:var(--r-btn);padding:9px 18px;font-size:14px;font-weight:500;text-decoration:none;cursor:pointer;white-space:nowrap}
-.barra-btn:hover:not(:disabled){background:var(--arancio)}
+/* lingua: lo stesso cursore di visionedifferente, con la pallina arancione sulla lingua in uso */
+.lingue-sito{--p:24px;position:relative;flex:none;display:flex;padding:2px;border-radius:999px;background:rgba(28,28,27,.09);cursor:pointer;line-height:1;font-size:13px;font-weight:500}
+.lingue-sito::before{content:"";position:absolute;left:2px;top:2px;width:var(--p);height:var(--p);border-radius:50%;background:var(--arancio);transition:transform .22s cubic-bezier(.3,.9,.25,1)}
+.lingue-sito:has(a:last-child[aria-current]):not(.cambia)::before,.lingue-sito.cambia:has(a:first-child[aria-current])::before{transform:translateX(100%)}
+.lingue-sito::after{content:"";position:absolute;inset:-10px -4px}
+.lingue-sito a{position:relative;width:var(--p);height:var(--p);display:grid;place-items:center;border-radius:50%;color:#55524d;text-decoration:none;text-transform:lowercase}
+.lingue-sito a[aria-current]{color:var(--ink)}
+/* il comando a destra è una scritta, come «Scrivimi» su visionedifferente: il pulsante pieno resta solo nella pagina */
+.barra-btn{background:none;color:var(--ink);border:0;padding:9px 0;font-size:14px;text-decoration:none;cursor:pointer;white-space:nowrap;transition:color .16s}
+.barra-btn:hover:not(:disabled){color:var(--arancio)}
 .barra-btn:disabled{opacity:.3;cursor:default}
 @media (max-width:760px){
   .barra-dentro{padding:0 16px;gap:14px}
   .barra .menu{display:none}
-  .barra-dx{gap:10px}
+  .barra-dx{gap:16px}
 }
 /* telefono: le voci stanno in un menu che si apre sotto la barra */
 .menu-tel{display:none}
 @media (max-width:760px){
-  .barra-dx{position:static}.barra-btn{padding:9px 14px}
+  .barra-dx{position:static}.barra-btn{min-height:44px;display:flex;align-items:center;padding:0}
   .menu-tel{display:block;margin-right:-10px}
   .menu-tel summary{list-style:none;width:44px;height:44px;display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
   .menu-tel summary::-webkit-details-marker{display:none}
@@ -34,10 +39,9 @@
   .menu-tel nav a{display:flex;align-items:center;min-height:48px;font-size:18px;font-weight:500;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
   .menu-tel nav a:last-child{border-bottom:0}
   .menu-tel nav a:active{color:var(--arancio)}
-  .lingue-sito a{display:flex;align-items:center;min-height:44px;padding:0 7px}
 }
 @keyframes scende{from{opacity:0;transform:translateY(-6px)}}
-@media (prefers-reduced-motion:reduce){.menu-tel nav{animation:none}}
+@media (prefers-reduced-motion:reduce){.menu-tel nav{animation:none}.lingue-sito::before{transition:none}}
 
 /* ---------- piede ---------- */
 /* piede arancione: testo nero, perché il bianco sull'arancione si legge poco */
@@ -69,10 +73,11 @@
 ::selection{background:var(--arancio);color:var(--ink)}
 :focus-visible{outline-color:var(--arancio)}
 /* al tocco sui telefoni (dove non c'è il passaggio del cursore) i bottoni diventano arancioni */
-.barra-btn:active:not(:disabled),.prenota:active:not(:disabled),.btn-pieno:active{background:var(--arancio)}
+.barra-btn:active:not(:disabled){color:var(--arancio)}
+.prenota:active:not(:disabled),.btn-pieno:active{background:var(--arancio)}
 .btn-vuoto:active{background:var(--arancio);border-color:var(--arancio);color:var(--ink)}
-/* voce attiva: linguetta dello sfoglio, lingua */
-.scheda[aria-current="true"],.lingue-sito a[aria-current="true"],.lingue button[aria-pressed="true"]{text-decoration-color:var(--arancio);text-decoration-thickness:2px}
+/* voce attiva: linguetta dello sfoglio */
+.scheda[aria-current="true"],.lingue button[aria-pressed="true"]{text-decoration-color:var(--arancio);text-decoration-thickness:2px}
 /* menu e link sottolineati */
 .menu a:hover{color:var(--arancio)}
 .testo-btn:hover:not(:disabled){text-decoration-color:var(--arancio)}

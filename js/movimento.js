@@ -1,22 +1,14 @@
 // atlantico · movimento della landing. Tutto in codice, senza librerie (scelta di Paolo del 22/12/2026, al posto di Lottie).
-//  1. titolo «atlantico»: il peso delle lettere cresce e cala in onda, come la pressione della penna. Continuo.
-//  2. frase di chiusura: le parole si mescolano e tornano in ordine, come i quaterni nel dorso. Continuo.
-//  3. carte: disegni astratti a penna e a matita che si tracciano al passaggio del cursore (sul telefono quando si vedono).
+//  1. frase di chiusura: le parole si mescolano e tornano in ordine, come i quaterni nel dorso. Continuo.
+//  2. carte: disegni astratti a penna e a matita che si tracciano al passaggio del cursore (sul telefono quando si vedono).
+// Il titolo «atlantico» si scrive da solo, una volta: è tutto in css/landing.css.
 // Chi ha chiesto meno movimento al sistema (prefers-reduced-motion) vede tutto fermo e i disegni già fatti.
 (() => {
 "use strict";
 const FERMO = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const NS = "http://www.w3.org/2000/svg";
 
-// ---------- 1. titolo ----------
-function titolo(el) {
-  const parola = el.textContent;
-  el.setAttribute("aria-label", parola);
-  el.innerHTML = [...parola].map((c, i) => `<span class="lettera" data-c="${c}" style="--i:${i}" aria-hidden="true"><i>${c}</i></span>`).join("");
-  el.classList.add("onda");
-}
-
-// ---------- 2. chiusura: parole che si rimettono in ordine ----------
+// ---------- 1. chiusura: parole che si rimettono in ordine ----------
 function chiusura(el) {
   const testo = el.textContent.trim();
   el.setAttribute("aria-label", testo);
@@ -75,7 +67,7 @@ function chiusura(el) {
   el.classList.add("in-ordine");
 }
 
-// ---------- 3. disegni sulle carte ----------
+// ---------- 2. disegni sulle carte ----------
 // Coordinate in mm sull'immagine della doppia pagina (220 × 160: pagina sinistra x 10–110, destra 110–210, y 10–150).
 // Generatore pseudo-casuale con seme: ogni visita disegna lo stesso tratto.
 function caso(seme) { return () => { seme = (seme * 16807) % 2147483647; return (seme - 1) / 2147483646; }; }
@@ -184,5 +176,5 @@ function carte(radice) {
 }
 
 const prendi = id => document.getElementById(id);
-titolo(prendi("titolo")); chiusura(prendi("frase-chiusura")); carte(prendi("carte-elenco"));
+chiusura(prendi("frase-chiusura")); carte(prendi("carte-elenco"));
 })();

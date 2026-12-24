@@ -102,18 +102,13 @@ function vedute() {
 const vedutaDi = id => Math.max(0, V.findIndex(v => v.parti.includes(id) && (id < 0 || v.gruppo)));
 const scelte = () => V[ix].gruppo || V[ix].parti.length === 1 ? V[ix].parti : V[ix].parti.slice(1);
 
-// copertina: cartone grigio con le scritte impresse a secco, stesse posizioni e corpi di genera.py (mm sul cartone 104 × 144)
+// copertina: cartone grigio, tela sul dorso, scritte a secco. Sono i render del taccuino (SITO_2026/strumenti/taccuino.py), ritagliati a filo
+const COPERTINA = { F: "fronte", R: "retro", I: "interno" };
 function cartone(tipo) {
-  const d = document.createElement("div");
+  const d = document.createElement("div"), im = new Image();
   d.className = "pg cartone";
-  const mm = v => `${v / 104 * 100}cqw`, pt = v => `${v * 25.4 / 72 / 104 * 100}cqw`;
-  const righe = tipo === "I" ? [] : tipo === "R"
-    ? [["taccuino a quaterni", 400, 7, 118], ["carta bianca · gialla · lucido", 300, 7, 122.5], ["visionedifferente · torino", 300, 7, 127]]
-    : [["atlantico", 400, 16, 132]];
-  d.innerHTML = righe.map(([txt, w, p, y]) => {
-    const x = tipo === "R" ? "left:50%;transform:translateX(-50%)" : `left:${mm(10)}`;
-    return `<span class="secco" style="${x};top:calc(${mm(y)} - ${pt(p)}*0.87);font-size:${pt(p)};font-weight:${w}">${txt}</span>`;
-  }).join("");
+  im.src = `/assets/immagini/taccuino-${COPERTINA[tipo]}.webp`; im.alt = ""; im.decoding = "async";
+  d.appendChild(im);
   d.setAttribute("role", "img");
   d.setAttribute("aria-label", tipo === "R" ? T().retro : tipo === "I" ? T().interno : T().fronte);
   return d;

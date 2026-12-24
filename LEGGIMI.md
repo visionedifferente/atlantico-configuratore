@@ -26,15 +26,16 @@ strumenti/.venv/bin/python strumenti/atlantico.py
 | `css/sito.css` | Barra fissa in alto e piede, comuni a tutte le pagine. |
 | `css/landing.css` | La landing. |
 | `js/sito.js` | Lingua, interruttore `vendita` e menu del telefono. |
-| `js/movimento.js` | Movimento della landing: onda del titolo, parole che si riordinano nella chiusura, disegni a penna e matita sulle carte. |
+| `js/movimento.js` | Movimento della landing: parole che si riordinano nella chiusura, disegni a penna e matita sulle carte. |
 | `js/testi.js` | Testi del configuratore, IT/EN. |
 | `js/app.js` | Il configuratore. |
 | `js/moduli.js`, `css/moduli.css` | Prenotazione e «Dimmi la tua», gli stessi del sito madre. **Non si modificano qui**: li riscrive `SITO_2026/strumenti/moduli_atlantico.py`. |
 | `assets/pagine/` | Le pagine in SVG, ricavate dai PDF di stampa. Non si modificano a mano. |
-| `assets/immagini/` | Doppie pagine e guida per la landing, ricavate dalle pagine di stampa. |
+| `assets/immagini/taccuino-*.webp` | I render del taccuino: prima pagina, carte, guida e copertina del configuratore. |
+| `assets/immagini/` (il resto) | Doppie pagine e guida ricavate dalle pagine di stampa, per il kit Readymag; sul sito resta `pagina-bianca.svg`. |
 | `strumenti/pdf_in_svg.py` | Rigenera `assets/pagine/` da `../01_STAMPA`. |
 | `strumenti/kit_immagini.py` | Rigenera `assets/immagini/`. |
-| `strumenti/condivisione.py` | Rigenera icona (`assets/icona*`) e anteprima di condivisione (`assets/condivisione.png`, 1200 × 630). |
+| `strumenti/condivisione.py` | Rigenera icona (`assets/icona*`) e la vecchia anteprima `assets/condivisione.png`. Quella in uso è `condivisione.jpg`, dal render. |
 | `strumenti/qr.swift` | Genera il QR code vettoriale per la stampa (`assets/qr/`). |
 | `sitemap.xml`, `robots.txt` | Mappa del sito per i motori di ricerca; serve dal lancio. |
 | `readymag/` | Vecchi blocchi per il Code widget. Non servono più, ma se sono ancora incollati funzionano: portano a `/componi/`. |
@@ -138,3 +139,14 @@ Togli da `testa()` in `SITO_2026/strumenti/atlantico.py` la riga `<meta name="ro
 Per ora si prenota soltanto, senza impegno e senza pagamento. «Prenota» si accende quando il taccuino ha 8 quaterni e apre il modulo con le carte già scelte (per esempio `BBBBYYYL`: B = bianca, Y = gialla, L = lucido, nell'ordine di montaggio). Con il modulo parte tutto verso la funzione su Cloudflare, che scrive in Notion.
 
 Ricariche, archivio e «includi il taccuino» sono nascosti, perché non c'è ancora un modo di prenotarli: sono gli elementi con `data-vendita`. Tornano con `vendita = true` in `js/sito.js`, ma prima va deciso come si vendono. Il vecchio collegamento a Shopify è stato tolto il 24/12/2026: si ritrova nella storia del repository.
+
+## Immagini del taccuino (dal 24/12/2026)
+
+Il titolo «atlantico» si batte a macchina una volta sola, tutto in `css/landing.css`. Le immagini sono render, si rifanno dalla cartella `SITO_2026`:
+
+1. `strumenti/texture_taccuino.py contenuti/taccuino-texture` ricava pagine e scritte dai file di stampa, senza toccarli;
+2. `strumenti/taccuino.py` (Blender) disegna le viste: `largo`, `esploso`, `aperto`, `dorso`, `carta-B/Y/L/G`, `fronte`, `retro`, `interno`;
+3. `strumenti/immagini_taccuino.py` le porta qui, leggere e in due misure, con l'anteprima di condivisione;
+4. `strumenti/atlantico.py` riscrive le pagine (alzare `VERSIONE`).
+
+Le doppie `carta-*` sono viste dritte dall'alto, 220 × 160 mm: i disegni a penna di `js/movimento.js` usano le stesse coordinate. **Graffe, tela e filo arancione sono ancora un'ipotesi**: quando il sistema è deciso si cambia `taccuino.py` e si toglie la nota «Immagini di progetto».
