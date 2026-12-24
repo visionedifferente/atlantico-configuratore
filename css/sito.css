@@ -41,21 +41,22 @@
 
 /* ---------- piede ---------- */
 /* piede arancione: testo nero, perché il bianco sull'arancione si legge poco */
-.piede{background:var(--arancio);color:var(--ink);margin-top:72px;padding:40px 24px calc(32px + env(safe-area-inset-bottom))}
+.piede{background:var(--arancio);color:var(--ink);margin-top:64px;padding:22px 24px calc(18px + env(safe-area-inset-bottom));font-size:13px;line-height:1.35}
 .piede .etichetta,.piede .nota{color:var(--ink);opacity:.75}
 .piede-dentro{max-width:1600px;margin:0 auto;display:grid;grid-template-columns:2fr repeat(3,1fr);gap:32px}
-.piede p{margin:0 0 4px}
-.piede .marchio{margin-bottom:6px}
-.piede .etichetta{margin-bottom:10px}
-.piede .piede-dimmi{margin-top:16px}.piede .piede-dimmi a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.piede p{margin:0}
+.piede .marchio{margin-bottom:2px;font-size:17px}
+.piede .etichetta{margin-bottom:3px}
+.piede .piede-dimmi{margin-top:6px}.piede .piede-dimmi a{display:inline-flex;align-items:center;min-height:24px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
 .piede ul{list-style:none;margin:0;padding:0}
-.piede li{margin:0 0 6px}
-.piede a{color:var(--ink);text-decoration:none;font-size:14px}
+.piede li{margin:0}
+.piede a{color:var(--ink);text-decoration:none;font-size:13px}
+.piede li a{min-height:24px;justify-content:center}
 .piede a:hover{text-decoration:underline;text-underline-offset:4px}
 @media (max-width:1023px){.piede-dentro{grid-template-columns:repeat(3,auto)}.piede-marchio{grid-column:1/-1}}
 @media (max-width:760px){
-  .piede{padding:32px 16px calc(24px + env(safe-area-inset-bottom))}
-  .piede-dentro{grid-template-columns:1fr 1fr;gap:24px}
+  .piede{padding:20px 16px calc(16px + env(safe-area-inset-bottom))}
+  .piede-dentro{grid-template-columns:1fr 1fr;gap:12px 16px}.piede li a,.piede .piede-dimmi a{min-height:30px}
   .piede-marchio,.piede-dentro>div:last-child{grid-column:1/-1}
 }
 
@@ -75,8 +76,6 @@
 /* menu e link sottolineati */
 .menu a:hover{color:var(--arancio)}
 .testo-btn:hover:not(:disabled){text-decoration-color:var(--arancio)}
-/* numeri dei passi 01 · 02 · 03 */
-.passo::before{color:var(--arancio)}
 /* quaterno selezionato nella pila */
 .pila li.sel .n{color:var(--arancio)}
 .pila li.sel .apri span:last-child{text-decoration-color:var(--arancio);text-decoration-thickness:2px}

@@ -84,6 +84,15 @@ h1{font-size:28px;font-weight:500;letter-spacing:-.02em;line-height:1.1;margin:0
 /* lucido: carta nuda e traslucida */
 .pg.nuda{background-image:linear-gradient(115deg,rgba(255,255,255,.55),rgba(255,255,255,0) 45%,rgba(255,255,255,.35))!important}
 .pg.vuota{visibility:hidden}
+/* il foglio che gira */
+.doppia{position:relative;perspective:2200px;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.doppia .resta,.gira{position:absolute;top:0;width:min(50%,var(--pw,50%));height:100%}
+.doppia .sx{right:50%}.doppia .dx{left:50%}
+.gira{transform-style:preserve-3d;z-index:2}.gira.dx{transform-origin:0 50%}.gira.sx{transform-origin:100% 50%}
+.gira .pg{position:absolute;inset:0;width:100%!important;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.gira .dietro{transform:rotateY(180deg)}
+.pg.sta-sx,.pg.resta.sx{border-radius:var(--r-foglio) 0 0 var(--r-foglio)!important}.pg.sta-dx,.pg.resta.dx{border-radius:0 var(--r-foglio) var(--r-foglio) 0!important}
+.conta{font-family:var(--mono);font-size:11px;color:var(--soft)}
 /* la copertina si mostra da sola, al centro: niente pagina vuota accanto */
 .doppia:has(.da-sola) .pg.vuota{display:none}
 .schede{display:flex;flex-wrap:wrap;gap:0 2px}
@@ -131,6 +140,14 @@ h1{font-size:28px;font-weight:500;letter-spacing:-.02em;line-height:1.1;margin:0
 
 .chip{width:12px;height:17px;border-radius:3.5px;border:1px solid rgba(0,0,0,.18);flex:none}
 
+/* maniglia per trascinare: sei punti */
+.maniglia{flex:none;width:14px;height:38px;margin:0 -4px 0 -4px;cursor:grab;touch-action:none;opacity:.55;background:radial-gradient(circle,var(--faint) 1.2px,transparent 1.6px) 50% 50%/5px 5px;-webkit-mask:linear-gradient(#000,#000) 50% 50%/10px 15px no-repeat;mask:linear-gradient(#000,#000) 50% 50%/10px 15px no-repeat}
+@media (hover:none){.maniglia{width:44px;margin:0 -18px 0 -14px;opacity:.9}}
+.pila li.mobile{position:relative;background:var(--bg)}
+@media (hover:hover){.pila li.mobile,.pila li.mobile .apri{cursor:grab}.pila li.mobile:hover .maniglia{opacity:1}}
+.pila.sposta{cursor:grabbing;user-select:none;-webkit-user-select:none}.pila.sposta li.mobile,.pila.sposta li.mobile .apri{cursor:grabbing}
+.pila.sposta li.mobile:not(.presa){transition:transform .16s cubic-bezier(.3,.9,.25,1)}
+.pila li.presa{z-index:3;border-radius:8px;border-color:transparent;box-shadow:0 1px 2px rgba(0,0,0,.12),0 12px 24px -10px rgba(0,0,0,.35)}
 /* pila dei quaterni */
 .pila li{display:flex;align-items:center;gap:10px;min-height:38px;border-bottom:1px solid var(--line)}
 .pila .apri{flex:1;display:flex;align-items:center;gap:10px;border:0;background:none;padding:8px 0;text-align:left;cursor:pointer}
@@ -188,7 +205,6 @@ small{display:block;color:var(--soft);font-size:12px;line-height:1.35}
 
 /* ---------- passi «Nero. Grigio.» (come la pagina d'acquisto Apple) ---------- */
 .passo{font-family:var(--sans);font-size:24px;line-height:1.2;font-weight:600;letter-spacing:-.015em;margin:72px 0 18px;color:var(--ink)}
-.passo::before{content:attr(data-n);display:block;font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:.04em;color:var(--faint);margin-bottom:8px}
 .passo .grigio{color:var(--faint);font-weight:600}
 .titolo-riga{border-top:0;align-items:flex-end;margin:0 0 10px}
 .titolo-riga .passo{margin:0}

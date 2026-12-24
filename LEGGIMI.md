@@ -89,6 +89,12 @@ Se la pagina con il Code widget esiste ancora, si può cancellare. Se resta, con
 - **Staffe metalliche al posto degli elastici** (22/12/2026). I quaterni si fissano al dorso con staffe metalliche costruite su misura. Il sito è aggiornato (senza dire come si sganciano: manca l'informazione), ma `genera.py` e la guida stampata, a p. 4, parlano ancora di elastico.
 - **Taccuino solo completo** (22/12/2026). Il configuratore parte dal taccuino base già pieno (dal 24/12/2026) e si prenota solo con 8 quaterni su 8. La carta di un quaterno non si cambia: si toglie e se ne aggiunge un altro.
 - **Scritta «atlantico» sul dorso.** È solo una proposta del configuratore e non è ancora nel cliché (`copertina_cliche.pdf`).
+- Copertina: la tela del dorso copre 15 mm del piatto e la scritta «atlantico» comincia a 10 mm, quindi le prime lettere finirebbero sulla tela. Da spostare (per esempio a 20 mm) o da stringere la tela.
+
+## Come si sfoglia e si compone
+
+- Si sfoglia il taccuino intero, dalla copertina al retro, con «indietro» e «avanti», le frecce della tastiera, un tocco sulle pagine o strisciando col dito. Le doppie pagine uguali di seguito si vedono una volta sola: `vedute()` in `js/app.js`.
+- I quaterni si spostano trascinando la riga (col dito, dalla maniglia a sei punti) oppure con le frecce ↑ ↓, che restano per chi usa la tastiera.
 
 ## Pubblicazione
 

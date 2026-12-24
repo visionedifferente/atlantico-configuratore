@@ -18,14 +18,14 @@ const MAX_QUATERNI = 8;               // capienza del dorso: al massimo 8 quater
 const MEMO = "atlantico.configuratore.v2";
 // Il taccuino si prenota solo completo: 8 quaterni su 8 (deciso da Paolo il 22/12/2026).
 const completo = () => s.pila.length === MAX_QUATERNI;
-// cosa si sfoglia: -2 copertina (fronte), -1 guida, 0…7 quaterni, -3 retro
+// parti del taccuino: -2 copertina (fronte), -1 guida, 0…7 quaterni, -3 retro
 const FRONTE = -2, GUIDA = -1, RETRO = -3;
 
 // ---------- stato ----------
 // Si parte dal taccuino base già pieno (deciso il 23/12/2026). Un taccuino lasciato vuoto non si ricorda: alla visita dopo riparte dalla base.
 let lingua = scegliLingua();
 let s = carica() || { pila: [...BASE], includi: true, ricariche: { B: 0, Y: 0, L: 0 }, archivio: 0 };
-let sel = FRONTE, doppiaIx = 0;
+let V = [], ix = 0;                  // le vedute da sfogliare, dalla copertina al retro, e quella aperta
 
 // ---------- arrivo dalla landing page ----------
 // ?ricarica=B|Y|L   un quaterno sciolto di quella carta, senza taccuino
@@ -81,20 +81,33 @@ const T = () => TESTI[lingua];
 const $ = id => document.getElementById(id);
 const esc = v => String(v).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
-// ---------- pagine ----------
-// Le pagine di un quaterno si ripetono: si mostrano la prima, una doppia tipo,
-// la doppia centrale e l'ultima. La copertina si vede chiusa: il fronte a destra, il retro a sinistra.
-const SP16 = [[0, 1], [2, 3], [8, 9], [16, 0]];
-const SP4 = [[0, 1], [2, 3], [4, 0]];
-const tipoCorrente = () => sel === FRONTE ? "F" : sel === RETRO ? "R" : sel === GUIDA ? "G" : s.pila[sel];
-const doppie = () => ({ F: [[0, 1]], R: [[1, 0]], G: SP4 })[tipoCorrente()] || SP16;
+// ---------- sfoglio ----------
+// Si sfoglia il taccuino intero, come dal vero: copertina, guida, quaterni nell'ordine scelto, retro.
+// Le doppie uguali di seguito si vedono una volta sola: quattro quaterni bianchi in fila hanno una veduta sola.
+// Ogni veduta: le due pagine [tipo, numero], le parti che si vedono, e «di» = la parte principale.
+function vedute() {
+  const p = s.includi ? s.pila : [], dentro = ["I", 1], v = [{ pg: [null, ["F", 1]], parti: [FRONTE] }];
+  v.push({ pg: [dentro, ["G", 1]], parti: [GUIDA] }, { pg: [["G", 2], ["G", 3]], parti: [GUIDA] });
+  let prima = ["G", 4], parte = GUIDA;
+  for (let i = 0; i < p.length;) {
+    let j = i; while (p[j + 1] === p[i]) j++;
+    v.push({ pg: [prima, [p[i], 1]], parti: [parte, i] });
+    v.push({ pg: [[p[i], 2], [p[i], 3]], parti: Array.from({ length: j - i + 1 }, (_, k) => i + k), gruppo: true });
+    prima = [p[i], 16]; parte = j; i = j + 1;
+  }
+  v.push({ pg: [prima, dentro], parti: [parte] }, { pg: [["R", 1], null], parti: [RETRO] });
+  return v;
+}
+// la veduta che mostra meglio una parte: per un quaterno le sue pagine interne, per la guida la prima
+const vedutaDi = id => Math.max(0, V.findIndex(v => v.parti.includes(id) && (id < 0 || v.gruppo)));
+const scelte = () => V[ix].gruppo || V[ix].parti.length === 1 ? V[ix].parti : V[ix].parti.slice(1);
 
 // copertina: cartone grigio con le scritte impresse a secco, stesse posizioni e corpi di genera.py (mm sul cartone 104 × 144)
 function cartone(tipo) {
   const d = document.createElement("div");
   d.className = "pg cartone";
   const mm = v => `${v / 104 * 100}cqw`, pt = v => `${v * 25.4 / 72 / 104 * 100}cqw`;
-  const righe = tipo === "R"
+  const righe = tipo === "I" ? [] : tipo === "R"
     ? [["taccuino a quaterni", 400, 7, 118], ["carta bianca · gialla · lucido", 300, 7, 122.5], ["visionedifferente · torino", 300, 7, 127]]
     : [["atlantico", 400, 16, 132]];
   d.innerHTML = righe.map(([txt, w, p, y]) => {
@@ -102,13 +115,14 @@ function cartone(tipo) {
     return `<span class="secco" style="${x};top:calc(${mm(y)} - ${pt(p)}*0.87);font-size:${pt(p)};font-weight:${w}">${txt}</span>`;
   }).join("");
   d.setAttribute("role", "img");
-  d.setAttribute("aria-label", tipo === "R" ? T().retro : T().fronte);
+  d.setAttribute("aria-label", tipo === "R" ? T().retro : tipo === "I" ? T().interno : T().fronte);
   return d;
 }
 
 function pagina(tipo, n) {
   const d = document.createElement("div");
   if (!n) { d.className = "pg vuota"; return d; }
+  if (tipo === "I") return cartone(tipo);
   if (tipo === "F" || tipo === "R") { const c = cartone(tipo); c.classList.add("da-sola"); return c; }
   d.className = "pg";
   d.style.background = tipo === "G" ? GUIDA_CARTA : CARTE[tipo].carta;
@@ -125,41 +139,58 @@ function pagina(tipo, n) {
 }
 
 // ---------- disegno ----------
+const foglio = x => x ? pagina(...x) : pagina("", 0);
+function titoloVeduta(v) {
+  const t = T();
+  if (v.parti[0] === FRONTE) return [t.fronte, t.copertinaNota];
+  if (v.parti[0] === RETRO) return [t.retro, t.copertinaNota];
+  const q = scelte().filter(i => i >= 0);
+  if (!q.length) return [`${t.guida} · ${t.fissa}`, t.guidaDesc];
+  const k = s.pila[q[0]];
+  return [`${q.length > 1 ? t.quaterniDaA(q[0] + 1, q[q.length - 1] + 1) : t.quaternoDiN(q[0] + 1, MAX_QUATERNI)} · ${t.carte[k].nome}`, t.carte[k].desc];
+}
 function disegnaSfoglio() {
-  const t = T(), tipo = tipoCorrente(), SP = doppie();
-  doppiaIx = Math.min(doppiaIx, SP.length - 1);
-  $("sf-titolo").textContent = tipo === "F" ? t.fronte : tipo === "R" ? t.retro : tipo === "G"
-    ? `${t.guida} · ${t.fissa}`
-    : `${t.quaternoDiN(sel + 1, MAX_QUATERNI)} · ${t.carte[tipo].nome}`;
-  $("sf-nota").textContent = tipo === "F" || tipo === "R" ? t.copertinaNota : tipo === "G" ? t.guidaDesc : t.carte[tipo].desc;
-  const dp = $("doppia"); dp.innerHTML = "";
-  const [a, b] = SP[doppiaIx];
-  dp.append(pagina(tipo, a), pagina(tipo, b));
-  const sc = $("schede"); sc.innerHTML = "";
-  if (SP.length > 1) SP.forEach((p, i) => {
-    const e = document.createElement("button");
-    e.type = "button"; e.className = "scheda";
-    e.textContent = p.filter(Boolean).join("·");
-    if (i === doppiaIx) e.setAttribute("aria-current", "true");
-    e.onclick = () => { doppiaIx = i; disegnaSfoglio(); };
-    sc.appendChild(e);
-  });
-  $("prec").disabled = doppiaIx === 0;
-  $("succ").disabled = doppiaIx === SP.length - 1;
+  const v = V[ix], [titolo, nota] = titoloVeduta(v);
+  $("sf-titolo").textContent = titolo; $("sf-nota").textContent = nota;
+  $("doppia").replaceChildren(foglio(v.pg[0]), foglio(v.pg[1]));
+  $("schede").innerHTML = `<span class="conta">${ix + 1} / ${V.length}</span>`;
+  $("prec").disabled = ix === 0; $("succ").disabled = ix === V.length - 1;
+}
+
+// Il foglio gira: davanti la pagina che si lascia, dietro quella che arriva. La copertina chiusa invece sfuma.
+const CALMO = matchMedia("(prefers-reduced-motion:reduce)");
+let giro = null;
+function vaiA(n) {
+  if (n < 0 || n >= V.length || n === ix) return;
+  if (giro) giro();
+  const dp = $("doppia"), da = V[ix], verso = n > ix ? 1 : -1, a = V[n];
+  ix = n; disegnaPila(); disegnaSezione(); disegnaSfoglio();
+  if (CALMO.matches || !dp.animate) return;
+  if ([da, a].some(v => v.pg.some(x => !x))) { dp.animate([{ opacity: .25 }, { opacity: 1 }], { duration: 260, easing: "ease-out" }); return; }
+  const [sx, dx] = dp.children, resta = foglio(verso > 0 ? da.pg[0] : da.pg[1]), gira = document.createElement("div");
+  resta.classList.add("resta", verso > 0 ? "sx" : "dx");
+  gira.className = "gira " + (verso > 0 ? "dx" : "sx"); gira.setAttribute("aria-hidden", "true");
+  const fronte = foglio(verso > 0 ? da.pg[1] : da.pg[0]), dietro = foglio(verso > 0 ? a.pg[0] : a.pg[1]);
+  fronte.classList.add(verso > 0 ? "sta-dx" : "sta-sx"); dietro.classList.add("dietro", verso > 0 ? "sta-sx" : "sta-dx");
+  gira.append(fronte, dietro); dp.append(resta, gira);
+  const m = gira.animate([{ transform: "rotateY(0)" }, { transform: `rotateY(${-180 * verso}deg)` }], { duration: 560, easing: "cubic-bezier(.45,.05,.25,1)", fill: "forwards" });
+  giro = () => { giro = null; m.cancel(); gira.remove(); resta.remove(); };
+  m.onfinish = () => giro && giro();
 }
 
 // Sezione del taccuino: una striscia piccola sotto le pagine, che serve da indice.
 // Piatti ai lati, la guida e gli 8 posti dei quaterni come pastiglie nel colore della carta; i posti liberi sono appena accennati.
 // Spessori non in scala. Un clic su una parte la mostra nello sfoglio.
 function disegnaSezione() {
-  const t = T(), pila = s.includi ? s.pila : [];
+  const t = T(), pila = s.includi ? s.pila : [], accese = scelte();
   const H = 40, SP = 4, CART = 6, GU = 5, Q = 18, M = 2;   // unità del disegno; M = margine per il contorno di selezione
   const parti = [];
   let x = M;
   const blocco = (cls, w, colore) =>
     `<rect class="${cls}" x="${x}" y="${M}" width="${w}" height="${H}" rx="${Math.min(w / 2, 5)}"${colore ? ` style="fill:${colore}"` : ""}/>`;
   const parte = (id, etichetta, w, cls, colore) => {
-    parti.push(`<g class="parte${sel === id ? " sel" : ""}" data-s="${id}" tabindex="0" role="button" aria-label="${esc(etichetta)}"${sel === id ? ' aria-current="true"' : ""}>
+    const qui = accese.includes(id);
+    parti.push(`<g class="parte${qui ? " sel" : ""}" data-s="${id}" tabindex="0" role="button" aria-label="${esc(etichetta)}"${qui ? ' aria-current="true"' : ""}>
       <title>${esc(etichetta)}</title><rect class="presa" x="${x - SP / 2}" y="0" width="${w + SP}" height="${H + 2 * M}"/>${blocco(cls, w, colore)}</g>`);
     x += w + SP;
   };
@@ -177,12 +208,12 @@ function disegnaSezione() {
 }
 
 function disegnaPila() {
-  const t = T(), n = s.pila.length;
-  const guida = `<li class="${sel === GUIDA ? "sel" : ""}"><button type="button" class="apri" data-i="-1">
+  const t = T(), n = s.pila.length, accese = scelte();
+  const guida = `<li class="${accese.includes(GUIDA) ? "sel" : ""}"><button type="button" class="apri" data-i="-1">
       <span class="n">·</span><span class="chip" style="background:${GUIDA_CARTA}"></span><span>${t.guida}</span></button>
       <span class="fissa">${t.fissa}</span></li>`;
-  $("pila").innerHTML = guida + s.pila.map((k, i) => `<li class="${i === sel ? "sel" : ""}">
-      <span class="n">${i + 1}</span>
+  $("pila").innerHTML = guida + s.pila.map((k, i) => `<li class="mobile${accese.includes(i) ? " sel" : ""}" data-i="${i}">
+      <span class="maniglia" aria-hidden="true"></span><span class="n">${i + 1}</span>
       <button type="button" class="apri" data-i="${i}"><span class="chip" style="background:${CARTE[k].carta}"></span><span>${esc(t.carte[k].nome)}</span></button>
       <button type="button" class="az" data-a="su" data-i="${i}" aria-label="${t.su}" ${i === 0 ? "disabled" : ""}>↑</button>
       <button type="button" class="az" data-a="giu" data-i="${i}" aria-label="${t.giu}" ${i === n - 1 ? "disabled" : ""}>↓</button>
@@ -256,22 +287,51 @@ function disegnaTesti() {
     `<button type="button" data-l="${l}" aria-pressed="${l === lingua}">${TESTI[l].lingua}</button>`).join("") : "";
 }
 
-function tutto() { disegnaTesti(); disegnaPila(); disegnaContatori(); disegnaSezione(); disegnaSfoglio(); disegnaRiepilogo(); salva(); }
+function tutto(mostra) { V = vedute(); ix = mostra === undefined ? Math.min(ix, V.length - 1) : vedutaDi(mostra); if (giro) giro(); disegnaTesti(); disegnaPila(); disegnaContatori(); disegnaSezione(); disegnaSfoglio(); disegnaRiepilogo(); salva(); }
 
 // ---------- eventi ----------
+const sposta = (da, a) => { s.pila.splice(a, 0, s.pila.splice(da, 1)[0]); tutto(a); };
+let presa = false;                     // finito un trascinamento, il clic che segue non conta
 $("pila").onclick = e => {
-  const b = e.target.closest("button"); if (!b) return;
+  const b = e.target.closest("button"); if (!b || presa) return;
   const i = +b.dataset.i, a = b.dataset.a, p = s.pila;
-  if (a === "su" && i > 0) { [p[i - 1], p[i]] = [p[i], p[i - 1]]; sel = i - 1; }
-  else if (a === "giu" && i < p.length - 1) { [p[i + 1], p[i]] = [p[i], p[i + 1]]; sel = i + 1; }
-  else if (a === "togli") { p.splice(i, 1); if (sel >= p.length) sel = p.length ? p.length - 1 : FRONTE; }
-  else if (!a) { sel = i; doppiaIx = 0; }
-  tutto();
+  if (a === "su" && i > 0) sposta(i, i - 1);
+  else if (a === "giu" && i < p.length - 1) sposta(i, i + 1);
+  else if (a === "togli") { p.splice(i, 1); tutto(p.length ? Math.min(i, p.length - 1) : FRONTE); }
+  else if (!a) { vaiA(vedutaDi(i)); return; }
+  if (a) { const n = $("pila").querySelector(`button[data-a="${a}"][data-i="${a === "su" ? i - 1 : a === "giu" ? i + 1 : i}"]`); if (n && !n.disabled) n.focus({ preventScroll: true }); }
 };
+// Trascinare un quaterno: col mouse da tutta la riga, col dito dalla maniglia (il resto della riga fa scorrere la pagina).
+// La riga segue il puntatore subito, le altre si scostano; al rilascio si riscrive l'ordine.
+$("pila").addEventListener("pointerdown", e => {
+  const li = e.target.closest("li.mobile");
+  if (!li || e.button || e.target.closest(".az") || (e.pointerType !== "mouse" && !e.target.closest(".maniglia"))) return;
+  const righe = [...$("pila").querySelectorAll("li.mobile")], da = righe.indexOf(li), passo = li.offsetHeight, y0 = e.clientY;
+  let a = da, mosso = false;
+  if (e.target.closest(".maniglia")) e.preventDefault();
+  const muovi = m => {
+    if (m.pointerId !== e.pointerId) return;
+    let d = m.clientY - y0;
+    if (!mosso) { if (Math.abs(d) < 4) return; mosso = presa = true; li.classList.add("presa"); $("pila").classList.add("sposta"); getSelection().removeAllRanges(); }
+    d = Math.max(-da * passo, Math.min((righe.length - 1 - da) * passo, d));
+    li.style.transform = `translateY(${d}px)`;
+    a = da + Math.round(d / passo);
+    righe.forEach((x, i) => { if (x !== li) x.style.transform = i > da && i <= a ? `translateY(${-passo}px)` : i < da && i >= a ? `translateY(${passo}px)` : ""; });
+  };
+  const fine = m => {
+    if (m.pointerId !== e.pointerId) return;
+    ["pointermove", "pointerup", "pointercancel"].forEach((n, i) => removeEventListener(n, i ? fine : muovi));
+    if (!mosso) return;
+    $("pila").classList.remove("sposta");
+    if (m.type === "pointerup" && a !== da) sposta(da, a); else { li.classList.remove("presa"); righe.forEach(x => { x.style.transform = ""; }); }
+    setTimeout(() => { presa = false; }, 0);
+  };
+  addEventListener("pointermove", muovi); addEventListener("pointerup", fine); addEventListener("pointercancel", fine);
+});
 $("tipi").onclick = e => {
   const b = e.target.closest("button[data-k]"); if (!b) return;
   if (s.pila.length >= MAX_QUATERNI) return;
-  s.pila.push(b.dataset.k); sel = s.pila.length - 1; doppiaIx = 0; tutto();
+  s.pila.push(b.dataset.k); tutto(s.pila.length - 1);
 };
 const suContatore = e => {
   const b = e.target.closest("button[data-c]"); if (!b) return;
@@ -282,19 +342,28 @@ const suContatore = e => {
   const di = document.querySelector(`button[data-c="${c}"][data-d="${d}"]`); if (di && !di.disabled) di.focus();
 };
 $("ricariche").onclick = suContatore; $("altro").onclick = suContatore;
-$("includi").onchange = e => { s.includi = e.target.checked; if (!s.includi && sel >= 0) sel = FRONTE; tutto(); };
-$("base").onclick = () => { s.pila = [...BASE]; sel = GUIDA; doppiaIx = 0; tutto(); };
-$("svuota").onclick = () => { s.pila = []; sel = FRONTE; doppiaIx = 0; tutto(); };
+$("includi").onchange = e => { s.includi = e.target.checked; tutto(s.includi ? undefined : FRONTE); };
+$("base").onclick = () => { s.pila = [...BASE]; tutto(FRONTE); };
+$("svuota").onclick = () => { s.pila = []; tutto(FRONTE); };
 // sezione: clic (o Invio) su una parte per sfogliarla
 const daSezione = e => {
   const g = e.target.closest("[data-s]"); if (!g) return;
-  sel = +g.dataset.s; doppiaIx = 0; tutto();
-  const n = document.querySelector(`#sezione [data-s="${sel}"]`); if (n && e.type === "keydown") n.focus();
+  const id = +g.dataset.s; vaiA(vedutaDi(id));
+  const n = document.querySelector(`#sezione [data-s="${id}"]`); if (n && e.type === "keydown") n.focus();
 };
 $("sezione").onclick = daSezione;
 $("sezione").onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); daSezione(e); } };
-$("prec").onclick = () => { if (doppiaIx > 0) { doppiaIx--; disegnaSfoglio(); } };
-$("succ").onclick = () => { if (doppiaIx < doppie().length - 1) { doppiaIx++; disegnaSfoglio(); } };
+$("prec").onclick = () => vaiA(ix - 1);
+$("succ").onclick = () => vaiA(ix + 1);
+// si sfoglia anche toccando le pagine (a destra avanti, a sinistra indietro) o strisciando col dito
+let tocco = null;
+$("doppia").addEventListener("pointerdown", e => { tocco = [e.clientX, e.clientY]; });
+$("doppia").addEventListener("click", e => {
+  const r = $("doppia").getBoundingClientRect(), d = tocco ? e.clientX - tocco[0] : 0;
+  if (Math.abs(d) > 10) return;
+  vaiA(ix + (ix === 0 || (ix < V.length - 1 && e.clientX > r.left + r.width / 2) ? 1 : -1));
+});
+$("doppia").addEventListener("pointerup", e => { if (!tocco) return; const d = e.clientX - tocco[0]; if (Math.abs(d) > 30 && Math.abs(d) > 1.5 * Math.abs(e.clientY - tocco[1])) vaiA(ix + (d < 0 ? 1 : -1)); });
 if ($("lingue")) $("lingue").onclick = e => { const b = e.target.closest("button[data-l]"); if (b) { lingua = b.dataset.l; tutto(); } };
 document.addEventListener("keydown", e => {
   if (e.target.closest && e.target.closest("input,textarea")) return;
@@ -302,5 +371,5 @@ document.addEventListener("keydown", e => {
   if (e.key === "ArrowRight") $("succ").click();
 });
 
-tutto();
+tutto(FRONTE);
 })();
