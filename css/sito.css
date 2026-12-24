@@ -18,9 +18,26 @@
 .barra-btn:disabled{opacity:.3;cursor:default}
 @media (max-width:760px){
   .barra-dentro{padding:0 16px;gap:14px}
-  .menu{display:none}
-  .barra-dx{gap:12px}
+  .barra .menu{display:none}
+  .barra-dx{gap:10px}
 }
+/* telefono: le voci stanno in un menu che si apre sotto la barra */
+.menu-tel{display:none}
+@media (max-width:760px){
+  .barra-dx{position:static}.barra-btn{padding:9px 14px}
+  .menu-tel{display:block;margin-right:-10px}
+  .menu-tel summary{list-style:none;width:44px;height:44px;display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .menu-tel summary::-webkit-details-marker{display:none}
+  .menu-tel i{width:20px;height:9px;border-block:2px solid var(--ink);transition:height .2s}
+  .menu-tel[open] i{height:2px;border-bottom:0}
+  .menu-tel nav{position:absolute;top:100%;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 16px 16px;box-shadow:0 24px 32px -24px rgba(0,0,0,.35);animation:scende .22s cubic-bezier(.3,.9,.25,1)}
+  .menu-tel nav a{display:flex;align-items:center;min-height:48px;font-size:18px;font-weight:500;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+  .menu-tel nav a:last-child{border-bottom:0}
+  .menu-tel nav a:active{color:var(--arancio)}
+  .lingue-sito a{display:flex;align-items:center;min-height:44px;padding:0 7px}
+}
+@keyframes scende{from{opacity:0;transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){.menu-tel nav{animation:none}}
 
 /* ---------- piede ---------- */
 /* piede arancione: testo nero, perché il bianco sull'arancione si legge poco */
@@ -39,7 +56,7 @@
 @media (max-width:760px){
   .piede{padding:32px 16px calc(24px + env(safe-area-inset-bottom))}
   .piede-dentro{grid-template-columns:1fr 1fr;gap:24px}
-  .piede-marchio{grid-column:1/-1}
+  .piede-marchio,.piede-dentro>div:last-child{grid-column:1/-1}
 }
 
 /* dentro Readymag (?embed=1) la barra e il piede non servono */

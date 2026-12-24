@@ -1,106 +1,15 @@
-// Parti comuni del sito atlantico: barra fissa in alto, piede con le informazioni, lingua.
-// Ogni pagina ha <header id="barra"></header> e <footer id="piede"></footer>; qui si riempiono.
-// La lingua viene da ?lang=it|en, altrimenti è l’inglese. Cambiarla ricarica la pagina con ?lang=…
-window.ATLANTICO_SITO = (() => {
-"use strict";
-
-const TESTI = {
-  it: {
-    menu: [["/#come", "come è fatto"], ["/#carte", "le carte"], ["/archivio/", "archivio"]],
-    componi: "componi il tuo",
-    prenota: "prenota",
-    piedeMarchio: "taccuino a quaterni",
-    piedeStudio: "un progetto di visionedifferente · Torino",
-    dimmi: ["Qualcosa non va? Hai un'idea?", "Dimmi la tua"],
-    negozio: "Taccuino",
-    negozioVoci: [["/componi/", "componi il taccuino"], ["/archivio/", "archivio"]],
-    info: "Informazioni",
-    infoVoci: [["#", "spedizioni e resi [SEGNAPOSTO]"], ["https://www.visionedifferente.com/privacy/", "privacy"], ["https://www.visionedifferente.com/privacy/#cookie", "cookie"]],
-    contatti: "Contatti",
-    contattiVoci: [["https://www.visionedifferente.com", "visionedifferente.com"], ["mailto:studio@visionedifferente.com", "studio@visionedifferente.com"], ["#", "instagram [SEGNAPOSTO]"]]
-  },
-  en: {
-    menu: [["/#come", "how it is made"], ["/#carte", "the papers"], ["/archivio/", "archive"]],
-    componi: "build yours",
-    prenota: "reserve",
-    piedeMarchio: "a notebook made of quaterni",
-    piedeStudio: "a project by visionedifferente · Turin",
-    dimmi: ["Something broken? Got an idea?", "Tell me what you think"],
-    negozio: "Notebook",
-    negozioVoci: [["/componi/", "build the notebook"], ["/archivio/", "archive"]],
-    info: "Information",
-    infoVoci: [["#", "shipping and returns [PLACEHOLDER]"], ["https://www.visionedifferente.com/en/privacy/", "privacy"], ["https://www.visionedifferente.com/en/privacy/#cookie", "cookies"]],
-    contatti: "Contact",
-    contattiVoci: [["https://www.visionedifferente.com", "visionedifferente.com"], ["mailto:studio@visionedifferente.com", "studio@visionedifferente.com"], ["#", "instagram [PLACEHOLDER]"]]
-  }
+// Quello che serve a tutte le pagine di atlantico. Barra, piede e testi sono già nell'HTML (li scrive SITO_2026/strumenti/atlantico.py).
+window.ATLANTICO_SITO = {
+  lingua: document.documentElement.lang,
+  embed: new URLSearchParams(location.search).get("embed") === "1",
+  // Per ora si prenota soltanto, un taccuino completo: ricariche, archivio e «includi» restano nascosti ([data-vendita]).
+  // Per riaccenderli: true qui, e via la classe «senza-vendita» da <html> in atlantico.py. Ma prima va deciso come si vendono.
+  vendita: false
 };
-
-const q = new URLSearchParams(location.search);
-const lingua = TESTI[q.get("lang")] ? q.get("lang") : "en";
-const embed = q.get("embed") === "1";
-// Per ora si prenota soltanto, un taccuino completo: ricariche, archivio e «includi» restano nascosti ([data-vendita]). Con true ricompaiono, ma va prima deciso come si vendono.
-const vendita = false;
-const T = TESTI[lingua];
-const esc = v => String(v).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-// i link interni portano con sé la lingua
-const conLingua = href => {
-  if (!href.startsWith("/")) return href;
-  const [percorso, hash] = href.split("#");
-  const [base, cerca] = percorso.split("?");
-  const p = new URLSearchParams(cerca || ""); p.set("lang", lingua);
-  return `${base}?${p}${hash !== undefined ? "#" + hash : ""}`;
-};
-const conAltraLingua = l => { const p = new URLSearchParams(location.search); p.set("lang", l); return `${location.pathname}?${p}${location.hash}`; };
-
-function barra(pagina) {
-  const el = document.getElementById("barra"); if (!el || embed) return;
-  const lingue = Object.keys(TESTI).map(l =>
-    `<a href="${conAltraLingua(l)}" ${l === lingua ? 'aria-current="true"' : ""}>${l.toUpperCase()}</a>`).join("");
-  const destra = pagina === "componi"
-    ? `<button type="button" class="barra-btn" id="barra-prenota" data-modulo="prenota-atlantico" aria-haspopup="dialog" disabled>${T.prenota}</button>`
-    : `<a class="barra-btn" href="${conLingua("/componi/")}">${T.componi}</a>`;
-  el.className = "barra";
-  el.innerHTML = `<div class="barra-dentro">
-      <a class="marchio" href="${conLingua("/")}">atlantico</a>
-      <nav class="menu" aria-label="atlantico">${T.menu.map(([h, t]) => `<a href="${conLingua(h)}" data-testo="${esc(t)}">${esc(t)}</a>`).join("")}</nav>
-      <div class="barra-dx"><span class="lingue-sito">${lingue}</span>${destra}</div>
-    </div>`;
-}
-
-function piede() {
-  const el = document.getElementById("piede"); if (!el || embed) return;
-  const col = (titolo, voci) => `<div><p class="etichetta">${esc(titolo)}</p><ul>${voci.map(([h, t]) =>
-    `<li><a href="${esc(conLingua(h))}" data-testo="${esc(t)}"${h.startsWith("http") ? ' rel="noopener"' : ""}>${esc(t)}</a></li>`).join("")}</ul></div>`;
-  el.className = "piede";
-  el.innerHTML = `<div class="piede-dentro">
-      <div class="piede-marchio"><p class="marchio">atlantico</p><p>${esc(T.piedeMarchio)}</p><p class="nota">${esc(T.piedeStudio)}</p><p class="piede-dimmi">${esc(T.dimmi[0])} <a href="mailto:studio@visionedifferente.com" data-modulo="dimmi" aria-haspopup="dialog">${esc(T.dimmi[1])}</a></p></div>
-      ${col(T.negozio, T.negozioVoci)}${col(T.info, T.infoVoci)}${col(T.contatti, T.contattiVoci)}
-    </div>`;
-}
-
-// Foto: un elemento con data-foto="nome.jpg" cerca /assets/foto/nome.jpg.
-// Se il file c'è compare da solo; se non c'è resta quello che c'era: il disegno, oppure il riquadro grigio
-// che dice quale file metterci. Così per aggiungere una foto basta copiarla nella cartella con il nome giusto.
-function foto(radice = document) {
-  radice.querySelectorAll("[data-foto]").forEach(el => {
-    const nome = el.dataset.foto, src = "/assets/foto/" + nome;
-    if (el.classList.contains("segnaposto-img")) el.textContent = `[foto · ${nome}]`;
-    const im = new Image();
-    im.alt = el.dataset.alt || ""; im.decoding = "async"; im.className = "foto";
-    im.onload = () => {
-      if (el.tagName === "IMG") { el.src = src; el.classList.add("con-foto"); }
-      else { el.textContent = ""; el.classList.add("con-foto"); el.appendChild(im); }
-    };
-    im.src = src;
-  });
-}
-
-function avvia(pagina) {
-  document.documentElement.lang = lingua;
-  document.documentElement.classList.toggle("embed", embed);
-  document.documentElement.classList.toggle("senza-vendita", !vendita);
-  barra(pagina); piede();
-}
-
-return { avvia, lingua, conLingua, embed, foto, vendita };
+// il menu del telefono si chiude toccando una voce, fuori, o con Esc
+(() => {
+  "use strict";
+  const m = document.querySelector(".menu-tel"); if (!m) return;
+  document.addEventListener("click", ev => { if (m.open && (!m.contains(ev.target) || ev.target.closest("a"))) m.open = false; });
+  document.addEventListener("keydown", ev => { if (ev.key === "Escape" && m.open) { m.open = false; m.querySelector("summary").focus(); } });
 })();

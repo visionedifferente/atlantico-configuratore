@@ -1,165 +1,106 @@
 <!DOCTYPE html>
-<html lang="en">
+<!-- Pagina scritta da SITO_2026/strumenti/atlantico.py: i testi si cambiano là, non qui. -->
+<html lang="it" class="senza-vendita" data-sito="atlantico">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>
-  // vecchi indirizzi del configuratore (blocco Readymag, link con ?ricarica…): li porto a /componi/
-  (function () {
-    var q = new URLSearchParams(location.search);
-    if (["embed", "ricarica", "archivio", "taccuino"].some(function (k) { return q.has(k); }))
-      location.replace("/componi/" + location.search + location.hash);
-  })();
-</script>
-<title>atlantico · a notebook made of quaterni</title>
-<meta name="description" content="A pocket notebook you put together: 16-page quaterni in white, yellow or tracing paper, fixed to the spine by custom-made metal clips.">
+<script>(function(){var q=new URLSearchParams(location.search);if(q.get("embed")==="1")document.documentElement.classList.add("embed");var p=location.pathname;if(p==="/"&&["embed","ricarica","archivio","taccuino"].some(function(k){return q.has(k)}))p="/componi/";if(q.get("lang")!=="it"){q.delete("lang");p="/en"+p}if(p!==location.pathname)location.replace(p+(String(q)?"?"+q:"")+location.hash);})()</script>
+<title>atlantico · taccuino a quaterni</title>
+<meta name="description" content="Un taccuino tascabile che si compone: otto quaterni da 16 pagine su carta bianca, gialla o lucido, fissati al dorso da staffe metalliche su misura.">
 <meta name="color-scheme" content="light">
-<link rel="icon" href="/assets/icona.svg?v=11" type="image/svg+xml">
-<link rel="icon" href="/assets/icona-32.png?v=11" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="/assets/icona-180.png?v=11">
-<link rel="canonical" href="https://www.atlantico.visionedifferente.com/">
-<!-- anteprima quando si condivide il link (WhatsApp, Instagram, Facebook, Telegram…) -->
+<!-- il sito resta fuori dai motori di ricerca finché Paolo non dà il via: togliere al lancio -->
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/icona.svg?v=12" type="image/svg+xml">
+<link rel="icon" href="/assets/icona-32.png?v=12" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icona-180.png?v=12">
+<link rel="canonical" href="https://www.atlantico.visionedifferente.com/?lang=it">
+<link rel="alternate" hreflang="it" href="https://www.atlantico.visionedifferente.com/?lang=it">
+<link rel="alternate" hreflang="en" href="https://www.atlantico.visionedifferente.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://www.atlantico.visionedifferente.com/en/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="atlantico">
-<meta property="og:locale" content="en_GB">
-<meta property="og:locale:alternate" content="it_IT">
-<meta property="og:title" content="atlantico · a notebook made of quaterni">
-<meta property="og:description" content="A pocket notebook you put together: 16-page quaterni in white, yellow or tracing paper, fixed to the spine by custom-made metal clips.">
-<meta property="og:url" content="https://www.atlantico.visionedifferente.com/">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="atlantico · taccuino a quaterni">
+<meta property="og:description" content="Un taccuino tascabile che si compone: otto quaterni da 16 pagine su carta bianca, gialla o lucido, fissati al dorso da staffe metalliche su misura.">
+<meta property="og:url" content="https://www.atlantico.visionedifferente.com/?lang=it">
 <meta property="og:image" content="https://www.atlantico.visionedifferente.com/assets/condivisione.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="atlantico, a notebook made of quaterni: a white double page">
+<meta property="og:image:alt" content="atlantico, taccuino a quaterni: una doppia pagina bianca">
 <meta name="twitter:card" content="summary_large_image">
-<!-- finché ci sono segnaposto il sito non va nei motori di ricerca: togliere al lancio -->
-<meta name="robots" content="noindex">
-<link rel="stylesheet" href="/css/stile.css?v=11">
-<link rel="stylesheet" href="/css/sito.css?v=11">
-<link rel="stylesheet" href="/css/moduli.css?v=11">
-<link rel="stylesheet" href="/css/landing.css?v=11">
+<link rel="stylesheet" href="/css/stile.css?v=12">
+<link rel="stylesheet" href="/css/sito.css?v=12">
+<link rel="stylesheet" href="/css/moduli.css?v=12">
+<link rel="stylesheet" href="/css/landing.css?v=12">
 </head>
 <body>
-<header id="barra"></header>
+<header id="barra" class="barra"><div class="barra-dentro">
+<a class="marchio" href="/?lang=it">atlantico</a>
+<nav class="menu" aria-label="atlantico"><a href="/?lang=it#come" data-testo="come è fatto">come è fatto</a><a href="/?lang=it#carte" data-testo="le carte">le carte</a><a class="madre" href="https://www.visionedifferente.com/scrivania/" data-testo="visionedifferente ↗">visionedifferente ↗</a></nav>
+<div class="barra-dx"><span class="lingue-sito"><a href="/?lang=it" hreflang="it" aria-current=true>IT</a><a href="/en/" hreflang="en">EN</a></span><a class="barra-btn" href="/componi/?lang=it">componi il tuo</a><details class="menu-tel"><summary aria-label="menu"><i></i></summary><nav aria-label="menu"><a href="/?lang=it#come" data-testo="come è fatto">come è fatto</a><a href="/?lang=it#carte" data-testo="le carte">le carte</a><a class="madre" href="https://www.visionedifferente.com/scrivania/" data-testo="visionedifferente ↗">visionedifferente ↗</a></nav></details></div>
+</div></header>
 
 <main class="landing">
-  <section class="apertura">
-    <div class="apertura-testo">
-      <h1 id="titolo" data-t="aperturaTitolo">atlantico</h1>
-      <p class="apertura-sotto" data-t="aperturaSotto"></p>
-      <p class="apertura-claim" data-t="aperturaClaim"></p>
-      <p class="apertura-par" data-t="aperturaTesto"></p>
-      <p class="azioni">
-        <a class="btn-pieno" data-link="/componi/" data-t="componi"></a>
-        <a class="testo-btn" data-link="/#carte" data-t="scopriCarte"></a>
-      </p>
-    </div>
-    <figure class="apertura-img"><img data-foto="apertura.jpg" src="/assets/immagini/doppia-bianca.svg" alt="" width="2400" height="1745"></figure>
-    <ul class="dati" id="dati"></ul>
-  </section>
+<section class="apertura">
+<div class="apertura-testo">
+<h1 id="titolo">atlantico</h1>
+<p class="apertura-sotto">taccuino a quaterni</p>
+<p class="apertura-claim">Un taccuino che si compone</p>
+<p class="apertura-par">Otto <b>fascicoli di sedici pagine</b>, tre carte, un dorso con <b>staffe su misura</b>. Quando uno è finito lo togli e ne metti un altro.</p>
+<p class="apertura-arrivo">In arrivo a inizio 2027.</p>
+<p class="azioni"><a class="btn-pieno" href="mailto:studio@visionedifferente.com" data-modulo="prenota-atlantico" aria-haspopup="dialog">prenota</a><a class="testo-btn" href="/componi/?lang=it">componi il tuo</a></p>
+</div>
+<figure class="apertura-img"><img src="/assets/immagini/doppia-bianca.svg" alt="" width="2400" height="1745" fetchpriority="high"></figure>
+<ul class="dati"><li>pagina 100 × 140 mm</li><li>16 pagine per quaterno</li><li>8 quaterni · 128 pagine</li><li>copertina in cartone grigio grezzo</li></ul>
+</section>
 
-  <section class="sezione" id="come">
-    <h2 class="passo"><span data-t="comeA"></span> <span class="grigio" data-t="comeB"></span></h2>
-    <div class="due">
-      <div class="testo-lungo">
-        <p data-t="come1"></p>
-        <p data-t="come2"></p>
-        <p data-t="come3"></p>
-        <dl class="dati-tecnici" id="scheda"></dl>
-      </div>
-      <figure>
-        <img src="/assets/immagini/guida-2-3.svg" alt="" loading="lazy" width="2400" height="1745">
-        <figcaption class="nota" data-t="didGuida"></figcaption>
-      </figure>
-    </div>
-  </section>
+<section class="sezione" id="come">
+<h2 class="passo"><span>Come è fatto</span> <span class="grigio">Un taccuino che si compone</span></h2>
+<div class="due">
+<div class="testo-lungo"><p>atlantico è fatto di <b>quaterni</b>: fascicoli di sedici pagine, <b>cuciti a mano</b> uno per uno. Ogni quaterno ha la sua carta e il suo uso. Quando uno è finito lo togli e ne metti un altro, <b>nell’ordine che vuoi</b>: così il taccuino non finisce mai.</p><p>Il nome viene dal <b>Codice Atlantico</b> di Leonardo, dove fogli di studi diversi, macchine, appunti e disegni, sono stati raccolti insieme in un secondo momento.</p><p>Il taccuino non ha un verso obbligato: puoi aprirlo <b>come un libro</b>, girarlo e <b>cominciare dal retro</b>, oppure ruotarlo e usarlo <b>come un blocco</b>.</p>
+<dl class="dati-tecnici"><div><dt>pagina</dt><dd>100 × 140 mm</dd></div><div><dt>quaterno</dt><dd>16 pagine, 4 bifogli cuciti</dd></div><div><dt>copertina</dt><dd>cartone grigio grezzo, scritta impressa a secco</dd></div><div><dt>dorso</dt><dd>tela, staffe metalliche su misura</dd></div><div><dt>guida</dt><dd>4 pagine, fissa</dd></div><div><dt>capienza</dt><dd>8 quaterni, 128 pagine</dd></div><div><dt>taccuino base</dt><dd>guida + 4 bianca, 3 gialla, 1 lucido</dd></div></dl></div>
+<figure><img src="/assets/immagini/guida-2-3.svg" alt="Due pagine della guida: come è fatto il taccuino e com&#x27;è divisa la pagina bianca" loading="lazy" width="2400" height="1745"><figcaption class="nota">La guida: le prime quattro pagine, fisse nel taccuino.</figcaption></figure>
+</div>
+</section>
 
-  <section class="sezione" id="pagina">
-    <h2 class="passo"><span data-t="paginaA"></span> <span class="grigio" data-t="paginaB"></span></h2>
-    <div class="due inverso">
-      <figure class="pagina-singola"><img src="/assets/immagini/pagina-bianca.svg" alt="" loading="lazy" width="1800" height="2400"></figure>
-      <div class="testo-lungo">
-        <p data-t="pagina1"></p>
-        <ol class="voci" id="voci"></ol>
-      </div>
-    </div>
-  </section>
+<section class="sezione" id="pagina">
+<h2 class="passo"><span>La pagina bianca</span> <span class="grigio">Pensata per mestieri diversi</span></h2>
+<div class="due inverso">
+<figure class="pagina-singola"><img src="/assets/immagini/pagina-bianca.svg" alt="La pagina bianca, con la riga in testa, i cerchi, il campo a punti e i pentagrammi" loading="lazy" width="1800" height="2400"></figure>
+<div class="testo-lungo"><p>Una riga in testa per data e argomento, una colonna di cerchi da spuntare, un campo a punti per scrivere e disegnare, due pentagrammi che attraversano tutta la doppia pagina.</p><ol class="voci"><li><b>testata</b> · data, argomento, cliente, numero del tavolo</li><li><b>cerchi</b> · da spuntare, quantità, pagina della fonte</li><li><b>campo</b> · scrivere, disegnare, misurare: un passo è 5 mm, un punto grande ogni 25 mm</li><li><b>pentagrammi</b> · per la musica, continuano sulla doppia pagina</li></ol></div>
+</div>
+</section>
 
-  <!-- fascia di foto d'uso a tutta larghezza -->
-  <section class="fascia" aria-labelledby="t-fascia">
-    <h2 class="etichetta" id="t-fascia" data-t="fasciaTitolo"></h2>
-    <ul class="fascia-foto" id="fascia"></ul>
-  </section>
+<section class="sezione" id="carte">
+<h2 class="passo"><span>Le carte</span> <span class="grigio">Tre quaterni, tre usi</span></h2>
+<ul class="tre" id="carte-elenco">
+<li class="carta-scheda"><div class="carta-img" data-k="B"><img src="/assets/immagini/doppia-bianca.svg" alt="" loading="lazy" width="2400" height="1745"></div><h3>bianca</h3><p>la pagina universale: testata, cerchi, campo a punti, pentagrammi</p></li>
+<li class="carta-scheda"><div class="carta-img" data-k="Y"><img src="/assets/immagini/doppia-gialla.svg" alt="" loading="lazy" width="2400" height="1745"></div><h3>gialla</h3><p>puntinato da 5 mm, per schizzi e appunti veloci</p></li>
+<li class="carta-scheda"><div class="carta-img" data-k="L"><img src="/assets/immagini/lucido-su-bianca.svg" alt="" loading="lazy" width="2400" height="1745"></div><h3>lucido</h3><p>carta da lucido senza stampa; si appoggia sulle altre pagine per ricalcare e correggere</p></li>
+</ul>
+</section>
 
-  <section class="sezione" id="carte">
-    <h2 class="passo"><span data-t="carteA"></span> <span class="grigio" data-t="carteB"></span></h2>
-    <ul class="tre" id="carte-elenco"></ul>
-  </section>
+<section class="sezione" id="cambiare">
+<h2 class="passo"><span>Cambiare un quaterno</span> <span class="grigio">Si sgancia, si cambia</span></h2>
+<p class="testo-lungo stretto">I quaterni sono fissati al dorso da <b>staffe metalliche costruite su misura</b>. Togli il quaterno finito e metti il nuovo al suo posto.</p>
+</section>
 
-  <section class="sezione" id="cambiare">
-    <h2 class="passo"><span data-t="cambiaA"></span> <span class="grigio" data-t="cambiaB"></span></h2>
-    <p class="testo-lungo stretto" data-t="cambia1"></p>
-    <ol class="gesto" id="gesto"></ol>
-  </section>
-
-  <section class="sezione" id="archivio">
-    <h2 class="passo"><span data-t="archivioA"></span> <span class="grigio" data-t="archivioB"></span></h2>
-    <div class="due">
-      <div class="segnaposto-img" aria-hidden="true">[foto archivio]</div>
-      <div class="testo-lungo">
-        <p data-t="archivio1"></p>
-        <p class="azioni"><a class="btn-vuoto" data-link="/archivio/" data-t="scopriArchivio"></a><a data-vendita class="testo-btn" data-link="/componi/?archivio=1" data-t="aggiungiArchivio"></a></p>
-      </div>
-    </div>
-  </section>
-
-  <section class="chiusura">
-    <p id="frase-chiusura" data-t="chiusura"></p>
-    <p class="azioni"><a class="btn-pieno" data-link="/componi/" data-t="chiusuraBtn"></a></p>
-  </section>
+<section class="chiusura">
+<p id="frase-chiusura">Scegli i quaterni, mettili nell’ordine che vuoi</p>
+<p class="azioni"><a class="btn-pieno" href="/componi/?lang=it">componi il tuo taccuino</a></p>
+</section>
 </main>
 
-<footer id="piede"></footer>
+<footer id="piede" class="piede"><div class="piede-dentro">
+<div class="piede-marchio"><p class="marchio">atlantico</p><p>taccuino a quaterni</p><p class="nota">un progetto di visionedifferente · Torino</p><p class="piede-dimmi">Qualcosa non va? Hai un'idea? <a href="mailto:studio@visionedifferente.com" data-modulo="dimmi" aria-haspopup="dialog">Dimmi la tua</a></p></div>
+<div><p class="etichetta">Taccuino</p><ul><li><a href="/componi/?lang=it" data-testo="componi il taccuino">componi il taccuino</a></li><li><a href="/?lang=it#come" data-testo="come è fatto">come è fatto</a></li><li><a href="/?lang=it#carte" data-testo="le carte">le carte</a></li></ul></div>
+<div><p class="etichetta">Informazioni</p><ul><li><a href="https://www.visionedifferente.com/privacy/" data-testo="privacy">privacy</a></li><li><a href="https://www.visionedifferente.com/privacy/#cookie" data-testo="cookie">cookie</a></li></ul></div>
+<div><p class="etichetta">Contatti</p><ul><li><a href="https://www.visionedifferente.com" data-testo="visionedifferente.com">visionedifferente.com</a></li><li><a href="mailto:studio@visionedifferente.com" data-testo="studio@visionedifferente.com">studio@visionedifferente.com</a></li></ul></div>
+</div></footer>
 
-<script src="/js/sito.js?v=11"></script>
-<script src="/js/testi-landing.js?v=11"></script>
-<script src="/js/movimento.js?v=11"></script>
-<script>
-(function () {
-  "use strict";
-  var S = ATLANTICO_SITO, T = ATLANTICO_LANDING[S.lingua];
-  S.avvia("landing");
-  document.title = T.titoloPagina;
-  document.querySelector('meta[name="description"]').content = T.descrizione.replace(/\*\*/g, "");
-  var esc = function (v) { return String(v).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
-  // **parola** nei testi = grassetto
-  var forte = function (v) { return esc(v).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>"); };
-  document.querySelectorAll("[data-t]").forEach(function (e) { if (typeof T[e.dataset.t] === "string") e.innerHTML = forte(T[e.dataset.t]); });
-  document.querySelectorAll("[data-link]").forEach(function (e) { e.href = S.conLingua(e.dataset.link); });
-  document.getElementById("dati").innerHTML = T.dati.map(function (d) { return "<li>" + esc(d) + "</li>"; }).join("");
-  document.getElementById("scheda").innerHTML = T.scheda.map(function (r) { return "<div><dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd></div>"; }).join("");
-  document.getElementById("voci").innerHTML = T.paginaVoci.map(function (r) { return "<li><b>" + esc(r[0]) + "</b> · " + esc(r[1]) + "</li>"; }).join("");
-  var IMG = { B: "doppia-bianca.svg", Y: "doppia-gialla.svg", L: "lucido-su-bianca.svg" };
-  var FOTO = { B: "bianca", Y: "gialla", L: "lucido" };
-  // fascia d'uso e gesto del cambio: riquadri che aspettano le foto
-  document.getElementById("fascia").innerHTML = T.fascia.map(function (t, i) {
-    return '<li><figure><div class="segnaposto-img" data-foto="uso-' + (i + 1) + '.jpg"></div><figcaption class="nota">' + esc(t) + "</figcaption></figure></li>";
-  }).join("");
-  document.getElementById("gesto").innerHTML = T.gesto.map(function (t, i) {
-    return '<li><figure><div class="segnaposto-img" data-foto="gesto-' + (i + 1) + '.jpg"></div><figcaption class="nota"><span class="num">' + (i + 1) + "</span> " + esc(t) + "</figcaption></figure></li>";
-  }).join("");
-  document.getElementById("carte-elenco").innerHTML = ["B", "Y", "L"].map(function (k) {
-    return '<li class="carta-scheda"><div class="carta-img" data-k="' + k + '"><img src="/assets/immagini/' + IMG[k] + '" alt="" loading="lazy" width="2400" height="1745">' +
-      '<div class="foto-carta" data-foto="carta-' + FOTO[k] + '.jpg"></div></div>' +
-      "<h3>" + esc(T.carte[k][0]) + "</h3><p>" + esc(T.carte[k][1]) + "</p>" +
-      '<a data-vendita class="btn-vuoto" href="' + S.conLingua("/componi/?ricarica=" + k) + '">' + esc(T.ricarica) + " →</a></li>";
-  }).join("");
-  var M = ATLANTICO_MOVIMENTO;
-  M.titolo(document.getElementById("titolo"));
-  M.chiusura(document.getElementById("frase-chiusura"));
-  M.carte(document.getElementById("carte-elenco"));
-  S.foto();
-})();
-</script>
-<script src="/js/moduli.js?v=11"></script>
+<dialog class="contatto modulo" id="dimmi" aria-labelledby="dimmi-titolo" data-via="https://moduli.studio-6b6.workers.dev/" data-lingua="IT" data-errori="{&quot;email&quot;: &quot;Controlla l&#x27;indirizzo email.&quot;, &quot;consenso&quot;: &quot;Per scriverti mi serve il tuo consenso.&quot;, &quot;vuoto&quot;: &quot;Dai almeno un voto o scrivi due parole.&quot;, &quot;troppi&quot;: &quot;Troppi invii di seguito. Riprova fra un minuto.&quot;, &quot;altro&quot;: &quot;Non è arrivata: qualcosa non ha funzionato. Riprova, o scrivimi a&quot;}" data-email="studio@visionedifferente.com" data-versione="2026-12-24" data-invio="Invio…"><div class="contatto-dentro"><div class="contatto-testa"><h2 id="dimmi-titolo" tabindex="-1" autofocus>Dimmi la tua</h2><button type="button" class="tasto chiudi contatto-chiudi" aria-label="chiudi"></button></div><form novalidate><p>Venti secondi, anche senza lasciare il nome.</p><fieldset class="modulo-tipi"><legend>Di che cosa si tratta</legend><label><input type="radio" name="tipo" value="nonva" data-domanda="Che cosa è successo, e dove?"><span>Qualcosa non va</span></label><label><input type="radio" name="tipo" value="idea" data-domanda="Che cosa aggiungeresti o cambieresti?"><span>Ho un'idea</span></label><label><input type="radio" name="tipo" value="pensiero" data-domanda="Che impressione ti ha fatto?"><span>Un pensiero</span></label></fieldset><div class="modulo-voti"><fieldset class="voto"><legend>Trovare le cose</legend><div><label><input type="radio" name="trovare" value="1" aria-label="1"><i></i></label><label><input type="radio" name="trovare" value="2" aria-label="2"><i></i></label><label><input type="radio" name="trovare" value="3" aria-label="3"><i></i></label><label><input type="radio" name="trovare" value="4" aria-label="4"><i></i></label><label><input type="radio" name="trovare" value="5" aria-label="5"><i></i></label></div></fieldset><fieldset class="voto"><legend>Velocità</legend><div><label><input type="radio" name="velocita" value="1" aria-label="1"><i></i></label><label><input type="radio" name="velocita" value="2" aria-label="2"><i></i></label><label><input type="radio" name="velocita" value="3" aria-label="3"><i></i></label><label><input type="radio" name="velocita" value="4" aria-label="4"><i></i></label><label><input type="radio" name="velocita" value="5" aria-label="5"><i></i></label></div></fieldset><fieldset class="voto"><legend>Aspetto</legend><div><label><input type="radio" name="aspetto" value="1" aria-label="1"><i></i></label><label><input type="radio" name="aspetto" value="2" aria-label="2"><i></i></label><label><input type="radio" name="aspetto" value="3" aria-label="3"><i></i></label><label><input type="radio" name="aspetto" value="4" aria-label="4"><i></i></label><label><input type="radio" name="aspetto" value="5" aria-label="5"><i></i></label></div></fieldset><small>Da 1, male, a 5, benissimo. Rispondi anche solo a una cosa.</small></div><label class="campo"><span data-domanda="Che cosa cambieresti per prima?">Che cosa cambieresti per prima?</span><textarea name="messaggio" rows="3" maxlength="1500"></textarea></label><label class="campo"><span>Email, solo se vuoi una risposta</span><input name="email" type="email" inputmode="email" autocomplete="email" maxlength="254"></label><label class="modulo-consenso"><input type="checkbox" name="tecnici"><span>Allega i dati tecnici (dispositivo, browser, sistema operativo, misura dello schermo)</span></label><p class="modulo-nota">Arriva anche la pagina da cui scrivi.</p><div class="ripeti" aria-hidden="true"><input name="ripeti" tabindex="-1" autocomplete="off"></div><p class="modulo-errore" role="alert"></p><div class="modulo-invio"><button class="btn-pieno" type="submit">Invia</button><a class="modulo-privacy" target="_blank" rel="noopener" href="https://www.visionedifferente.com/privacy/">Come uso i tuoi dati</a></div></form><div class="modulo-fatto" tabindex="-1" hidden><b>Grazie</b><p>È arrivata. Mi aiuta a migliorare il sito.</p></div></div></dialog><dialog class="contatto modulo" id="prenota-atlantico" aria-labelledby="prenota-atlantico-titolo" data-via="https://moduli.studio-6b6.workers.dev/" data-lingua="IT" data-errori="{&quot;email&quot;: &quot;Controlla l&#x27;indirizzo email.&quot;, &quot;consenso&quot;: &quot;Per scriverti mi serve il tuo consenso.&quot;, &quot;vuoto&quot;: &quot;Dai almeno un voto o scrivi due parole.&quot;, &quot;troppi&quot;: &quot;Troppi invii di seguito. Riprova fra un minuto.&quot;, &quot;altro&quot;: &quot;Non è arrivata: qualcosa non ha funzionato. Riprova, o scrivimi a&quot;}" data-email="studio@visionedifferente.com" data-versione="2026-12-24" data-invio="Invio…"><div class="contatto-dentro"><div class="contatto-testa"><h2 id="prenota-atlantico-titolo" tabindex="-1" autofocus>Prenota il taccuino</h2><button type="button" class="tasto chiudi contatto-chiudi" aria-label="chiudi"></button></div><form novalidate><input type="hidden" name="progetto" value="atlantico"><p>Lasciami la tua email: ti scrivo quando atlantico è pronto.</p><p class="modulo-impegno">Senza impegno e senza pagamento: non stai comprando nulla.</p><p class="modulo-carte" hidden>Le tue carte: <b></b></p><label class="campo"><span>Email</span><input name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" required></label><label class="campo"><span>Nome, se vuoi</span><input name="nome" autocomplete="name" maxlength="80"></label><div class="modulo-pezzi"><span id="pezzi-atlantico">Quanti pezzi</span><div role="group" aria-labelledby="pezzi-atlantico"><button type="button" data-passo="-1" aria-label="uno in meno">−</button><output>1</output><button type="button" data-passo="1" aria-label="uno in più">+</button></div></div><label class="modulo-consenso"><input type="checkbox" name="consenso" required><span>Acconsento a ricevere da visionedifferente email su atlantico. Posso cancellarmi quando voglio.</span></label><a class="modulo-privacy" target="_blank" rel="noopener" href="https://www.visionedifferente.com/privacy/">Come uso i tuoi dati</a><div class="ripeti" aria-hidden="true"><input name="ripeti" tabindex="-1" autocomplete="off"></div><p class="modulo-errore" role="alert"></p><div class="modulo-invio"><button class="btn-pieno" type="submit">Prenota</button></div></form><div class="modulo-fatto" tabindex="-1" hidden><b>Grazie</b><p>Prenotazione ricevuta. Ti scrivo quando c'è qualcosa di pronto.</p></div></div></dialog>
+<script src="/js/sito.js?v=12"></script>
+<script src="/js/movimento.js?v=12"></script>
+<script src="/js/moduli.js?v=12"></script>
 </body>
 </html>

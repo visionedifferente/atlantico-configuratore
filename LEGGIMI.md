@@ -2,24 +2,30 @@
 
 Sito statico (HTML, CSS, JavaScript senza framework) su **https://www.atlantico.visionedifferente.com**:
 
-- **/** la landing: racconto del taccuino, la pagina bianca, le carte, l'archivio;
+- **/** la prima pagina: racconto del taccuino, la pagina bianca, le carte;
 - **/componi/** il configuratore: si compone il taccuino, si vede il risultato e si prenota. Niente prezzi e niente pagamenti: il prezzo non è deciso.
 
 Readymag (visionedifferente.com) ha solo un link «atlantico» nel menu verso questo sito (decisione del 21/12/2026: tutto in codice).
+
+Italiano in `/` e `/componi/` (con `?lang=it`), inglese in `/en/` e `/en/componi/`. Senza lingua nell'indirizzo il sito si apre in inglese.
+
+**Le pagine `index.html` non si modificano a mano**: le scrive `SITO_2026/strumenti/atlantico.py`, con i testi in `SITO_2026/contenuti/atlantico.json`. I testi del configuratore restano in `js/testi.js`; dopo averli cambiati va rilanciato lo stesso script:
+
+```bash
+strumenti/.venv/bin/python strumenti/atlantico.py
+```
 
 ## Cartelle
 
 | Percorso | Cosa contiene |
 |---|---|
-| `index.html` | La landing. |
-| `componi/index.html` | Il configuratore. |
-| `archivio/index.html` | Pagina dell'archivio (per ora quasi tutta segnaposti; testi in `js/testi-archivio.js`). |
+| `index.html`, `en/index.html` | La prima pagina, nelle due lingue. |
+| `componi/index.html`, `en/componi/index.html` | Il configuratore, nelle due lingue. |
+| `archivio/index.html` | Rimando alla prima pagina: l'archivio è in attesa. |
 | `css/stile.css` | Colori, caratteri e configuratore. |
 | `css/sito.css` | Barra fissa in alto e piede, comuni a tutte le pagine. |
 | `css/landing.css` | La landing. |
-| `js/sito.js` | Barra, piede e lingua, comuni a tutte le pagine. Qui ci sono anche i testi del piede (spedizioni e instagram sono ancora segnaposto) e l'interruttore `vendita`. |
-| `js/testi-landing.js` | Testi della landing, IT/EN. Le parole tra `**due asterischi**` escono in grassetto. |
-| `assets/foto/` | Foto del sito: basta copiarle qui con il nome giusto, l'elenco è in `assets/foto/LEGGIMI.md`. |
+| `js/sito.js` | Lingua, interruttore `vendita` e menu del telefono. |
 | `js/movimento.js` | Movimento della landing: onda del titolo, parole che si riordinano nella chiusura, disegni a penna e matita sulle carte. |
 | `js/testi.js` | Testi del configuratore, IT/EN. |
 | `js/app.js` | Il configuratore. |
@@ -64,24 +70,24 @@ Poi apri questi indirizzi nel browser:
 
 | Parametro | Effetto |
 |---|---|
-| `?lang=it` / `?lang=en` | Lingua, su tutte le pagine. Senza il parametro il sito si apre in inglese. I link interni la portano con sé. |
+| `?lang=it` | Italiano. Senza, o con `?lang=en`, si va alle pagine in `/en/`. |
 | `/componi/?ricarica=B` / `Y` / `L`, `?archivio=1` | Senza effetto finché `vendita` è `false` in `js/sito.js`. |
 | `?taccuino=1` | Arrivo dalla landing: il taccuino incluso (è già il comportamento normale). |
 | `?embed=1` | Vecchia modalità Readymag: niente barra né piede, sfondo trasparente. |
 
-Gli indirizzi vecchi della home con questi parametri (es. `/?embed=1&lang=it`) vengono portati da soli a `/componi/`.
+Gli indirizzi vecchi (es. `/?embed=1&lang=it`, `/?lang=en`) portano da soli alla pagina giusta.
 
 ## Readymag
 
-In Readymag basta un link «atlantico» nel menu di visionedifferente.com verso `https://www.atlantico.visionedifferente.com/` (e `…/?lang=en` per la versione inglese).
+In Readymag basta un link «atlantico» nel menu di visionedifferente.com verso `https://www.atlantico.visionedifferente.com/` (o `…/?lang=it` per l'italiano).
 
 Se la pagina con il Code widget esiste ancora, si può cancellare. Se resta, continua a funzionare.
 
 ## Decisioni da riportare nei file di stampa
 
 - **Lucido senza stampa** (21/12/2026). Il configuratore mostra il lucido come carta nuda. `genera.py` e `quaterno_lucido.pdf` hanno ancora il puntinato sulle facce esterne. Anche la guida, a p. 4, dice «puntinato su una faccia».
-- **Staffe metalliche al posto degli elastici** (22/12/2026). I quaterni si fissano al dorso con staffe metalliche costruite su misura. Il sito è aggiornato (con un segnaposto su come si sganciano), ma `genera.py` e la guida stampata, a p. 4, parlano ancora di elastico.
-- **Taccuino solo completo** (22/12/2026). Il configuratore parte vuoto e si prenota solo con 8 quaterni su 8. La carta di un quaterno non si cambia: si toglie e se ne aggiunge un altro.
+- **Staffe metalliche al posto degli elastici** (22/12/2026). I quaterni si fissano al dorso con staffe metalliche costruite su misura. Il sito è aggiornato (senza dire come si sganciano: manca l'informazione), ma `genera.py` e la guida stampata, a p. 4, parlano ancora di elastico.
+- **Taccuino solo completo** (22/12/2026). Il configuratore parte dal taccuino base già pieno (dal 24/12/2026) e si prenota solo con 8 quaterni su 8. La carta di un quaterno non si cambia: si toglie e se ne aggiunge un altro.
 - **Scritta «atlantico» sul dorso.** È solo una proposta del configuratore e non è ancora nel cliché (`copertina_cliche.pdf`).
 
 ## Pubblicazione
@@ -96,7 +102,7 @@ Il sito è ospitato gratis su **GitHub Pages** e risponde all'indirizzo **https:
 
 ### Aggiornare il sito
 
-1. Modifica i file, oppure fai fare le modifiche a Claude. Se cambiano file in `css/` o `js/`, aumenta di uno il numero `?v=` nei link di `index.html`, `componi/index.html` e `archivio/index.html`: così telefoni e browser scaricano subito la versione nuova invece di quella in memoria.
+1. Modifica i file, oppure fai fare le modifiche a Claude. Se cambiano file in `css/` o `js/`, aumenta `VERSIONE` in `SITO_2026/strumenti/atlantico.py` e rilancialo: così telefoni e browser scaricano subito la versione nuova invece di quella in memoria.
 2. In **GitHub Desktop** compaiono le modifiche. Scrivi una riga di descrizione e premi **Commit to main**.
 3. Premi **Push origin**. Dopo uno o due minuti il sito è aggiornato.
 
@@ -115,7 +121,11 @@ swift strumenti/qr.swift "https://…" assets/qr/nome.svg
 
 ### Al lancio
 
-Togli da `index.html`, `componi/index.html` e `archivio/index.html` la riga `<meta name="robots" content="noindex">`. Serve solo finché ci sono segnaposto. Compila anche i segnaposto del piede in `js/sito.js`. Poi segnala il sito a Google con Search Console (proprietà `www.atlantico.visionedifferente.com`) e invia `https://www.atlantico.visionedifferente.com/sitemap.xml`. Per controllare l'anteprima di condivisione, incolla il link in una chat WhatsApp con te stesso.
+Togli da `testa()` in `SITO_2026/strumenti/atlantico.py` la riga `<meta name="robots" content="noindex">` e rilancia lo script. Poi segnala il sito a Google con Search Console (proprietà `www.atlantico.visionedifferente.com`) e invia `https://www.atlantico.visionedifferente.com/sitemap.xml`. Per controllare l'anteprima di condivisione, incolla il link in una chat WhatsApp con te stesso.
+
+## Sezioni in attesa
+
+«atlantico in uso», i tre passaggi del cambio e l'archivio torneranno con le foto e i dati. La copia è in `../_ARCHIVIO/2026-12-24_sito_sezioni_in_attesa`.
 
 ## Prenotazioni
 

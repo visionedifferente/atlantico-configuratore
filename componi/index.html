@@ -1,41 +1,48 @@
 <!DOCTYPE html>
-<html lang="en">
+<!-- Pagina scritta da SITO_2026/strumenti/atlantico.py: i testi si cambiano là, non qui. -->
+<html lang="it" class="senza-vendita" data-sito="atlantico">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>atlantico · build your notebook</title>
-<meta name="description" content="Build your atlantico notebook: a fixed guide and 16-page quaterni in white, yellow or tracing paper.">
+<script>(function(){var q=new URLSearchParams(location.search);if(q.get("embed")==="1")document.documentElement.classList.add("embed");var p=location.pathname;if(q.get("lang")!=="it"){q.delete("lang");p="/en"+p}if(p!==location.pathname)location.replace(p+(String(q)?"?"+q:"")+location.hash);})()</script>
+<title>atlantico · componi il tuo taccuino</title>
+<meta name="description" content="Componi il tuo atlantico: una guida fissa e otto quaterni da 16 pagine su carta bianca, gialla o lucido, nell&#x27;ordine che vuoi.">
 <meta name="color-scheme" content="light">
-<link rel="icon" href="/assets/icona.svg?v=11" type="image/svg+xml">
-<link rel="icon" href="/assets/icona-32.png?v=11" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="/assets/icona-180.png?v=11">
-<link rel="canonical" href="https://www.atlantico.visionedifferente.com/componi/">
-<!-- anteprima quando si condivide il link (WhatsApp, Instagram, Facebook, Telegram…) -->
+<!-- il sito resta fuori dai motori di ricerca finché Paolo non dà il via: togliere al lancio -->
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/icona.svg?v=12" type="image/svg+xml">
+<link rel="icon" href="/assets/icona-32.png?v=12" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icona-180.png?v=12">
+<link rel="canonical" href="https://www.atlantico.visionedifferente.com/componi/?lang=it">
+<link rel="alternate" hreflang="it" href="https://www.atlantico.visionedifferente.com/componi/?lang=it">
+<link rel="alternate" hreflang="en" href="https://www.atlantico.visionedifferente.com/en/componi/">
+<link rel="alternate" hreflang="x-default" href="https://www.atlantico.visionedifferente.com/en/componi/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="atlantico">
-<meta property="og:locale" content="en_GB">
-<meta property="og:locale:alternate" content="it_IT">
-<meta property="og:title" content="atlantico · build your notebook">
-<meta property="og:description" content="A pocket notebook you put together: 16-page quaterni in white, yellow or tracing paper, fixed to the spine by custom-made metal clips.">
-<meta property="og:url" content="https://www.atlantico.visionedifferente.com/componi/">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="atlantico · componi il tuo taccuino">
+<meta property="og:description" content="Componi il tuo atlantico: una guida fissa e otto quaterni da 16 pagine su carta bianca, gialla o lucido, nell&#x27;ordine che vuoi.">
+<meta property="og:url" content="https://www.atlantico.visionedifferente.com/componi/?lang=it">
 <meta property="og:image" content="https://www.atlantico.visionedifferente.com/assets/condivisione.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="atlantico, a notebook made of quaterni: a white double page">
+<meta property="og:image:alt" content="atlantico, taccuino a quaterni: una doppia pagina bianca">
 <meta name="twitter:card" content="summary_large_image">
-<!-- finché ci sono segnaposto il configuratore non va nei motori di ricerca: togliere al lancio -->
-<meta name="robots" content="noindex">
-<link rel="stylesheet" href="/css/stile.css?v=11">
-<link rel="stylesheet" href="/css/sito.css?v=11">
-<link rel="stylesheet" href="/css/moduli.css?v=11">
+<link rel="stylesheet" href="/css/stile.css?v=12">
+<link rel="stylesheet" href="/css/sito.css?v=12">
+<link rel="stylesheet" href="/css/moduli.css?v=12">
 </head>
 <body>
-<header id="barra"></header>
+<header id="barra" class="barra"><div class="barra-dentro">
+<a class="marchio" href="/?lang=it">atlantico</a>
+<nav class="menu" aria-label="atlantico"><a href="/?lang=it#come" data-testo="come è fatto">come è fatto</a><a href="/?lang=it#carte" data-testo="le carte">le carte</a><a class="madre" href="https://www.visionedifferente.com/scrivania/" data-testo="visionedifferente ↗">visionedifferente ↗</a></nav>
+<div class="barra-dx"><span class="lingue-sito"><a href="/componi/?lang=it" hreflang="it" aria-current="true">IT</a><a href="/en/componi/" hreflang="en">EN</a></span><button type="button" class="barra-btn" id="barra-prenota" data-modulo="prenota-atlantico" aria-haspopup="dialog" data-carte="BBBBYYYL">prenota</button><details class="menu-tel"><summary aria-label="menu"><i></i></summary><nav aria-label="menu"><a href="/?lang=it#come" data-testo="come è fatto">come è fatto</a><a href="/?lang=it#carte" data-testo="le carte">le carte</a><a class="madre" href="https://www.visionedifferente.com/scrivania/" data-testo="visionedifferente ↗">visionedifferente ↗</a></nav></details></div>
+</div></header>
 <div class="app" id="app">
   <header class="testa">
     <div>
-      <h1 data-t="titolo">atlantico</h1>
-      <p class="sotto" data-t="sottotitolo"></p>
+      <h1 data-t="titolo">Componi il tuo atlantico</h1>
+      <p class="sotto" data-t="sottotitolo">Scegli i quaterni, mettili nell'ordine che vuoi</p>
     </div>
   </header>
 
@@ -43,20 +50,31 @@
   <div class="sinistra">
     <section class="sfoglio">
       <div class="riga-nav">
-        <p class="etichetta" id="sf-titolo" aria-live="polite"></p>
+        <p class="etichetta" id="sf-titolo" aria-live="polite">copertina · fronte</p>
         <div class="schede" id="schede"></div>
       </div>
       <!-- sotto le pagine, piccola, la sezione del taccuino composto (copertina, guida, quaterni, retro): un clic sceglie cosa sfogliare -->
       <div class="vista">
-        <div class="doppia" id="doppia"></div>
-        <svg class="spaccato" id="sezione" viewBox="0 0 217 44" role="group" aria-labelledby="t-sezione"></svg>
+        <div class="doppia" id="doppia"><div class="pg vuota"></div><div class="pg cartone da-sola" role="img" aria-label="copertina · fronte"><span class="secco" style="left:9.615384615384617cqw;top:calc(126.92307692307692cqw - 5.427350427350427cqw*0.87);font-size:5.427350427350427cqw;font-weight:400">atlantico</span></div></div>
+        <svg class="spaccato" id="sezione" viewBox="0 0 205 44" role="group" aria-labelledby="t-sezione"><g class="parte sel" data-s="-2" tabindex="0" role="button" aria-label="copertina · fronte" aria-current="true">
+      <title>copertina · fronte</title><rect class="presa" x="0" y="0" width="10" height="44"></rect><rect class="cartone-s" x="2" y="2" width="6" height="40" rx="3"></rect></g><g class="parte" data-s="-1" tabindex="0" role="button" aria-label="guida · fissa">
+      <title>guida · fissa</title><rect class="presa" x="10" y="0" width="9" height="44"></rect><rect class="foglio" x="12" y="2" width="5" height="40" rx="2.5" style="fill:#f7f6f2"></rect></g><g class="parte" data-s="0" tabindex="0" role="button" aria-label="Quaterno 1 di 8 · bianca">
+      <title>Quaterno 1 di 8 · bianca</title><rect class="presa" x="19" y="0" width="22" height="44"></rect><rect class="foglio" x="21" y="2" width="18" height="40" rx="5" style="fill:#fbfaf7"></rect></g><g class="parte" data-s="1" tabindex="0" role="button" aria-label="Quaterno 2 di 8 · bianca">
+      <title>Quaterno 2 di 8 · bianca</title><rect class="presa" x="41" y="0" width="22" height="44"></rect><rect class="foglio" x="43" y="2" width="18" height="40" rx="5" style="fill:#fbfaf7"></rect></g><g class="parte" data-s="2" tabindex="0" role="button" aria-label="Quaterno 3 di 8 · bianca">
+      <title>Quaterno 3 di 8 · bianca</title><rect class="presa" x="63" y="0" width="22" height="44"></rect><rect class="foglio" x="65" y="2" width="18" height="40" rx="5" style="fill:#fbfaf7"></rect></g><g class="parte" data-s="3" tabindex="0" role="button" aria-label="Quaterno 4 di 8 · bianca">
+      <title>Quaterno 4 di 8 · bianca</title><rect class="presa" x="85" y="0" width="22" height="44"></rect><rect class="foglio" x="87" y="2" width="18" height="40" rx="5" style="fill:#fbfaf7"></rect></g><g class="parte" data-s="4" tabindex="0" role="button" aria-label="Quaterno 5 di 8 · gialla">
+      <title>Quaterno 5 di 8 · gialla</title><rect class="presa" x="107" y="0" width="22" height="44"></rect><rect class="foglio" x="109" y="2" width="18" height="40" rx="5" style="fill:#f1d97a"></rect></g><g class="parte" data-s="5" tabindex="0" role="button" aria-label="Quaterno 6 di 8 · gialla">
+      <title>Quaterno 6 di 8 · gialla</title><rect class="presa" x="129" y="0" width="22" height="44"></rect><rect class="foglio" x="131" y="2" width="18" height="40" rx="5" style="fill:#f1d97a"></rect></g><g class="parte" data-s="6" tabindex="0" role="button" aria-label="Quaterno 7 di 8 · gialla">
+      <title>Quaterno 7 di 8 · gialla</title><rect class="presa" x="151" y="0" width="22" height="44"></rect><rect class="foglio" x="153" y="2" width="18" height="40" rx="5" style="fill:#f1d97a"></rect></g><g class="parte" data-s="7" tabindex="0" role="button" aria-label="Quaterno 8 di 8 · lucido">
+      <title>Quaterno 8 di 8 · lucido</title><rect class="presa" x="173" y="0" width="22" height="44"></rect><rect class="foglio" x="175" y="2" width="18" height="40" rx="5" style="fill:rgba(255,255,255,.45)"></rect></g><g class="parte" data-s="-3" tabindex="0" role="button" aria-label="copertina · retro">
+      <title>copertina · retro</title><rect class="presa" x="195" y="0" width="10" height="44"></rect><rect class="cartone-s" x="197" y="2" width="6" height="40" rx="3"></rect></g></svg>
       </div>
       <div class="riga-nav basso">
-        <button type="button" class="testo-btn" id="prec" data-t="indietro"></button>
-        <span class="nota" id="sf-nota"></span>
-        <button type="button" class="testo-btn" id="succ" data-t="avanti"></button>
+        <button type="button" class="testo-btn" id="prec" data-t="indietro" disabled="">‹ indietro</button>
+        <span class="nota" id="sf-nota">Cartone grigio grezzo con scritta impressa a secco.</span>
+        <button type="button" class="testo-btn" id="succ" data-t="avanti" disabled="">avanti ›</button>
       </div>
-      <p class="didascalie" id="t-sezione" data-t="sezioneNota"></p>
+      <p class="didascalie" id="t-sezione" data-t="sezioneNota">Il taccuino in sezione: copertina, guida e i tuoi quaterni nell’ordine scelto. Clicca una parte per sfogliarla. Colori della carta indicativi, spessori non in scala.</p>
     </section>
   </div>
 
@@ -64,46 +82,126 @@
   <div class="destra">
     <section class="compositore">
       <div class="titolo-riga">
-        <h2 class="passo" data-n="01"><span data-t="passo1"></span> <span class="grigio" data-t="passo1b"></span></h2>
-        <label class="interruttore" data-vendita><input type="checkbox" id="includi" checked> <span data-t="includi"></span></label>
+        <h2 class="passo" data-n="01"><span data-t="passo1">Quaterni</span> <span class="grigio" data-t="passo1b">Scegli le carte e l'ordine</span></h2>
+        <label class="interruttore" data-vendita=""><input type="checkbox" id="includi" checked=""> <span data-t="includi">includi</span></label>
       </div>
       <div id="blocco-taccuino">
-        <ul class="pila" id="pila"></ul>
+        <ul class="pila" id="pila"><li class=""><button type="button" class="apri" data-i="-1">
+      <span class="n">·</span><span class="chip" style="background:#f7f6f2"></span><span>guida</span></button>
+      <span class="fissa">fissa</span></li><li class="">
+      <span class="n">1</span>
+      <button type="button" class="apri" data-i="0"><span class="chip" style="background:#f7f6f2"></span><span>bianca</span></button>
+      <button type="button" class="az" data-a="su" data-i="0" aria-label="sposta su" disabled="">↑</button>
+      <button type="button" class="az" data-a="giu" data-i="0" aria-label="sposta giù">↓</button>
+      <button type="button" class="az" data-a="togli" data-i="0" aria-label="togli" title="togli">×</button>
+    </li><li class="">
+      <span class="n">2</span>
+      <button type="button" class="apri" data-i="1"><span class="chip" style="background:#f7f6f2"></span><span>bianca</span></button>
+      <button type="button" class="az" data-a="su" data-i="1" aria-label="sposta su">↑</button>
+      <button type="button" class="az" data-a="giu" data-i="1" aria-label="sposta giù">↓</button>
+      <button type="button" class="az" data-a="togli" data-i="1" aria-label="togli" title="togli">×</button>
+    </li><li class="">
+      <span class="n">3</span>
+      <button type="button" class="apri" data-i="2"><span class="chip" style="background:#f7f6f2"></span><span>bianca</span></button>
+      <button type="button" class="az" data-a="su" data-i="2" aria-label="sposta su">↑</button>
+      <button type="button" class="az" data-a="giu" data-i="2" aria-label="sposta giù">↓</button>
+      <button type="button" class="az" data-a="togli" data-i="2" aria-label="togli" title="togli">×</button>
+    </li><li class="">
+      <span class="n">4</span>
+      <button type="button" class="apri" data-i="3"><span class="chip" style="background:#f7f6f2"></span><span>bianca</span></button>
+      <button type="button" class="az" data-a="su" data-i="3" aria-label="sposta su">↑</button>
+      <button type="button" class="az" data-a="giu" data-i="3" aria-label="sposta giù">↓</button>
+      <button type="button" class="az" data-a="togli" data-i="3" aria-label="togli" title="togli">×</button>
+    </li><li class="">
+      <span class="n">5</span>
+      <button type="button" class="apri" data-i="4"><span class="chip" style="background:#f1d97a"></span><span>gialla</span></button>
+      <button type="button" class="az" data-a="su" data-i="4" aria-label="sposta su">↑</button>
+      <button type="button" class="az" data-a="giu" data-i="4" aria-label="sposta giù">↓</button>
+      <button type="button" class="az" data-a="togli" data-i="4" aria-label="togli" title="togli">×</button>
+    </li><li class="">
+      <span class="n">6</span>
+      <button type="button" class="apri" data-i="5"><span class="chip" style="background:#f1d97a"></span><span>gialla</span></button>
+      <button type="button" class="az" data-a="su" data-i="5" aria-label="sposta su">↑</button>
+      <button type="button" class="az" data-a="giu" data-i="5" aria-label="sposta giù">↓</button>
+      <button type="button" class="az" data-a="togli" data-i="5" aria-label="togli" title="togli">×</button>
+    </li><li class="">
+      <span class="n">7</span>
+      <button type="button" class="apri" data-i="6"><span class="chip" style="background:#f1d97a"></span><span>gialla</span></button>
+      <button type="button" class="az" data-a="su" data-i="6" aria-label="sposta su">↑</button>
+      <button type="button" class="az" data-a="giu" data-i="6" aria-label="sposta giù">↓</button>
+      <button type="button" class="az" data-a="togli" data-i="6" aria-label="togli" title="togli">×</button>
+    </li><li class="">
+      <span class="n">8</span>
+      <button type="button" class="apri" data-i="7"><span class="chip" style="background:rgba(246,246,242,.55)"></span><span>lucido</span></button>
+      <button type="button" class="az" data-a="su" data-i="7" aria-label="sposta su">↑</button>
+      <button type="button" class="az" data-a="giu" data-i="7" aria-label="sposta giù" disabled="">↓</button>
+      <button type="button" class="az" data-a="togli" data-i="7" aria-label="togli" title="togli">×</button>
+    </li></ul>
         <div class="somma">
-          <span id="conteggio"></span>
-          <span class="avviso" id="avviso"></span>
-          <code class="codice" id="codice"></code>
-          <span class="comandi"><button type="button" class="testo-btn" id="base" data-t="base"></button>
-          <button type="button" class="testo-btn" id="svuota" data-t="svuota"></button></span>
+          <span id="conteggio">8 di 8 quaterni · 128 pagine da scrivere</span>
+          <span class="avviso ok" id="avviso">Taccuino completo: 8 quaterni, 128 pagine. Puoi ancora cambiarne l’ordine.</span>
+          <code class="codice" id="codice">atlantico/BBBBYYYL</code>
+          <span class="comandi"><button type="button" class="testo-btn" id="base" data-t="base">torna alla base</button>
+          <button type="button" class="testo-btn" id="svuota" data-t="svuota">svuota</button></span>
         </div>
-        <p class="sottotitolo" data-t="aggiungi"></p>
-        <ul class="tipi" id="tipi"></ul>
+        <p class="sottotitolo" data-t="aggiungi">Aggiungi un quaterno</p>
+        <ul class="tipi" id="tipi"><li><button type="button" class="riquadro" data-k="B" disabled="" aria-label="aggiungi bianca">
+      <span class="chip grande" style="background:#f7f6f2"></span>
+      <span class="t"><b>bianca</b><small>pagina universale: testata, cerchi, campo a punti, pentagrammi</small></span>
+      <span class="piu" aria-hidden="true">+</span></button></li><li><button type="button" class="riquadro" data-k="Y" disabled="" aria-label="aggiungi gialla">
+      <span class="chip grande" style="background:#f1d97a"></span>
+      <span class="t"><b>gialla</b><small>puntinato da 5 mm, per schizzi e appunti veloci</small></span>
+      <span class="piu" aria-hidden="true">+</span></button></li><li><button type="button" class="riquadro" data-k="L" disabled="" aria-label="aggiungi lucido">
+      <span class="chip grande" style="background:rgba(246,246,242,.55)"></span>
+      <span class="t"><b>lucido</b><small>carta da lucido senza stampa; si appoggia sulle altre pagine per ricalcare</small></span>
+      <span class="piu" aria-hidden="true">+</span></button></li></ul>
       </div>
 
     </section>
 
-    <section class="extra" data-vendita>
-      <h2 class="passo" data-n="03"><span data-t="passo2"></span> <span class="grigio" data-t="passo2b"></span></h2>
-      <p class="nota" data-t="ricaricheNota"></p>
-      <ul class="contatori" id="ricariche"></ul>
-      <ul class="contatori" id="altro"></ul>
+    <section class="extra" data-vendita="">
+      <h2 class="passo" data-n="03"><span data-t="passo2">Ricariche e archivio</span> <span class="grigio" data-t="passo2b">Per quando un quaterno è finito</span></h2>
+      <p class="nota" data-t="ricaricheNota">Quaterni sciolti, da cambiare quando vuoi, e l'archivio per quelli finiti.</p>
+      <ul class="contatori" id="ricariche"><li><span class="chip" style="background:#f7f6f2"></span>
+    <span class="t">quaterno bianca</span>
+    <span class="quantita"><button type="button" class="quad" data-c="B" data-d="-1" aria-label="togli uno: quaterno bianca" disabled="">−</button>
+    <span class="qta" aria-live="polite">0</span>
+    <button type="button" class="quad" data-c="B" data-d="1" aria-label="aggiungi uno: quaterno bianca">+</button></span></li><li><span class="chip" style="background:#f1d97a"></span>
+    <span class="t">quaterno gialla</span>
+    <span class="quantita"><button type="button" class="quad" data-c="Y" data-d="-1" aria-label="togli uno: quaterno gialla" disabled="">−</button>
+    <span class="qta" aria-live="polite">0</span>
+    <button type="button" class="quad" data-c="Y" data-d="1" aria-label="aggiungi uno: quaterno gialla">+</button></span></li><li><span class="chip" style="background:rgba(246,246,242,.55)"></span>
+    <span class="t">quaterno lucido</span>
+    <span class="quantita"><button type="button" class="quad" data-c="L" data-d="-1" aria-label="togli uno: quaterno lucido" disabled="">−</button>
+    <span class="qta" aria-live="polite">0</span>
+    <button type="button" class="quad" data-c="L" data-d="1" aria-label="aggiungi uno: quaterno lucido">+</button></span></li></ul>
+      <ul class="contatori" id="altro"><li><span class="chip" style="background:#cfcac2"></span>
+    <span class="t">archivio</span>
+    <span class="quantita"><button type="button" class="quad" data-c="archivio" data-d="-1" aria-label="togli uno: archivio" disabled="">−</button>
+    <span class="qta" aria-live="polite">0</span>
+    <button type="button" class="quad" data-c="archivio" data-d="1" aria-label="aggiungi uno: archivio">+</button></span></li></ul>
     </section>
 
     <section class="riepilogo">
-      <h2 class="passo" data-n="02"><span data-t="passo3"></span> <span class="grigio" data-t="passo3b"></span></h2>
-      <ul class="righe" id="righe"></ul>
-      <button type="button" class="prenota" id="prenota" data-modulo="prenota-atlantico" data-t="prenota" aria-haspopup="dialog" disabled></button>
-      <p class="nota" id="prenota-nota" aria-live="polite"></p>
+      <h2 class="passo" data-n="02"><span data-t="passo3">Riepilogo</span> <span class="grigio" data-t="passo3b">Controlla e prenota</span></h2>
+      <ul class="righe" id="righe"><li><span>taccuino atlantico<span class="qx blocco">atlantico/BBBBYYYL</span></span></li><li class="sub"><span>copertina con guida</span><span class="qx">× 1</span></li><li class="sub"><span>quaterno bianca</span><span class="qx">× 4</span></li><li class="sub"><span>quaterno gialla</span><span class="qx">× 3</span></li><li class="sub"><span>quaterno lucido</span><span class="qx">× 1</span></li></ul>
+      <button type="button" class="prenota" id="prenota" data-modulo="prenota-atlantico" data-t="prenota" aria-haspopup="dialog" data-carte="BBBBYYYL">prenota</button>
+      <p class="nota" id="prenota-nota" aria-live="polite">Senza impegno e senza pagamento: non stai comprando nulla.</p>
     </section>
   </div>
 </div>
-<footer id="piede"></footer>
+<footer id="piede" class="piede"><div class="piede-dentro">
+<div class="piede-marchio"><p class="marchio">atlantico</p><p>taccuino a quaterni</p><p class="nota">un progetto di visionedifferente · Torino</p><p class="piede-dimmi">Qualcosa non va? Hai un'idea? <a href="mailto:studio@visionedifferente.com" data-modulo="dimmi" aria-haspopup="dialog">Dimmi la tua</a></p></div>
+<div><p class="etichetta">Taccuino</p><ul><li><a href="/componi/?lang=it" data-testo="componi il taccuino">componi il taccuino</a></li><li><a href="/?lang=it#come" data-testo="come è fatto">come è fatto</a></li><li><a href="/?lang=it#carte" data-testo="le carte">le carte</a></li></ul></div>
+<div><p class="etichetta">Informazioni</p><ul><li><a href="https://www.visionedifferente.com/privacy/" data-testo="privacy">privacy</a></li><li><a href="https://www.visionedifferente.com/privacy/#cookie" data-testo="cookie">cookie</a></li></ul></div>
+<div><p class="etichetta">Contatti</p><ul><li><a href="https://www.visionedifferente.com" data-testo="visionedifferente.com">visionedifferente.com</a></li><li><a href="mailto:studio@visionedifferente.com" data-testo="studio@visionedifferente.com">studio@visionedifferente.com</a></li></ul></div>
+</div></footer>
 
-<script src="/js/sito.js?v=11"></script>
-<script>ATLANTICO_SITO.avvia("componi"); if (ATLANTICO_SITO.lingua === "it") document.title = "atlantico · componi il tuo taccuino";</script>
-<script src="/assets/pagine/pagine.js?v=11"></script>
-<script src="/js/testi.js?v=11"></script>
-<script src="/js/app.js?v=11"></script>
-<script src="/js/moduli.js?v=11"></script>
+<dialog class="contatto modulo" id="dimmi" aria-labelledby="dimmi-titolo" data-via="https://moduli.studio-6b6.workers.dev/" data-lingua="IT" data-errori="{&quot;email&quot;: &quot;Controlla l&#x27;indirizzo email.&quot;, &quot;consenso&quot;: &quot;Per scriverti mi serve il tuo consenso.&quot;, &quot;vuoto&quot;: &quot;Dai almeno un voto o scrivi due parole.&quot;, &quot;troppi&quot;: &quot;Troppi invii di seguito. Riprova fra un minuto.&quot;, &quot;altro&quot;: &quot;Non è arrivata: qualcosa non ha funzionato. Riprova, o scrivimi a&quot;}" data-email="studio@visionedifferente.com" data-versione="2026-12-24" data-invio="Invio…"><div class="contatto-dentro"><div class="contatto-testa"><h2 id="dimmi-titolo" tabindex="-1" autofocus>Dimmi la tua</h2><button type="button" class="tasto chiudi contatto-chiudi" aria-label="chiudi"></button></div><form novalidate><p>Venti secondi, anche senza lasciare il nome.</p><fieldset class="modulo-tipi"><legend>Di che cosa si tratta</legend><label><input type="radio" name="tipo" value="nonva" data-domanda="Che cosa è successo, e dove?"><span>Qualcosa non va</span></label><label><input type="radio" name="tipo" value="idea" data-domanda="Che cosa aggiungeresti o cambieresti?"><span>Ho un'idea</span></label><label><input type="radio" name="tipo" value="pensiero" data-domanda="Che impressione ti ha fatto?"><span>Un pensiero</span></label></fieldset><div class="modulo-voti"><fieldset class="voto"><legend>Trovare le cose</legend><div><label><input type="radio" name="trovare" value="1" aria-label="1"><i></i></label><label><input type="radio" name="trovare" value="2" aria-label="2"><i></i></label><label><input type="radio" name="trovare" value="3" aria-label="3"><i></i></label><label><input type="radio" name="trovare" value="4" aria-label="4"><i></i></label><label><input type="radio" name="trovare" value="5" aria-label="5"><i></i></label></div></fieldset><fieldset class="voto"><legend>Velocità</legend><div><label><input type="radio" name="velocita" value="1" aria-label="1"><i></i></label><label><input type="radio" name="velocita" value="2" aria-label="2"><i></i></label><label><input type="radio" name="velocita" value="3" aria-label="3"><i></i></label><label><input type="radio" name="velocita" value="4" aria-label="4"><i></i></label><label><input type="radio" name="velocita" value="5" aria-label="5"><i></i></label></div></fieldset><fieldset class="voto"><legend>Aspetto</legend><div><label><input type="radio" name="aspetto" value="1" aria-label="1"><i></i></label><label><input type="radio" name="aspetto" value="2" aria-label="2"><i></i></label><label><input type="radio" name="aspetto" value="3" aria-label="3"><i></i></label><label><input type="radio" name="aspetto" value="4" aria-label="4"><i></i></label><label><input type="radio" name="aspetto" value="5" aria-label="5"><i></i></label></div></fieldset><small>Da 1, male, a 5, benissimo. Rispondi anche solo a una cosa.</small></div><label class="campo"><span data-domanda="Che cosa cambieresti per prima?">Che cosa cambieresti per prima?</span><textarea name="messaggio" rows="3" maxlength="1500"></textarea></label><label class="campo"><span>Email, solo se vuoi una risposta</span><input name="email" type="email" inputmode="email" autocomplete="email" maxlength="254"></label><label class="modulo-consenso"><input type="checkbox" name="tecnici"><span>Allega i dati tecnici (dispositivo, browser, sistema operativo, misura dello schermo)</span></label><p class="modulo-nota">Arriva anche la pagina da cui scrivi.</p><div class="ripeti" aria-hidden="true"><input name="ripeti" tabindex="-1" autocomplete="off"></div><p class="modulo-errore" role="alert"></p><div class="modulo-invio"><button class="btn-pieno" type="submit">Invia</button><a class="modulo-privacy" target="_blank" rel="noopener" href="https://www.visionedifferente.com/privacy/">Come uso i tuoi dati</a></div></form><div class="modulo-fatto" tabindex="-1" hidden><b>Grazie</b><p>È arrivata. Mi aiuta a migliorare il sito.</p></div></div></dialog><dialog class="contatto modulo" id="prenota-atlantico" aria-labelledby="prenota-atlantico-titolo" data-via="https://moduli.studio-6b6.workers.dev/" data-lingua="IT" data-errori="{&quot;email&quot;: &quot;Controlla l&#x27;indirizzo email.&quot;, &quot;consenso&quot;: &quot;Per scriverti mi serve il tuo consenso.&quot;, &quot;vuoto&quot;: &quot;Dai almeno un voto o scrivi due parole.&quot;, &quot;troppi&quot;: &quot;Troppi invii di seguito. Riprova fra un minuto.&quot;, &quot;altro&quot;: &quot;Non è arrivata: qualcosa non ha funzionato. Riprova, o scrivimi a&quot;}" data-email="studio@visionedifferente.com" data-versione="2026-12-24" data-invio="Invio…"><div class="contatto-dentro"><div class="contatto-testa"><h2 id="prenota-atlantico-titolo" tabindex="-1" autofocus>Prenota il taccuino</h2><button type="button" class="tasto chiudi contatto-chiudi" aria-label="chiudi"></button></div><form novalidate><input type="hidden" name="progetto" value="atlantico"><p>Lasciami la tua email: ti scrivo quando atlantico è pronto.</p><p class="modulo-impegno">Senza impegno e senza pagamento: non stai comprando nulla.</p><p class="modulo-carte" hidden>Le tue carte: <b></b></p><label class="campo"><span>Email</span><input name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" required></label><label class="campo"><span>Nome, se vuoi</span><input name="nome" autocomplete="name" maxlength="80"></label><div class="modulo-pezzi"><span id="pezzi-atlantico">Quanti pezzi</span><div role="group" aria-labelledby="pezzi-atlantico"><button type="button" data-passo="-1" aria-label="uno in meno">−</button><output>1</output><button type="button" data-passo="1" aria-label="uno in più">+</button></div></div><label class="modulo-consenso"><input type="checkbox" name="consenso" required><span>Acconsento a ricevere da visionedifferente email su atlantico. Posso cancellarmi quando voglio.</span></label><a class="modulo-privacy" target="_blank" rel="noopener" href="https://www.visionedifferente.com/privacy/">Come uso i tuoi dati</a><div class="ripeti" aria-hidden="true"><input name="ripeti" tabindex="-1" autocomplete="off"></div><p class="modulo-errore" role="alert"></p><div class="modulo-invio"><button class="btn-pieno" type="submit">Prenota</button></div></form><div class="modulo-fatto" tabindex="-1" hidden><b>Grazie</b><p>Prenotazione ricevuta. Ti scrivo quando c'è qualcosa di pronto.</p></div></div></dialog>
+<script src="/js/sito.js?v=12"></script>
+<script src="/assets/pagine/pagine.js?v=12"></script>
+<script src="/js/testi.js?v=12"></script>
+<script src="/js/app.js?v=12"></script>
+<script src="/js/moduli.js?v=12"></script>
 </body>
 </html>

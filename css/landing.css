@@ -8,6 +8,7 @@
 .apertura-sotto{font-family:var(--mono);font-size:13px;letter-spacing:.04em;color:var(--soft);margin:14px 0 36px}
 .apertura-claim{font-size:clamp(24px,2.6vw,34px);font-weight:600;letter-spacing:-.02em;line-height:1.15;margin:0 0 14px}
 .apertura-par{font-size:17px;color:var(--soft);max-width:42ch;margin:0}
+.apertura-arrivo{font-family:var(--mono);font-size:13px;color:var(--ink);margin:18px 0 0}
 .apertura-img{margin:0}
 .apertura-img img,.landing figure img{display:block;width:100%;height:auto;border-radius:var(--r)}
 .dati{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;list-style:none;margin:24px 0 0;padding:18px 0 0;border-top:1px solid var(--line)}
@@ -27,7 +28,7 @@
 
 /* sezioni: titoli «Nero. Grigio.» come nel configuratore */
 .sezione{padding:96px 0 0}
-.sezione .passo{font-size:clamp(28px,3.2vw,44px);letter-spacing:-.025em;margin:0 0 40px;max-width:24ch}
+.sezione .passo{font-size:clamp(28px,3.2vw,44px);letter-spacing:-.025em;margin:0 0 40px;max-width:24ch;text-wrap:balance}
 .sezione .passo::before{content:none}
 .due{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:56px;align-items:start}
 .due.inverso{grid-template-columns:minmax(0,.8fr) minmax(0,1fr)}
@@ -55,12 +56,9 @@
 .carta-scheda h3{font-size:22px;font-weight:600;letter-spacing:-.015em;margin:0 0 6px}
 .carta-scheda p{color:var(--soft);margin:0 0 18px;min-height:3em}
 
-/* archivio: segnaposto finché non c'è la foto */
-.segnaposto-img{aspect-ratio:4/3;background:var(--spread);display:grid;place-items:center;font-family:var(--mono);font-size:12px;color:var(--faint)}
-
 /* chiusura */
 .chiusura{padding:120px 0 24px;text-align:center}
-.chiusura p:first-child{font-size:clamp(26px,3vw,40px);font-weight:600;letter-spacing:-.02em;margin:0 auto;max-width:22ch}
+.chiusura p:first-child{font-size:clamp(26px,3vw,40px);font-weight:600;letter-spacing:-.02em;margin:0 auto;max-width:22ch;text-wrap:balance}
 .chiusura .azioni{justify-content:center}
 
 /* titolo e sottotitolo arancioni */
@@ -72,7 +70,10 @@
 
 /* ---------- movimento (js/movimento.js) ---------- */
 /* titolo: il peso delle lettere sale e scende in onda, come la pressione della penna */
-.onda .lettera{display:inline-block;animation:inchiostro 5.2s cubic-bezier(.45,0,.55,1) infinite;animation-delay:calc(var(--i) * .16s)}
+/* ogni lettera tiene il suo posto (copia nascosta di peso medio): cambia lo spessore, non la larghezza della parola */
+.onda .lettera{display:inline-grid;justify-items:center}
+.onda .lettera::after{content:attr(data-c);grid-area:1/1;font-weight:700;visibility:hidden}
+.onda .lettera i{grid-area:1/1;width:0;display:flex;justify-content:center;font-style:normal;animation:inchiostro 5.2s cubic-bezier(.45,0,.55,1) infinite;animation-delay:calc(var(--i) * .16s)}
 @keyframes inchiostro{0%,100%{font-weight:300}50%{font-weight:800}}
 
 /* chiusura: le parole si mescolano e tornano in ordine */
@@ -92,42 +93,11 @@
 .carta-scheda{cursor:default}
 
 @media (prefers-reduced-motion:reduce){
-  .onda .lettera{animation:none}
+  .onda .lettera i{animation:none}
   .disegno path{transition:none}
 }
 
-/* ---------- foto (compaiono da sole quando il file è in assets/foto/: vedi assets/foto/LEGGIMI.md) ---------- */
-.segnaposto-img{position:relative;overflow:hidden;text-align:center;padding:12px}
-.segnaposto-img.con-foto{padding:0;background:none}
-.segnaposto-img .foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.apertura-img img.con-foto{aspect-ratio:4/3;object-fit:cover}
-
-/* carte: dopo il disegno, la foto della carta in uso */
-.foto-carta{position:absolute;inset:0;opacity:0;transition:opacity .5s;pointer-events:none}
-.foto-carta .foto{width:100%;height:100%;object-fit:cover;display:block}
-.disegnata .foto-carta.con-foto{opacity:1;transition:opacity .8s 2.6s}
-
-/* fascia d'uso a tutta larghezza; sul telefono si scorre di lato */
-.fascia{margin:96px calc(50% - 50vw) 0;padding:0 24px}
-.fascia .etichetta{margin:0 0 14px;max-width:1600px;margin-inline:auto}
-.fascia-foto{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:1600px}
-.fascia-foto .segnaposto-img{aspect-ratio:4/5}
-.fascia figure,.gesto figure{margin:0}
-.fascia figcaption,.gesto figcaption{margin-top:8px}
-@media (max-width:760px){
-  .fascia{padding:0 16px}
-  .fascia-foto{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px}
-  .fascia-foto li{flex:0 0 72%;scroll-snap-align:start}
-}
-
-/* il gesto del cambio: tre foto in fila */
-.gesto{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.gesto .segnaposto-img{aspect-ratio:1}
-.gesto .num{font-family:var(--mono);color:var(--arancio);margin-right:4px}
-@media (max-width:760px){.gesto{grid-template-columns:1fr;gap:24px}}
-
-/* la fascia a tutta larghezza non deve far scorrere la pagina di lato */
 body{overflow-x:clip}
 
-/* angoli stondati anche sui riquadri delle foto e sulle carte */
-.carta-scheda img,.segnaposto-img,.foto-carta{border-radius:var(--r);overflow:hidden}
+/* angoli stondati anche sulle carte */
+.carta-scheda img{border-radius:var(--r);overflow:hidden}

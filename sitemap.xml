@@ -1,25 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Mappa del sito per i motori di ricerca. Serve dal lancio, quando si toglie il «noindex» dalle pagine. -->
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url>
-    <loc>https://www.atlantico.visionedifferente.com/</loc>
-    <xhtml:link rel="alternate" hreflang="it" href="https://www.atlantico.visionedifferente.com/?lang=it"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.atlantico.visionedifferente.com/?lang=en"/>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://www.atlantico.visionedifferente.com/componi/</loc>
-    <xhtml:link rel="alternate" hreflang="it" href="https://www.atlantico.visionedifferente.com/componi/?lang=it"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.atlantico.visionedifferente.com/componi/?lang=en"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.atlantico.visionedifferente.com/archivio/</loc>
-    <xhtml:link rel="alternate" hreflang="it" href="https://www.atlantico.visionedifferente.com/archivio/?lang=it"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.atlantico.visionedifferente.com/archivio/?lang=en"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
+<!-- Serve dal lancio, quando si toglie il «noindex» dalle pagine. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>https://www.atlantico.visionedifferente.com/?lang=it</loc></url>
+<url><loc>https://www.atlantico.visionedifferente.com/en/</loc></url>
+<url><loc>https://www.atlantico.visionedifferente.com/componi/?lang=it</loc></url>
+<url><loc>https://www.atlantico.visionedifferente.com/en/componi/</loc></url>
 </urlset>

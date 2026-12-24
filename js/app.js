@@ -15,15 +15,16 @@ const CARTE = {                       // codice → file di stampa e colore indi
 const GUIDA_CARTA = "#f7f6f2";
 const BASE = ["B", "B", "B", "B", "Y", "Y", "Y", "L"];
 const MAX_QUATERNI = 8;               // capienza del dorso: al massimo 8 quaterni (128 pagine), deciso da Paolo il 21/12/2026
-const MEMO = "atlantico.configuratore.v2";   // v2: il taccuino parte vuoto (22/12/2026)
+const MEMO = "atlantico.configuratore.v2";
 // Il taccuino si prenota solo completo: 8 quaterni su 8 (deciso da Paolo il 22/12/2026).
 const completo = () => s.pila.length === MAX_QUATERNI;
 // cosa si sfoglia: -2 copertina (fronte), -1 guida, 0…7 quaterni, -3 retro
 const FRONTE = -2, GUIDA = -1, RETRO = -3;
 
 // ---------- stato ----------
+// Si parte dal taccuino base già pieno (deciso il 23/12/2026). Un taccuino lasciato vuoto non si ricorda: alla visita dopo riparte dalla base.
 let lingua = scegliLingua();
-let s = carica() || { pila: [], includi: true, ricariche: { B: 0, Y: 0, L: 0 }, archivio: 0 };
+let s = carica() || { pila: [...BASE], includi: true, ricariche: { B: 0, Y: 0, L: 0 }, archivio: 0 };
 let sel = FRONTE, doppiaIx = 0;
 
 // ---------- arrivo dalla landing page ----------
@@ -35,7 +36,7 @@ let sel = FRONTE, doppiaIx = 0;
 (() => {
   const q = new URLSearchParams(location.search), r = q.get("ricarica");
   const dallaLanding = (r && CARTE[r]) || q.get("archivio") === "1" || q.get("taccuino") === "1";
-  if (dallaLanding) s = { pila: [], includi: true, ricariche: { B: 0, Y: 0, L: 0 }, archivio: 0 };
+  if (dallaLanding) s = { pila: [...BASE], includi: true, ricariche: { B: 0, Y: 0, L: 0 }, archivio: 0 };
   else s.includi = true;
   if (r && CARTE[r]) { s.includi = false; s.ricariche[r] = 1; }
   if (q.get("archivio") === "1") { s.includi = false; s.archivio = 1; }
@@ -64,14 +65,13 @@ if (window.parent !== window) {
 }
 
 function scegliLingua() {
-  const q = new URLSearchParams(location.search).get("lang");
-  if (q && TESTI[q]) return q;
-  return TESTI.en ? "en" : Object.keys(TESTI)[0]; // senza scelta il sito si apre in inglese
+  const l = document.documentElement.lang; // una pagina per lingua: / in italiano, /en/ in inglese
+  return TESTI[l] ? l : "en";
 }
 function carica() {
   try {
     const v = JSON.parse(localStorage.getItem(MEMO));
-    if (v && Array.isArray(v.pila) && v.pila.length <= MAX_QUATERNI && v.pila.every(k => CARTE[k])) return v;
+    if (v && Array.isArray(v.pila) && v.pila.length && v.pila.length <= MAX_QUATERNI && v.pila.every(k => CARTE[k])) return v;
   } catch (e) {}
   return null;
 }

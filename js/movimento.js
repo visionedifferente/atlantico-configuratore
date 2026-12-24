@@ -3,7 +3,7 @@
 //  2. frase di chiusura: le parole si mescolano e tornano in ordine, come i quaterni nel dorso. Continuo.
 //  3. carte: disegni astratti a penna e a matita che si tracciano al passaggio del cursore (sul telefono quando si vedono).
 // Chi ha chiesto meno movimento al sistema (prefers-reduced-motion) vede tutto fermo e i disegni già fatti.
-window.ATLANTICO_MOVIMENTO = (() => {
+(() => {
 "use strict";
 const FERMO = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const NS = "http://www.w3.org/2000/svg";
@@ -12,7 +12,7 @@ const NS = "http://www.w3.org/2000/svg";
 function titolo(el) {
   const parola = el.textContent;
   el.setAttribute("aria-label", parola);
-  el.innerHTML = [...parola].map((c, i) => `<span class="lettera" style="--i:${i}" aria-hidden="true">${c}</span>`).join("");
+  el.innerHTML = [...parola].map((c, i) => `<span class="lettera" data-c="${c}" style="--i:${i}" aria-hidden="true"><i>${c}</i></span>`).join("");
   el.classList.add("onda");
 }
 
@@ -45,10 +45,17 @@ function chiusura(el) {
       s.style.transform = "";
     })));
   };
+  // un ordine a caso che occupa le stesse righe: così il pulsante sotto non si sposta
+  const alta = ordine => { el.textContent = ""; ordine.forEach((s, i) => { el.append(s); if (i < ordine.length - 1) el.append(" "); }); return el.offsetHeight; };
   const mescola = () => {
-    const m = [...parole];
-    for (let i = m.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [m[i], m[j]] = [m[j], m[i]]; }
-    return m;
+    const h = alta(parole);
+    for (let prova = 0; prova < 12; prova++) {
+      const m = [...parole];
+      for (let i = m.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [m[i], m[j]] = [m[j], m[i]]; }
+      const ok = alta(m) === h; alta(parole);
+      if (ok) return m;
+    }
+    return parole;
   };
   // gira solo quando la frase si vede
   let timer = null, visibile = false, inOrdine = true;
@@ -176,5 +183,6 @@ function carte(radice) {
   }
 }
 
-return { titolo, chiusura, carte };
+const prendi = id => document.getElementById(id);
+titolo(prendi("titolo")); chiusura(prendi("frase-chiusura")); carte(prendi("carte-elenco"));
 })();
